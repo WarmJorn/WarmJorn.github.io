@@ -5,57 +5,143 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>面板集 · 我的在线工具页</title>
 <style>
-:root{--bg:#F2EDE6;--card:#FDFBF7;--ink:#3B3129;--sub:#8C7E70;--acc:#A08870;--line:rgba(160,136,112,.30)}
+:root{
+  --bg:#F2EDE6; --card:#FDFBF7; --ink:#3B3129; --sub:#8C7E70;
+  --acc:#A08870; --line:rgba(160,136,112,.30); --line2:rgba(160,136,112,.45);
+}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;font-size:14.5px;line-height:1.6;padding:28px 16px 60px}
-.wrap{max-width:680px;margin:0 auto}
-h1{font-size:20px;font-weight:700;letter-spacing:.5px;padding:4px 2px 2px}
-.sub{color:var(--sub);font-size:12px;margin:6px 2px 22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-a.panel{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;color:inherit;text-decoration:none;position:relative;transition:background .18s}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;font-size:14.5px;line-height:1.6;padding:34px 18px 60px}
+.wrap{max-width:720px;margin:0 auto}
+/* ===== Hero ===== */
+.hero{display:flex;align-items:flex-end;justify-content:space-between;padding:6px 4px 18px;border-bottom:1px solid var(--line2);margin-bottom:8px}
+.hero h1{font-size:26px;font-weight:800;letter-spacing:1px;line-height:1.2}
+.hero .k{color:var(--acc);font-size:11px;font-weight:700;letter-spacing:3px;margin-bottom:6px}
+.hero .sub{color:var(--sub);font-size:12.5px;margin-top:8px}
+.hero-orn{flex-shrink:0;opacity:.9}
+/* ===== 网格 ===== */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:20px}
+a.panel{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px 15px;color:inherit;text-decoration:none;position:relative;transition:transform .18s,box-shadow .18s,background .18s;overflow:hidden}
 a.panel::after{content:'';position:absolute;inset:5px;border:1px dashed var(--line);border-radius:9px;pointer-events:none}
-a.panel:hover{background:#F7F1E9}
-.p-name{font-weight:700;font-size:15px}
-.p-tag{display:inline-block;font-size:10.5px;font-weight:700;color:var(--acc);background:rgba(160,136,112,.14);border-radius:6px;padding:1px 7px;margin-left:8px;vertical-align:2px}
-.p-desc{color:var(--sub);font-size:12.5px;margin-top:5px;line-height:1.55}
-footer{color:var(--sub);font-size:11px;text-align:center;margin-top:34px;line-height:1.7}
+a.panel:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(59,49,41,.10);background:#FDF8F0}
+a.panel:active{transform:translateY(-1px)}
+.p-head{display:flex;align-items:center;gap:11px}
+.p-ico{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid rgba(0,0,0,.05)}
+.p-ico svg{width:22px;height:22px}
+.p-name{font-weight:700;font-size:15px;line-height:1.35;flex:1}
+.p-tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 7px;margin-top:3px;background:rgba(160,136,112,.12);color:var(--sub)}
+.p-desc{color:var(--sub);font-size:12.5px;margin-top:9px;line-height:1.6;padding-left:51px}
+.p-go{position:absolute;right:15px;top:18px;color:var(--sub);transition:transform .18s,color .18s}
+a.panel:hover .p-go{transform:translateX(3px);color:var(--acc)}
+/* 移动端 */
+@media (max-width:640px){
+  .grid{grid-template-columns:1fr;gap:11px}
+  .hero h1{font-size:22px}
+  .p-desc{padding-left:0}
+  .p-head{gap:10px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>面板集</h1>
-  <div class="sub">常用在线面板 · 手机收藏本页即可直达全部</div>
+  <div class="hero">
+    <div>
+      <div class="k">PANELS</div>
+      <h1>面板集</h1>
+      <div class="sub">常用在线面板 · 手机收藏本页即可直达全部</div>
+    </div>
+    <svg class="hero-orn" width="76" height="76" viewBox="0 0 76 76" fill="none">
+      <circle cx="38" cy="38" r="33" stroke="#A08870" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="3 4"/>
+      <circle cx="38" cy="38" r="23" stroke="#A08870" stroke-opacity=".65" stroke-width="1.2"/>
+      <circle cx="38" cy="38" r="3.2" fill="#A08870"/>
+      <path d="M38 5 L41.5 16 H34.5 Z" fill="#A08870" fill-opacity=".85"/>
+      <path d="M38 71 L41.5 60 H34.5 Z" fill="#A08870" fill-opacity=".45"/>
+      <path d="M5 38 L16 34.5 V41.5 Z" fill="#A08870" fill-opacity=".45"/>
+      <path d="M71 38 L60 34.5 V41.5 Z" fill="#A08870" fill-opacity=".45"/>
+      <path d="M38 38 L52 24" stroke="#A08870" stroke-width="1.4"/>
+      <circle cx="52" cy="24" r="2.4" fill="#2F7D5B"/>
+    </svg>
+  </div>
+
   <div class="grid">
     <a class="panel" href="life-guide/">
-      <div class="p-name">高性价比人生指南<span class="p-tag">785条</span></div>
-      <div class="p-desc">35 章可检索速查 · 证据分级筛选（独立仓库，链接永久）</div>
+      <div class="p-head">
+        <span class="p-ico" style="background:rgba(47,125,91,.10);color:#2F7D5B">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 4.8 7 4.4 3.5 4.8V19c3.5-.4 6.5 0 8.5 1.7 2-1.7 5-2.1 8.5-1.7V4.8C17 4.4 14 4.8 12 6.5Z"/><path d="M12 6.5v14.2"/></svg>
+        </span>
+        <div class="p-name">高性价比人生指南<span class="p-tag">785 条</span></div>
+        <span class="p-go"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h9M8.5 3.5l4 4-4 4"/></svg></span>
+      </div>
+      <div class="p-desc">35 章可检索速查 · 证据分级筛选 · 独立仓库链接永久</div>
     </a>
+
     <a class="panel" href="dress-guide/">
-      <div class="p-name">科学穿衣盖被手册<span class="p-tag">体感换算</span></div>
+      <div class="p-head">
+        <span class="p-ico" style="background:rgba(76,122,82,.10);color:#4C7A52">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a2.6 2.6 0 0 1 2.6 2.6v8.6a4.6 4.6 0 1 1-5.2 0V6.1A2.6 2.6 0 0 1 12 3.5Z"/><path d="M12 8v7.2"/><circle cx="12" cy="17.4" r="1.6" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <div class="p-name">科学穿衣盖被手册<span class="p-tag">体感换算</span></div>
+        <span class="p-go"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h9M8.5 3.5l4 4-4 4"/></svg></span>
+      </div>
       <div class="p-desc">按气温湿度给穿衣组合与盖被档位 · 单品库速查</div>
     </a>
+
     <a class="panel" href="fabric-db/">
-      <div class="p-name">纺织材质科普与选购推荐<span class="p-tag">30+纤维</span></div>
+      <div class="p-head">
+        <span class="p-ico" style="background:rgba(160,120,80,.10);color:#A07850">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 9.5c2.7-2.4 5.3 2.4 8 0s5.3 2.4 8 0"/><path d="M4 14.5c2.7-2.4 5.3 2.4 8 0s5.3 2.4 8 0"/></svg>
+        </span>
+        <div class="p-name">纺织材质科普与选购推荐<span class="p-tag">30+ 纤维</span></div>
+        <span class="p-go"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h9M8.5 3.5l4 4-4 4"/></svg></span>
+      </div>
       <div class="p-desc">纤维/混纺/三层穿搭/鞋袜/被芯 · 国标避坑指南</div>
     </a>
+
     <a class="panel" href="naval-book/">
-      <div class="p-name">纳瓦尔宝典 · 学习面板<span class="p-tag">原文</span></div>
+      <div class="p-head">
+        <span class="p-ico" style="background:rgba(62,111,168,.10);color:#3E6FA8">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10V21l-5-3.6L7 21V3.5Z"/><path d="M10.5 8.5h3"/></svg>
+        </span>
+        <div class="p-name">纳瓦尔宝典 · 学习面板<span class="p-tag">原文</span></div>
+        <span class="p-go"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h9M8.5 3.5l4 4-4 4"/></svg></span>
+      </div>
       <div class="p-desc">49 节全收录 · 75 本书单 · 已读进度</div>
     </a>
+
     <a class="panel" href="naval-playbook/">
-      <div class="p-name">纳瓦尔宝典 · 实践手册<span class="p-tag">方法论</span></div>
-      <div class="p-desc">34 条正条+避坑+行动清单 · 证据分级</div>
+      <div class="p-head">
+        <span class="p-ico" style="background:rgba(168,116,62,.10);color:#A8743E">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="6.5" height="6.5" rx="1.6"/><path d="M6 7.7l1.9 1.9 3-3.4" stroke-width="1.5"/><path d="M14.5 7h5.5M4 15.5h16M4 19h16"/></svg>
+        </span>
+        <div class="p-name">纳瓦尔宝典 · 实践手册<span class="p-tag">方法论</span></div>
+        <span class="p-go"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h9M8.5 3.5l4 4-4 4"/></svg></span>
+      </div>
+      <div class="p-desc">34 条正条 + 避坑 + 行动清单 · 证据分级</div>
     </a>
+
     <a class="panel" href="worldviews/">
-      <div class="p-name">世界观 · 伴读面板<span class="p-tag">DeWitt</span></div>
-      <div class="p-desc">31 章导览+概念卡+观点对比+时间线 · 学习路径</div>
+      <div class="p-head">
+        <span class="p-ico" style="background:rgba(122,106,140,.10);color:#7A6A8C">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5.2"/><path d="M3.2 15.6c2.2 1.6 12.6-2.5 15.4-6.4" stroke-width="1.3"/><ellipse cx="12" cy="12" rx="9.4" ry="3.4" transform="rotate(-18 12 12)" stroke-width="1.3" stroke-dasharray="2.5 3"/></svg>
+        </span>
+        <div class="p-name">世界观 · 伴读面板<span class="p-tag">DeWitt</span></div>
+        <span class="p-go"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h9M8.5 3.5l4 4-4 4"/></svg></span>
+      </div>
+      <div class="p-desc">31 章导览 + 概念卡 + 观点对比 + 时间线 · 学习路径</div>
     </a>
+
     <a class="panel" href="travel-db/">
-      <div class="p-name">全国深度游目的地库<span class="p-tag">79地</span></div>
-      <div class="p-desc">地图标点+省份热力+月度适游日历 · 双端交互</div>
+      <div class="p-head">
+        <span class="p-ico" style="background:rgba(47,125,91,.10);color:#2F7D5B">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6.2-6.1 6.2-10.4A6.2 6.2 0 0 0 12 4.4a6.2 6.2 0 0 0-6.2 6.2C5.8 14.9 12 21 12 21Z"/><circle cx="12" cy="10.6" r="2.3"/></svg>
+        </span>
+        <div class="p-name">全国深度游目的地库<span class="p-tag">79 地</span></div>
+        <span class="p-go"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h9M8.5 3.5l4 4-4 4"/></svg></span>
+      </div>
+      <div class="p-desc">地图标点 + 省份热力 + 月度适游日历 · 双端交互</div>
     </a>
   </div>
-  <footer>离线单文件面板的在线版 · 内容更新由小俊助理维护</footer>
+
+  <footer style="color:var(--sub);font-size:11px;text-align:center;margin-top:34px;line-height:1.7">离线单文件面板的在线版 · 内容更新由小俊助理维护</footer>
 </div>
 </body>
 </html>

@@ -53,6 +53,13 @@ input[type=text]:focus{border-color:var(--green)}
 .mapwrap{display:flex;gap:16px;align-items:flex-start}
 .mapbox{flex:1.7;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
 svg{display:block;width:100%;height:auto}
+/* 4K/大屏适配（2026-12-12 TA 4K 显示器反馈地图超大裁切）：桌面按视口高度显示全，
+   宽度由 viewBox 比例推出；矮宽窗口由 max-width 钳制 + preserveAspectRatio 居中，永不裁切 */
+@media (min-width:641px){
+  .mapwrap{justify-content:center}
+  .mapbox{flex:0 1 auto;width:auto;max-width:100%}
+  svg{width:auto;height:calc(100vh - 286px);max-width:100%}
+}
 .pv{stroke:#fff;stroke-width:.7;cursor:pointer;transition:filter .12s}
 .pv:hover{filter:brightness(.955)}
 .pv.sel{filter:brightness(.92);stroke:#C9A227;stroke-width:1.3}
