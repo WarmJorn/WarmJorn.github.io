@@ -138,7 +138,7 @@ button:active,.chip:active,.mbtn:active{scale:.955}
       <div class="sub">DeWitt《Worldviews》原创学习导览 · 配合正版书使用 · 已读进度存本机</div>
     </div>
     <div class="tools">
-      <button class="picker" id="picker"><span class="no">▤</span><span class="tt" id="pkTitle"></span><span class="chev">▼</span></button>
+      <button class="picker" id="picker"><span class="no">▤</span><span class="tt" id="pkTitle"></span><span class="chev"><svg viewBox="0 0 14 14" width="10" height="10" style="vertical-align:0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 5.2 7 9.6l4.4-4.4"/></svg></span></button>
       <div class="search">
         <input id="q" type="search" placeholder="搜索章节 / 概念 / 关键词…" autocomplete="off">
         <button class="clr" id="clr" title="清空">×</button>
@@ -509,7 +509,7 @@ const groups = [...new Set(SECS.map(s => s.group))];
 sideNav.innerHTML = groups.map(g => {
   const items = SECS.filter(s => s.group === g).map(s =>
     `<div class="nav-item" data-sec="${s.num}" title="${s.title}"><span class="tt">${s.title}</span></div>`).join('');
-  return `<div class="grp" data-grp="${g}"><div class="grp-h"><span class="chev">▼</span>${g}</div><div class="grp-b">${items}</div></div>`;
+  return `<div class="grp" data-grp="${g}"><div class="grp-h"><span class="chev"><svg viewBox="0 0 14 14" width="10" height="10" style="vertical-align:0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 5.2 7 9.6l4.4-4.4"/></svg></span>${g}</div><div class="grp-b">${items}</div></div>`;
 }).join('');
 sideNav.addEventListener('click', e => {
   const h = e.target.closest('.grp-h');
@@ -606,11 +606,11 @@ function apply(){
   });
   if (searching){
     resultBar.classList.add('on');
-    resultBar.innerHTML = `全书搜索「${escJ(q.trim())}」：命中 <b>${shown}</b> 张卡 <span class="kbd-tip">←/→ 切板块</span>`;
+    resultBar.innerHTML = `全书搜索「${escJ(q.trim())}」：命中 <b>${shown}</b> 张卡 <span class="kbd-tip">左右方向键切板块</span>`;
   } else {
     const s = BY_NUM[curSec];
     resultBar.classList.remove('on');
-    resultBar.innerHTML = `<span class="kbd-tip">${s.group} · ${s.title} · ←/→ 切板块</span>`;
+    resultBar.innerHTML = `<span class="kbd-tip">${s.group} · ${s.title} · 左右方向键切板块</span>`;
   }
   empty.classList.toggle('on', shown === 0);
 }
