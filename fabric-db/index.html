@@ -92,6 +92,12 @@
   .navin button.on{color:#fff;background:var(--acc)}
   .foot{margin:26px 2px 8px;font-size:12px;color:var(--sub);line-height:1.8}
   @media (min-width:600px){ .hd h1{font-size:24px} .navin button{font-size:14.5px;padding:10px 8px} .navin{padding:6px 6px} }
+
+/* === 交互升级包（2026-12-12，iOS/ColorOS 风格：非线性动画+柔性按压反馈）=== */
+:root{--spring:cubic-bezier(.3,1.42,.44,1)}
+button:active,.chip:active,.mbtn:active{scale:.955}
+.card{transition:background .18s,box-shadow .38s var(--spring),translate .38s var(--spring)}
+.card:hover{translate:0 -2.5px;box-shadow:0 10px 24px rgba(38,34,30,.10)}
 </style>
 </head>
 <body>

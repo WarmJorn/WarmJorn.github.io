@@ -181,6 +181,10 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
   #calList{gap:8px}
   .mcard{padding:11px 6px 9px}
 }
+
+/* === 交互升级包（2026-12-12，iOS/ColorOS 风格：非线性动画+柔性按压反馈）=== */
+:root{--spring:cubic-bezier(.3,1.42,.44,1)}
+button:active,.chip:active,.mbtn:active{scale:.955}
 </style>
 </head>
 <body>
@@ -230,13 +234,13 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 
   <div class="card">
     <div class="swrow" style="border:none;padding-top:2px">
-      <div class="ic" style="background:#F58323">❄</div>
+      <div class="ic" style="background:#F58323"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"><path d="M8 2v12M2.8 5l10.4 6M13.2 5 2.8 11"/></svg></div>
       <div class="tx"><b>怕冷模式</b><span>末梢保暖强化 · 出行默认开</span></div>
       <button class="iossw on" id="coldBtn" role="switch" aria-label="怕冷模式"></button>
     </div>
   </div>
 
-  <div id="redBanner" role="alert">⚠ 体感 ≥33°C 红线：徒步/跑步/骑行等户外活动不安排，改傍晚或室内；通勤走阴凉+补水盐。</div>
+  <div id="redBanner" role="alert"><svg viewBox="0 0 14 14" width="13" height="13" style="vertical-align:-2px" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M7 1.8 12.8 12.3H1.2Z"/><path d="M7 5.6v3" stroke-linecap="round"/><circle cx="7" cy="10.4" r=".75" fill="currentColor" stroke="none"/></svg> 体感 ≥33°C 红线：徒步/跑步/骑行等户外活动不安排，改傍晚或室内；通勤走阴凉+补水盐。</div>
 
   <div class="card">
     <div class="plan-tier" id="planTier"></div>

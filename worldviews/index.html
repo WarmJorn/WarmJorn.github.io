@@ -107,6 +107,12 @@ footer{color:var(--sub);font-size:11.5px;text-align:center;padding:24px 10px 6px
 @media (min-width:768px){.kbd-tip{display:inline-block}}
 .kbd-tip{display:none;color:var(--sub);font-size:11px;opacity:.8}
 .ns-tip{background:#F7E8D0;color:#7A4A1E;border-bottom:1px dashed var(--line2);padding:12px 16px;font-size:13px;line-height:1.7;text-align:center;font-weight:600}
+
+/* === 交互升级包（2026-12-12，iOS/ColorOS 风格：非线性动画+柔性按压反馈）=== */
+:root{--spring:cubic-bezier(.3,1.42,.44,1)}
+button:active,.chip:active,.mbtn:active{scale:.955}
+.card{transition:background .18s,translate .38s var(--spring),box-shadow .38s var(--spring)}
+.card:hover{translate:0 -2.5px;box-shadow:0 10px 24px rgba(60,50,40,.07)}
 </style>
 </head>
 <body>

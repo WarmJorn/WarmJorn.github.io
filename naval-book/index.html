@@ -23,7 +23,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.85 -apple-system,"PingFan
 #tree a{display:block;text-decoration:none;color:var(--ink);font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.5}
 #tree a:hover{background:var(--tint)}
 #tree a.on{background:var(--tint);color:var(--ink);font-weight:600;box-shadow:inset 3px 0 0 var(--acc)}
-#tree a.done::after{content:" ✓";color:var(--ok);font-weight:700}
+#tree a.done::after{content:"";display:inline-block;width:7px;height:4px;border-right:1.6px solid var(--ok);border-bottom:1.6px solid var(--ok);transform:rotate(45deg);margin-left:6px;vertical-align:2px}
 #tree a.on.done::after{color:var(--ok)}
 .tree-group{margin-top:12px}
 .tg-title{font-size:12px;color:var(--ink2);font-weight:700;padding:4px 10px;letter-spacing:.5px}
@@ -65,6 +65,10 @@ body{background:var(--bg);color:var(--ink);font:15px/1.85 -apple-system,"PingFan
   .sec h2{font-size:18.5px}
   .pg{display:block;margin:4px 0 0}
 }
+
+/* === 交互升级包（2026-12-12，iOS/ColorOS 风格：非线性动画+柔性按压反馈）=== */
+:root{--spring:cubic-bezier(.3,1.42,.44,1)}
+button:active,.chip:active,.mbtn:active{scale:.955}
 </style>
 </head>
 <body>
@@ -190,7 +194,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.85 -apple-system,"PingFan
   </main>
 </div>
 <div id="mask"></div>
-<button id="menuBtn" aria-label="打开目录">☰</button>
+<button id="menuBtn" aria-label="打开目录"><svg viewBox="0 0 14 14" width="13" height="13" style="vertical-align:-2px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 3.6h10M2 7h10M2 10.4h10"/></svg></button>
 <script>
 var SECS = [{"id": "p1", "title": "关于本书的重要说明", "gtitle": "开篇", "page": 9}, {"id": "p2", "title": "推荐序一：财富与幸福源自选择", "gtitle": "开篇", "page": 12}, {"id": "p3", "title": "推荐序二：一场反直觉的精神瑜伽", "gtitle": "开篇", "page": 14}, {"id": "p4", "title": "序", "gtitle": "开篇", "page": 18}, {"id": "p5", "title": "埃里克的笔记（关于这本书）", "gtitle": "开篇", "page": 21}, {"id": "p6", "title": "纳瓦尔·拉维坎特经历表", "gtitle": "开篇", "page": 24}, {"id": "p7", "title": "纳瓦尔亲述", "gtitle": "开篇", "page": 25}, {"id": "s11", "title": "认识财富创造的原理", "gtitle": "第一部分：财富", "page": 29}, {"id": "s12", "title": "找到天赋所在，积累专长", "gtitle": "第一部分：财富", "page": 39}, {"id": "s13", "title": "投资交友，着眼长远", "gtitle": "第一部分：财富", "page": 45}, {"id": "s14", "title": "承担责任", "gtitle": "第一部分：财富", "page": 48}, {"id": "s15", "title": "创立企业或买入股权", "gtitle": "第一部分：财富", "page": 50}, {"id": "s16", "title": "找到杠杆", "gtitle": "第一部分：财富", "page": 53}, {"id": "s17", "title": "用判断力赚钱", "gtitle": "第一部分：财富", "page": 64}, {"id": "s18", "title": "分清主次，聚焦重点", "gtitle": "第一部分：财富", "page": 66}, {"id": "s19", "title": "找到如玩耍般的工作", "gtitle": "第一部分：财富", "page": 73}, {"id": "s110", "title": "如何获得运气", "gtitle": "第一部分：财富", "page": 79}, {"id": "s111", "title": "保持耐心", "gtitle": "第一部分：财富", "page": 84}, {"id": "s21", "title": "判断力", "gtitle": "第一部分：财富", "page": 89}, {"id": "s22", "title": "如何清晰地思考？", "gtitle": "第一部分：财富", "page": 91}, {"id": "s23", "title": "摆脱自我束缚，认清世界真相", "gtitle": "第一部分：财富", "page": 96}, {"id": "s24", "title": "学习决策技巧", "gtitle": "第一部分：财富", "page": 99}, {"id": "s25", "title": "发现好的心智模型", "gtitle": "第一部分：财富", "page": 102}, {"id": "s26", "title": "学会热爱阅读", "gtitle": "第一部分：财富", "page": 110}, {"id": "s31", "title": "幸福是一种技能", "gtitle": "第二部分：幸福", "page": 121}, {"id": "s32", "title": "幸福是一种选择", "gtitle": "第二部分：幸福", "page": 124}, {"id": "s33", "title": "幸福需要活在当下", "gtitle": "第二部分：幸福", "page": 128}, {"id": "s34", "title": "幸福需要心境平和", "gtitle": "第二部分：幸福", "page": 130}, {"id": "s35", "title": "欲望是主动选择的不开心", "gtitle": "第二部分：幸福", "page": 132}, {"id": "s36", "title": "成功不一定带来幸福", "gtitle": "第二部分：幸福", "page": 135}, {"id": "s37", "title": "嫉妒是幸福的敌人", "gtitle": "第二部分：幸福", "page": 139}, {"id": "s38", "title": "幸福源于好习惯", "gtitle": "第二部分：幸福", "page": 141}, {"id": "s39", "title": "于接受中寻找幸福", "gtitle": "第二部分：幸福", "page": 148}, {"id": "s41", "title": "选择做自己", "gtitle": "第二部分：幸福", "page": 154}, {"id": "s42", "title": "选择关爱自己", "gtitle": "第二部分：幸福", "page": 156}, {"id": "s43", "title": "冥想+精神力量", "gtitle": "第二部分：幸福", "page": 163}, {"id": "s44", "title": "选择自我塑造", "gtitle": "第二部分：幸福", "page": 173}, {"id": "s45", "title": "选择自我成长", "gtitle": "第二部分：幸福", "page": 178}, {"id": "s46", "title": "选择解放自己", "gtitle": "第二部分：幸福", "page": 183}, {"id": "s51", "title": "生命的意义", "gtitle": "第二部分：幸福", "page": 189}, {"id": "s52", "title": "按照自己的价值观生活", "gtitle": "第二部分：幸福", "page": 192}, {"id": "s53", "title": "理性佛教", "gtitle": "第二部分：幸福", "page": 194}, {"id": "s54", "title": "我们唯一拥有的是当下", "gtitle": "第二部分：幸福", "page": 196}, {"id": "b1", "title": "纳瓦尔的推荐读物", "gtitle": "额外推荐", "page": 199}, {"id": "b2", "title": "图书", "gtitle": "额外推荐", "page": 200}, {"id": "b3", "title": "其他推荐", "gtitle": "额外推荐", "page": 215}, {"id": "b5", "title": "生命公式一（2008年）", "gtitle": "额外推荐", "page": null}, {"id": "b6", "title": "纳瓦尔的个人原则（2016年）", "gtitle": "额外推荐", "page": 219}, {"id": "b7", "title": "进一步了解纳瓦尔", "gtitle": "额外推荐", "page": 221}];
 var CUR = 0, readSet = {};
@@ -217,7 +221,7 @@ function apply() {
   var rb = $('#readBtn');
   var isRead = !!readSet[sec.id];
   rb.classList.toggle('read', isRead);
-  rb.textContent = isRead ? '✓ 已读（点击撤销）' : '标记本节为已读';
+  rb.innerHTML = isRead ? '<svg viewBox="0 0 14 14" width="13" height="13" style="vertical-align:-2px" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 7.6l3 3L11.4 4.2"/></svg> 已读（点击撤销）' : '标记本节为已读';
   $all('#tree a').forEach(function (a) {
     var i = a.getAttribute('data-i');
     a.classList.toggle('done', !!(SECS[i] && readSet[SECS[i].id]));
