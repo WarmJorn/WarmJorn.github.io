@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>面板集 · 我的在线工具页</title>
+<style>
+:root{--bg:#F2EDE6;--card:#FDFBF7;--ink:#3B3129;--sub:#8C7E70;--acc:#A08870;--line:rgba(160,136,112,.30)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;font-size:14.5px;line-height:1.6;padding:28px 16px 60px}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:20px;font-weight:700;letter-spacing:.5px;padding:4px 2px 2px}
+.sub{color:var(--sub);font-size:12px;margin:6px 2px 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+a.panel{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;color:inherit;text-decoration:none;position:relative;transition:background .18s}
+a.panel::after{content:'';position:absolute;inset:5px;border:1px dashed var(--line);border-radius:9px;pointer-events:none}
+a.panel:hover{background:#F7F1E9}
+.p-name{font-weight:700;font-size:15px}
+.p-tag{display:inline-block;font-size:10.5px;font-weight:700;color:var(--acc);background:rgba(160,136,112,.14);border-radius:6px;padding:1px 7px;margin-left:8px;vertical-align:2px}
+.p-desc{color:var(--sub);font-size:12.5px;margin-top:5px;line-height:1.55}
+footer{color:var(--sub);font-size:11px;text-align:center;margin-top:34px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>面板集</h1>
+  <div class="sub">常用在线面板 · 手机收藏本页即可直达全部</div>
+  <div class="grid">
+    <a class="panel" href="life-guide/">
+      <div class="p-name">高性价比人生指南<span class="p-tag">785条</span></div>
+      <div class="p-desc">35 章可检索速查 · 证据分级筛选（独立仓库，链接永久）</div>
+    </a>
+    <a class="panel" href="dress-guide/">
+      <div class="p-name">科学穿衣盖被手册<span class="p-tag">体感换算</span></div>
+      <div class="p-desc">按气温湿度给穿衣组合与盖被档位 · 单品库速查</div>
+    </a>
+    <a class="panel" href="fabric-db/">
+      <div class="p-name">纺织材质科普与选购推荐<span class="p-tag">30+纤维</span></div>
+      <div class="p-desc">纤维/混纺/三层穿搭/鞋袜/被芯 · 国标避坑指南</div>
+    </a>
+    <a class="panel" href="naval-book/">
+      <div class="p-name">纳瓦尔宝典 · 学习面板<span class="p-tag">原文</span></div>
+      <div class="p-desc">49 节全收录 · 75 本书单 · 已读进度</div>
+    </a>
+    <a class="panel" href="naval-playbook/">
+      <div class="p-name">纳瓦尔宝典 · 实践手册<span class="p-tag">方法论</span></div>
+      <div class="p-desc">34 条正条+避坑+行动清单 · 证据分级</div>
+    </a>
+    <a class="panel" href="worldviews/">
+      <div class="p-name">世界观 · 伴读面板<span class="p-tag">DeWitt</span></div>
+      <div class="p-desc">31 章导览+概念卡+观点对比+时间线 · 学习路径</div>
+    </a>
+    <a class="panel" href="travel-db/">
+      <div class="p-name">全国深度游目的地库<span class="p-tag">79地</span></div>
+      <div class="p-desc">地图标点+省份热力+月度适游日历 · 双端交互</div>
+    </a>
+  </div>
+  <footer>离线单文件面板的在线版 · 内容更新由小俊助理维护</footer>
+</div>
+</body>
+</html>

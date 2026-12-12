@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>纳瓦尔宝典 · 实践指导手册</title>
+<style>
+:root{--bg:#F7F6F3;--card:#FFFFFF;--ink:#2F2C27;--ink2:#716C61;--acc:#7E6B4F;--acc2:#5F5342;--line:#E6E3DB;--tint:#F2F0EA;--ok:#5B7A62;--okbg:#EDF3EF;--oktx:#46614E;--warn:#8E4A3B;--warnbg:#F7ECE8;--amtx:#7A6539;--ambg:#F5F1E6}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+#app{display:flex;max-width:1080px;margin:0 auto;min-height:100vh}
+#side{width:270px;flex:none;padding:22px 14px 40px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow-y:auto}
+.bk{font-family:Georgia,"Songti SC",serif;font-size:19px;font-weight:700;letter-spacing:1px}
+.bk em{font-style:normal;color:var(--acc)}
+.sub{font-size:12px;color:var(--ink2);margin:4px 0 14px}
+.progress{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.progress b{font-size:13px}
+.pbar{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--acc);border-radius:3px;transition:width .3s}
+#evidChips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+#evidChips button{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:4px 10px;font-size:12px;color:var(--ink2);cursor:pointer}
+#evidChips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#search{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;background:var(--card);margin-bottom:12px;outline:none}
+#search:focus{border-color:var(--acc)}
+#tree a{display:block;text-decoration:none;color:var(--ink);font-size:13px;padding:6px 10px;border-radius:8px;line-height:1.5}
+#tree a.tboard{font-weight:700;color:var(--acc2);font-size:13.5px;margin-top:10px;background:none}
+#tree a.titem{padding-left:24px;color:var(--ink2)}
+#tree a:hover{background:var(--tint)}
+#tree a.on{background:var(--tint);color:var(--ink);font-weight:600;box-shadow:inset 3px 0 0 var(--acc)}
+#tree a.learned::after{content:" ✓";color:var(--ok);font-weight:700}
+#tree a.on.learned::after{color:var(--ok)}
+#main{flex:1;min-width:0;padding:26px 30px 90px}
+#content{max-width:720px}
+.page{display:none}
+.page.vis{display:block}
+.page h2{font-family:Georgia,"Songti SC",serif;font-size:22px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:16px;position:relative}
+.card.flash{animation:fl 1.2s}
+@keyframes fl{0%{background:#EFE9DC}100%{background:var(--card)}}
+.c-head{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+.card h3{font-size:17px;line-height:1.5}
+.evb{flex:none;font-size:12px;border-radius:6px;padding:2px 8px;white-space:nowrap;font-weight:600}
+.ev-S{background:var(--okbg);color:var(--oktx)} .ev-E{background:var(--ambg);color:var(--amtx)} .ev-X{background:var(--warnbg);color:var(--warn)}
+.view{margin:10px 0 8px;text-align:justify}
+.evn{font-size:13px;color:var(--ink2);background:var(--tint);border-radius:8px;padding:8px 12px;margin:8px 0}
+.evn b{color:var(--acc2)}
+.how,.pit{margin:10px 0}
+.pb-t{font-size:13px;font-weight:700;margin-bottom:4px}
+.how .pb-t{color:var(--ok)} .pit .pb-t{color:var(--warn)}
+.how ul,.pit ul{padding-left:20px}
+.how li,.pit li{margin:4px 0;font-size:14px}
+blockquote{font-family:Georgia,"Songti SC",serif;background:var(--tint);border-left:3px solid var(--acc);border-radius:0 10px 10px 0;padding:12px 16px;font-size:15px;color:var(--ink);margin:12px 0}
+.src{display:block;font-size:12px;color:var(--ink2);margin-top:4px;font-family:-apple-system,"PingFang SC",sans-serif}
+.learn{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer}
+.learn.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.frame{margin:12px 0}
+.fr{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.fr b{flex:none;width:70px;color:var(--acc2)}
+.pitlist{margin-top:10px}
+.pitrow{display:flex;gap:12px;padding:10px 6px;border-bottom:1px dashed var(--line);color:var(--ink);text-decoration:none;font-size:14.5px;cursor:pointer;align-items:baseline}
+.pitrow:hover{background:var(--tint);border-radius:8px}
+.pn{color:var(--warn);font-weight:700;flex:none;font-size:13px}
+.actg{margin:14px 0}
+.ag-t{font-size:14px;font-weight:700;color:var(--acc2);margin-bottom:6px}
+.act{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:14.5px;cursor:pointer}
+.act input{width:16px;height:16px;margin-top:4px;accent-color:var(--ok);flex:none}
+.act input:checked + span{color:var(--ink2);text-decoration:line-through}
+.nav{display:flex;gap:10px;margin-top:6px}
+.nav button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:11px;font-size:14px;cursor:pointer}
+.nav button:hover:not(:disabled){border-color:var(--acc);color:var(--acc2)}
+.nav button:disabled{opacity:.4;cursor:default}
+.hit-info{font-size:12px;color:var(--acc2);padding:6px 10px}
+mark{background:#EEE5CE;border-radius:3px;padding:0 2px}
+#menuBtn,#mask{display:none}
+@media (max-width:768px){
+  #side{display:none;position:fixed;left:0;top:0;bottom:0;width:84%;max-width:330px;z-index:50;box-shadow:4px 0 24px rgba(0,0,0,.18);background:var(--bg)}
+  #side.open{display:block}
+  #mask{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:49}
+  #mask.open{display:block}
+  #menuBtn{display:block;position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:48;width:48px;height:48px;border-radius:50%;border:none;background:var(--acc);color:#fff;font-size:20px;box-shadow:0 4px 14px rgba(126,107,79,.35)}
+  #main{padding:18px 14px 110px}
+  .card{padding:16px 14px;border-radius:12px}
+  .c-head{flex-direction:column-reverse;gap:6px}
+}
+</style>
+</head>
+<body>
+<noscript><div style="padding:30px;font-size:16px">本面板需要启用 JavaScript。若在 iOS 微信内预览不渲染，请点右上角「···」选择「在浏览器打开」。</div></noscript>
+<div id="app">
+  <aside id="side">
+    <div class="bk">纳瓦尔宝典<br><em>实践指导手册</em></div>
+    <div class="sub">理论依据 · 方法论 · 避坑 · 落地行动</div>
+    <div class="progress"><b>已学 <span id="pTxt">0/34</span></b><div class="pbar"><i id="pBar"></i></div></div>
+    <div id="evidChips">
+      <button data-ev="all" class="on">全部</button>
+      <button data-ev="S" class="ev-S">科学支撑</button>
+      <button data-ev="E" class="ev-E">经验智慧</button>
+      <button data-ev="X" class="ev-X">存疑提示</button>
+    </div>
+    <input id="search" type="search" placeholder="搜索观点/做法/避坑…" autocomplete="off">
+    <nav id="tree"><a class="tboard" data-bi="0" href="#b-frame">一张图看懂纳瓦尔</a>
+<a class="titem" data-bi="0" data-jump="USAGE">手册使用说明</a>
+<a class="tboard" data-bi="1" href="#b-wealth">财富与赚钱</a>
+<a class="titem" data-bi="1" data-jump="w1">赚钱是一门技能，方向大于努力</a>
+<a class="titem" data-bi="1" data-jump="w2">出租时间不可能致富，要持有股权</a>
+<a class="titem" data-bi="1" data-jump="w3">专长 = 无法通过培训获得的知识</a>
+<a class="titem" data-bi="1" data-jump="w4">杠杆决定回报倍数：优先用「不需要许可」的杠杆</a>
+<a class="titem" data-bi="1" data-jump="w5">以个人名义承担责任，换取信誉杠杆</a>
+<a class="titem" data-bi="1" data-jump="w6">运气可以被工程化：四种运气</a>
+<a class="titem" data-bi="1" data-jump="w7">一切回报来自复利：别打断它</a>
+<a class="titem" data-bi="1" data-jump="w8">给自己的时间定价：设定一个极高的时薪</a>
+<a class="titem" data-bi="1" data-jump="w9">重新定义退休：不为想象的明天牺牲今天</a>
+<a class="tboard" data-bi="2" href="#b-judge">判断力与学习</a>
+<a class="titem" data-bi="2" data-jump="j1">智慧的定义：知道行为的长期后果</a>
+<a class="titem" data-bi="2" data-jump="j2">清晰思考的前提：直面真相，停止自欺</a>
+<a class="titem" data-bi="2" data-jump="j3">装一套心智模型工具箱（纳瓦尔的精选清单）</a>
+<a class="titem" data-bi="2" data-jump="j4">阅读方法论：读原典、读得慢、读得快乐</a>
+<a class="titem" data-bi="2" data-jump="j5">决策三戒：长期主义、戒习得反应、情绪时不开盘</a>
+<a class="tboard" data-bi="3" href="#b-happy">幸福与心态</a>
+<a class="titem" data-bi="3" data-jump="h1">幸福是一种可以学习的技能</a>
+<a class="titem" data-bi="3" data-jump="h2">欲望 = 你和自己签的「不开心契约」</a>
+<a class="titem" data-bi="3" data-jump="h3">幸福需要活在当下：大脑的默认模式是幸福敌人</a>
+<a class="titem" data-bi="3" data-jump="h4">嫉妒：换位测试一次就治好</a>
+<a class="titem" data-bi="3" data-jump="h5">接受无法改变的：改变/接受/逃避三选一</a>
+<a class="titem" data-bi="3" data-jump="h6">幸福的本质是平和，不是兴奋</a>
+<a class="titem" data-bi="3" data-jump="h7">成功不一定带来幸福：享乐适应是默认结局</a>
+<a class="tboard" data-bi="4" href="#b-body">身体与习惯</a>
+<a class="titem" data-bi="4" data-jump="b1">健康排在所有事情前面</a>
+<a class="titem" data-bi="4" data-jump="b2">生命公式：健康 = 锻炼 + 饮食 + 睡眠</a>
+<a class="titem" data-bi="4" data-jump="b3">饮食：控制质量优于控制数量，警惕糖+脂肪组合</a>
+<a class="titem" data-bi="4" data-jump="b4">每天锻炼：情绪稳定的最低成本方案</a>
+<a class="titem" data-bi="4" data-jump="b5">冥想：给意识做「间歇性禁食」</a>
+<a class="titem" data-bi="4" data-jump="b6">冷水澡与「痛苦来自逃避」的课</a>
+<a class="titem" data-bi="4" data-jump="b7">习惯就是一切：一年只改一个习惯</a>
+<a class="tboard" data-bi="5" href="#b-phil">生活哲学</a>
+<a class="titem" data-bi="5" data-jump="p1">做最真实的自己：伪装是长期复利的负资产</a>
+<a class="titem" data-bi="5" data-jump="p2">解放自己：从「想做什么就做什么」到「不想做什么就不做什么」</a>
+<a class="titem" data-bi="5" data-jump="p3">诚实是默认策略：具体地表扬，泛泛地批评</a>
+<a class="titem" data-bi="5" data-jump="p4">理性佛教：把教义当假设，把生活当实验室</a>
+<a class="titem" data-bi="5" data-jump="p5">生命的意义：重要的不是答案，而是问题</a>
+<a class="titem" data-bi="5" data-jump="p6">纳瓦尔的五个不妥协（价值观清单）</a>
+<a class="tboard" data-bi="6" href="#b-pit">避坑清单</a>
+<a class="tboard" data-bi="7" href="#b-act">落地行动清单</a></nav>
+  </aside>
+  <main id="main"><div id="content">
+<section class="page" id="b-frame" data-b="frame"><h2>一张图看懂纳瓦尔</h2><div class="card"><div class="c-head"><h3>纳瓦尔的人生算法（生命公式一，2008）</h3></div><p class="view">把人生目标拆成可执行的变量：幸福、健康、财富逐级分解，每个变量都是可操作的输入项。</p><div class="frame"><div class="fr"><b>幸福</b><span>= 健康 + 财富 + 良好的人际关系</span></div><div class="fr"><b>健康</b><span>= 锻炼 + 饮食 + 睡眠</span></div><div class="fr"><b>睡眠</b><span>= 不要闹钟 + 8～9 小时 + 昼夜节律</span></div><div class="fr"><b>财富</b><span>= 收入 + 财富 × 投资回报率</span></div><div class="fr"><b>收入</b><span>= 责任 + 杠杆 + 专长</span></div><div class="fr"><b>杠杆</b><span>= 资本 + 人力 + 知识产权（代码与媒体=无需许可）</span></div><div class="fr"><b>专长</b><span>= 无法通过培训获得的知识</span></div><div class="fr"><b>投资回报</b><span>= 买入并持有 + 估值 + 安全边际</span></div></div><div class="evn"><b>依据</b> 睡眠与锻炼的表述有较强医学证据；公式整体是个人框架，用于自查结构而非精确计算。</div><blockquote>「这些不是定义，而是成功的算法。」<span class="src">— 额外推荐·生命公式一 p.217</span></blockquote></div><div class="card" data-ev="E"><div class="c-head"><h3>个人原则 2016 · 金句墙</h3><span class="evb ev-E">经验智慧</span></div><p class="view">纳瓦尔写给自己的原则清单（节选六则，原文逐字）：</p><div class="frame"><div class="fr"><b>想法</b><span>观察每一个想法（自问：「为什么我会有这个想法？」）</span></div><div class="fr"><b>爱</b><span>爱是给予，不是接受。</span></div><div class="fr"><b>苦难</b><span>生命的伟大在很大程度上源于苦难。</span></div><div class="fr"><b>共事</b><span>如果不想跟一个人共事一生，那就一天都不要和他共事。</span></div><div class="fr"><b>次序</b><span>健康、爱和使命，以此为序，其他的都不重要。</span></div><div class="fr"><b>赚钱</b><span>用头脑赚钱，而不是用时间赚钱。</span></div></div><blockquote>「99%的努力终将白费。」<span class="src">— 个人原则 p.219</span></blockquote></div><div class="card"><div class="c-head"><h3>这本手册怎么用</h3></div><p class="view">每张卡片 = 纳瓦尔的观点 + 证据分级 + 可执行做法 + 避坑点。证据分三级：<span class="evb ev-S">有科学支撑</span>（与现有研究一致）<span class="evb ev-E">经验智慧</span>（个人实践与观察，逻辑自洽但无对照实验）<span class="evb ev-X">存疑提示</span>（证据薄弱或有健康风险，谨慎采纳）。</p><p class="view">建议路径：先读「一张图」与「避坑清单」，再按自己的主诉进对应板块；「落地行动清单」勾选项本地记忆进度。想看某条的原书上下文，用原文版面板对照（卡片末尾标注章节与页码）。</p><div class="evn"><b>诚实声明</b> 本手册为二手提炼：观点忠实于《纳瓦尔宝典》原文（金句均摘自原文），但证据分级由编者标注，纳瓦尔本人未必同意每条分类。「怎么做」一栏中的具体数字与周期（如每周 1 小时、24 小时冷静期、66 天）为编者落地化参数，原书只给原则，请按自身情况调整。</div></div></section>
+<section class="page" id="b-wealth" data-b="wealth"><h2>财富与赚钱</h2><div class="card ev-E" id="c-w1" data-ev="E"><div class="c-head"><h3>赚钱是一门技能，方向大于努力</h3><span class="evb">经验智慧</span></div><p class="view">赚钱不是想做就能做的事，而是一门可以学习的技能。努力程度与赚钱多少关系不大——关键是「做什么、和谁一起做、什么时候做」这三个选择，选择错了再拼也只是低效内卷。</p><div class="evn"><b>依据</b> 纳瓦尔个人职业观察。与经济学「人力资本回报不均」现象相容：收入差异更多来自赛道与稀缺性，而非工时。注意是经验提炼，非实验结论。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>每周固定留 1 小时只想「方向题」：我在做什么？和谁做？时机对不对？</li><li>把「更努力」从解决方案清单里删掉，先列「换方向」的选项再比较</li><li>复盘收入构成：哪些来自可积累的技能，哪些只是按小时卖时间</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>用加班时长感动自己</li><li>在错误赛道上靠自律硬扛</li></ul></div><blockquote>「赚钱跟工作的努力程度没什么必然联系。」<span class="src">— 第一章·积累财富 p.29</span></blockquote><button class="learn" data-id="w1">✎ 学到了</button></div><div class="card ev-E" id="c-w2" data-ev="E"><div class="c-head"><h3>出租时间不可能致富，要持有股权</h3><span class="evb">经验智慧</span></div><p class="view">靠按小时卖时间（打工工资）没有财务自由的路径。你必须拥有股权——企业所有权、分红权、产品版权——让收入在你睡觉时也能产生。</p><div class="evn"><b>依据</b> 个人经验提炼，逻辑基础是「所有权让收入与工时解耦」。与创业/投资实务共识一致，但对打工者适用度需打折（不是人人该创业）。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>盘点收入结构：工资之外，有没有任何一项「所有权收入」（期权/版权/分红/产品）？</li><li>在雇主体系内争取类股权待遇（期权/利润分享/核心项目 ownership）</li><li>把可产品化的能力往「睡后收入」方向做：课程、软件、内容、设计模板</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>把高工资误当财务自由</li><li>永远只做「股东之外」的角色</li></ul></div><blockquote>「没有股权，就没有通往财务自由的路径。」<span class="src">— 第一章·创立企业或买入股权 p.50</span></blockquote><button class="learn" data-id="w2">✎ 学到了</button></div><div class="card ev-E" id="c-w3" data-ev="E"><div class="c-head"><h3>专长 = 无法通过培训获得的知识</h3><span class="evb">经验智慧</span></div><p class="view">赚钱的护城河是「专长」：社会需要、但培训学校教不出来的能力。它来自真正的兴趣和热爱，而不是追逐热点。判断标准很简单——这件事对你是玩耍，对别人是苦差。</p><div class="evn"><b>依据</b> 与经济学比较优势理论相容（做你相对更擅长且难以复制的事）。专长识别法是经验之谈，无实验验证，但可操作性强。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>回忆孩提/学生时代「不费吹灰之力就做得比别人好」的事——问父母和发小最准</li><li>做「像玩耍测试」：别人觉得枯燥你却会上瘾的事，记进清单</li><li>刻意组合两个领域（如 售卖×技术、写作×专业），交集处最难被培训复制</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>追风口学「人人都在学」的技能</li><li>把自己不擅长也不喜欢的事当职业主轴</li><li>陷入同质化竞争——避开竞争的办法是做独一无二的自己</li></ul></div><blockquote>「如果社会可以培训你，那么社会也可以培训他人来取代你。」<span class="src">— 第一章·找到天赋所在，积累专长 p.36</span></blockquote><button class="learn" data-id="w3">✎ 学到了</button></div><div class="card ev-E" id="c-w4" data-ev="E"><div class="c-head"><h3>杠杆决定回报倍数：优先用「不需要许可」的杠杆</h3><span class="evb">经验智慧</span></div><p class="view">三种杠杆：劳动力（管人，古老而难）、资本（用钱放大决策，有门槛）、复制边际成本为零的产品（书籍/媒体/代码——不需任何人批准，普通人最触手可及）。现代人二分法：用了杠杆的人 vs 没用杠杆的人。</p><div class="evn"><b>依据</b> 杠杆分类是概念框架，非实验结论；但「代码与媒体零边际成本放大个人产出」与平台经济现实一致。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>把每次重复性输出产品化：一次写成文档/模板/脚本，而不是每次口头讲</li><li>优先积累无许可杠杆：写代码、写文章、做视频——不需要老板点头就能开始</li><li>劳动力杠杆最后碰：管人成本高，先让产品替你工作</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>只会用「多招人/多加班」放大产出</li><li>产品做完不敢发布（零边际成本杠杆的威力在传播）</li></ul></div><blockquote>「在所有不需要他人许可就能使用的杠杆中，代码可以说是最强大的一种。」<span class="src">— 第一章·找到杠杆 p.53</span></blockquote><button class="learn" data-id="w4">✎ 学到了</button></div><div class="card ev-E" id="c-w5" data-ev="E"><div class="c-head"><h3>以个人名义承担责任，换取信誉杠杆</h3><span class="evb">经验智慧</span></div><p class="view">勇于以个人名义公开做事、承担商业风险。社会会根据责任大小、股权多少、杠杆高低回报你。用真名发声、敢被评价，是普通人建立信誉的起点。</p><div class="evn"><b>依据</b> 经验提炼。与「个人品牌溢价」现象一致；风险面（公开失败的成本）需自行权衡。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>在真实署名场合输出（专栏/开源仓库/行业社区），积累可检索的信誉资产</li><li>接有明确署名和成败归属的任务，而不是隐身协作</li><li>署名前先想清楚「公开失败」的损失是否可承受，再决定投入多深</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>永远匿名潜水（信誉无法复利）</li><li>不为失败设止损线，一把梭哈</li></ul></div><blockquote>「社会将根据责任大小、股权多少和杠杆效应回报你。」<span class="src">— 第一章·承担责任 p.48</span></blockquote><button class="learn" data-id="w5">✎ 学到了</button></div><div class="card ev-E" id="c-w6" data-ev="E"><div class="c-head"><h3>运气可以被工程化：四种运气</h3><span class="evb">经验智慧</span></div><p class="view">运气分四种：①撞大运（不可控）②坚持行动撞出来的运气 ③专业敏感度发现的运气 ④独特人格吸引来的运气。前三种都可以主动制造——把「等运气」改成「撒网+练眼+立人设」。</p><div class="evn"><b>依据</b> 概念框架，无实验验证；但与「运气由行动密度与环境暴露放大」的实务共识一致。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>提高行动密度：同一周期内多试几件事（对应运气②）</li><li>深耕一个领域到「新机会一出现你就看得懂」（对应运气③）</li><li>公开表达你的独特组合，让人一遇到相关问题就想到你（对应运气④）</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>把「没运气」当不行动的理由</li><li>撒网太散，每个领域都没到「看得懂突破」的深度</li></ul></div><blockquote>「幸运会眷顾有准备的大脑。」<span class="src">— 第一章·如何获得运气 p.79</span></blockquote><button class="learn" data-id="w6">✎ 学到了</button></div><div class="card ev-S" id="c-w7" data-ev="S"><div class="c-head"><h3>一切回报来自复利：别打断它</h3><span class="evb">有科学支撑</span></div><p class="view">财富、人际关系、知识，全部按复利运作。复利的前提是不打断：频繁换赛道、换圈子、换领域，等于每年把本金取出来重存。耐心是复利的一部分——「大凡优秀之人，假以时日，都会大放异彩」。</p><div class="evn"><b>依据</b> 复利数学是确定性事实；扩展到事业/关系/知识属于纳瓦尔的类比外推（标经验面）。行为面有支持：技能与信任的累积优势在实证研究中稳定存在。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>给每件重要的事（技能/关系/投资）设「最低持有期」，期内只加注不撤资</li><li>用「10 年后是否增值」筛选择业、择友、学习对象</li><li>定期检查：我有没有在为短期诱惑清空长期仓位？</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>三年换赛道、两年换圈子，每次都从零起步</li><li>掐算时间等成功，等不到就想跑</li></ul></div><blockquote>「生活中所有的回报，无论是财富、人际关系，还是知识，都来自复利。」<span class="src">— 第一章·投资交友，着眼长远 p.45 / 保持耐心 p.86</span></blockquote><button class="learn" data-id="w7">✎ 学到了</button></div><div class="card ev-E" id="c-w8" data-ev="E"><div class="c-head"><h3>给自己的时间定价：设定一个极高的时薪</h3><span class="evb">经验智慧</span></div><p class="view">决策时给时间标价。纳瓦尔年轻时反复告诉自己「我的时薪是 5000 美元」，虽然当时实际值约 1000——敢定价才敢拒绝低价值事务：一趟取货=时薪×车程，算完就不该亲自去。原则：先相信自己很值钱；能花钱买回时间就花钱，不要犹豫。</p><div class="evn"><b>依据</b> 与经济学机会成本概念一致；「心理时薪」是个人定价法，无实验验证。纳瓦尔自己也承认曾为退扬声器跟电工吵架，属于反面教材。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>给自己定一个「心理时薪」写下来（宁可虚高，用它筛掉不值得亲自做的事）</li><li>决策时把时间换算成钱：这事花 3 小时=时薪×3，还值得亲自做吗？</li><li>低价值跑腿/退换货/帮修优先花钱外包，不为小钱耗大块时间</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>为省小钱浪费大块时间</li><li>时薪只用来对外报价，不对内过滤自己的决策</li></ul></div><blockquote>「给自己的时间设定价格，用时薪计算时间价值。」<span class="src">— 第一章·分清主次，聚焦重点 p.66</span></blockquote><button class="learn" data-id="w8">✎ 学到了</button></div><div class="card ev-E" id="c-w9" data-ev="E"><div class="c-head"><h3>重新定义退休：不为想象的明天牺牲今天</h3><span class="evb">经验智慧</span></div><p class="view">退休≠65 岁领退休金，而是「不再为了想象中的明天而牺牲今天」。三条路径：存够钱靠被动收入；把开销降到接近零；做真正热爱的事，有钱没钱都乐在其中。看透升职赚钱都是游戏，结果就不那么重要。</p><div class="evn"><b>依据</b> 定义性框架；路径③与内在动机研究（做热爱的事可持续投入）方向一致。无对照实验。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>自检：我现在做的事里，有多少是「为想象的明天」牺牲今天？列出来</li><li>三条路径里选主攻：提高被动收入 / 降低固定开销 / 把兴趣职业化</li><li>用「游戏视角」给结果减压：看透游戏本质后，输赢都不再绑架你</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>把退休当 65 岁以后的事，今天全押给加班</li><li>被动收入没影就先「裸辞修行」</li></ul></div><blockquote>「退休就是不再为了想象中的明天而牺牲今天。」<span class="src">— 第一章·找到如玩耍般的工作 p.73</span></blockquote><button class="learn" data-id="w9">✎ 学到了</button></div></section>
+<section class="page" id="b-judge" data-b="judge"><h2>判断力与学习</h2><div class="card ev-E" id="c-j1" data-ev="E"><div class="c-head"><h3>智慧的定义：知道行为的长期后果</h3><span class="evb">经验智慧</span></div><p class="view">智慧 = 知道个人行为的长期后果；把智慧用于解决外部问题，就是判断力。赚钱应该靠判断力而不是工时——判断准确率差 10%，在杠杆加持下价值天差地别。</p><div class="evn"><b>依据</b> 定义性框架；「决策质量在杠杆下被放大」与委托-代理理论一致。个体如何提升判断力，本身无速效药。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>做重大决定前强制写「10 天 / 10 个月 / 10 年」三档后果推演</li><li>为自己的判断记账：写下决策理由，半年后回头对答案</li><li>优先在「决策可复用」的领域投入精力</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>只看眼前收益，不推演长期连锁</li><li>从不复盘旧判断，错误模式年年重演</li></ul></div><blockquote>「我对智慧的定义是“知道个人行为的长期后果”。」<span class="src">— 第二章·判断力 p.89</span></blockquote><button class="learn" data-id="j1">✎ 学到了</button></div><div class="card ev-S" id="c-j2" data-ev="S"><div class="c-head"><h3>清晰思考的前提：直面真相，停止自欺</h3><span class="evb">有科学支撑</span></div><p class="view">看清真相是痛苦但必须的功课——痛苦的时刻就是真相大白的时刻。而身份和标签是挡在真相前最大的墙：你越是「某某人」，越难承认与身份相悖的事实。</p><div class="evn"><b>依据</b> 与认知科学强证据一致：确认偏误、动机性推理、身份威胁下的信念固着都有大量实验支持。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>陈述判断前先自问：「如果我身份相反/利益相反，我会怎么评价这件事？」</li><li>把「我希望是真的」和「证据显示是真的」分两栏写下来</li><li>重要决定前找一个「无利益相关者」专门唱反调</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>用「我是老司机/我是科班出身」替代论据</li><li>只看支持自己的信源</li></ul></div><blockquote>「痛苦的时刻就是真相大白的时刻。」<span class="src">— 第二章·如何清晰地思考 p.93</span></blockquote><button class="learn" data-id="j2">✎ 学到了</button></div><div class="card ev-E" id="c-j3" data-ev="E"><div class="c-head"><h3>装一套心智模型工具箱（纳瓦尔的精选清单）</h3><span class="evb">经验智慧</span></div><p class="view">有效决策靠原则和心智模型。纳瓦尔的精选：进化论、博弈论、复利、黑天鹅/尾部事件、委托-代理问题、微观经济供需、基础概率统计。</p><div class="evn"><b>依据</b> 模型本身多为主流学科基础（标经验选单而非原创理论）。价值在「精选+常备常调取」，效果取决于使用者基本功。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>每季度精读一本对应基础教材（微观经济学/概率统计优先），不读解读版</li><li>遇重大决策时强制过一遍清单：这里有委托代理问题吗？尾部风险多大？供需结构如何？</li><li>用自己的话给每个模型写 3 行「何时适用/何时失效」卡片</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>囤模型名词不会用（模型是思考工具不是社交谈资）</li><li>一个模型打天下，无视适用边界</li></ul></div><blockquote>「做决策要具体问题具体分析，有效决策需要的是原则和心智模型。」<span class="src">— 第二章·发现好的心智模型 p.102</span></blockquote><button class="learn" data-id="j3">✎ 学到了</button></div><div class="card ev-S" id="c-j4" data-ev="S"><div class="c-head"><h3>阅读方法论：读原典、读得慢、读得快乐</h3><span class="evb">有科学支撑</span></div><p class="view">不比读书速度，书越好越要慢读、重读。读基础教科书和原著，不读二手解读；为好奇心而读，一旦热爱阅读，你将获得终极元技能——能换来其他任何东西。</p><div class="evn"><b>依据</b> 与学习科学一致：精细加工、间隔重复、深度加工都优于快刷；「原著 vs 解读」对应信息保真度问题。但无系统实验专门验证本条全表述。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>每个月 1 本经典 + 允许自己随时重读旧书（重读不是浪费）</li><li>拿「这本书是否让我欲罢不能」当筛选器，读不下去就换，不硬啃</li><li>读基础学科以「算术级理解」为目标：能复述、能举例、能算出来</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>追书单数量、晒打卡截图</li><li>用解读版/浓缩版替代原著</li><li>把读书当任务，失去好奇心主线</li></ul></div><blockquote>「不要比谁读书更快。书越好，你越要慢慢阅读、慢慢吸收。」<span class="src">— 第二章·学会热爱阅读 p.113</span></blockquote><button class="learn" data-id="j4">✎ 学到了</button></div><div class="card ev-S" id="c-j5" data-ev="S"><div class="c-head"><h3>决策三戒：长期主义、戒习得反应、情绪时不开盘</h3><span class="evb">有科学支撑</span></div><p class="view">选择长期受益最大的做法；警惕把成功归因于自己时的认知偏差；摆脱旧的习得性反应。情绪激动时大脑系统1接管——此时做的重大决定几乎都要返工。</p><div class="evn"><b>依据</b> 与双系统理论（Kahneman）、情绪损害决策质量的实证研究一致。原书表述为经验，学理支撑扎实。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>给「重大决策」设冷静期规则：情绪峰值 24 小时内只收集信息不拍板</li><li>决策前先列「我的哪些偏见在场」</li><li>执行后做「决定日志」：当时情绪状态 + 预期 + 实际结果</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>愤怒/兴奋当口立誓、辞职、下单</li><li>把「我直觉强」当免检通行证</li></ul></div><blockquote>「执怒就像握了一把丢向他人的热煤炭，被烫伤的人反而是你。」<span class="src">— 第二章·学习决策技巧 p.98 / 个人原则 p.219</span></blockquote><button class="learn" data-id="j5">✎ 学到了</button></div></section>
+<section class="page" id="b-happy" data-b="happy"><h2>幸福与心态</h2><div class="card ev-S" id="c-h1" data-ev="S"><div class="c-head"><h3>幸福是一种可以学习的技能</h3><span class="evb">有科学支撑</span></div><p class="view">幸福不是天生性格，而是像健身一样的技能：可以通过习惯、练习和选择来提高。前提是先相信它是技能——一旦相信，你就从「性格悲观」的宿命里解套了。</p><div class="evn"><b>依据</b> 部分支持：积极心理学实证（幸福干预、感恩练习、行为激活）显示幸福感可通过训练提升；个体差异基因基线也存在（纳瓦尔自己也说基因定上下限）。整体方向有据，幅度因人而异。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>把「提高幸福」当健身计划排进日程，而不是等情绪自己好起来</li><li>广泛试错找到自己的「定心活动」：冥想/冲浪/烹饪/写作，试到进入沉浸状态为止</li><li>测基线：给当下幸福感打分（1-10），每月复测看趋势</li><li>刻意选择同行者：工作时和比自己成功的人在一起，玩耍时和比自己快乐的人在一起</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>把「我就是这性格」当免责声明</li><li>只试一种方法失败就放弃</li></ul></div><blockquote>「获取平和与幸福其实是一种技能，这种技能不是与生俱来的。」<span class="src">— 第三章·幸福是一种技能 p.120 / 幸福源于好习惯 p.141</span></blockquote><button class="learn" data-id="h1">✎ 学到了</button></div><div class="card ev-E" id="c-h2" data-ev="E"><div class="c-head"><h3>欲望 = 你和自己签的「不开心契约」</h3><span class="evb">经验智慧</span></div><p class="view">欲望的意思是「不得到它我就不快乐」。痛苦不来自目标本身，而来自同时挂着多个欲望。解法：一次只保留一个最重要的欲望，其余主动放下——这不是放弃进取，是给幸福腾出内存。</p><div class="evn"><b>依据</b> 与佛学「渴爱」、斯多葛控制二分法一脉相承；心理学上「目标冲突损害幸福感」有实证支持。单一欲望法是个人实践，无对照实验。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>写当前欲望清单，标出唯一保留项，其余写「暂缓执行」贴在可见处</li><li>新欲望冒头时走「替换制」：想加一个，必须先关掉一个</li><li>区分「欲望」与「任务」：任务是过程，欲望是「没有它我不开心」的执念</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>同时追升职、副业、健身、感情还都想满分</li><li>用欲望数量营造人生充实感</li></ul></div><blockquote>「欲望就是你跟自己的约定，约定的内容是：不得到我想要的东西，我是不会快乐的。」<span class="src">— 第三章·欲望是主动选择的不开心 p.132 / 于接受中寻找幸福 p.156</span></blockquote><button class="learn" data-id="h2">✎ 学到了</button></div><div class="card ev-S" id="c-h3" data-ev="S"><div class="c-head"><h3>幸福需要活在当下：大脑的默认模式是幸福敌人</h3><span class="evb">有科学支撑</span></div><p class="view">大脑大部分时间在悔恨过去、规划未来，唯独不在当下。过去就是过去了——既往不恋；把弥补缺憾的希望寄托于未来，只会永远缺席现在。</p><div class="evn"><b>依据</b> 与正念研究一致：默认模式网络（DMN）过度活跃与负面情绪相关，正念训练可降低反刍思维（Killingsworth &amp; Gilbert 2010：走神的心经常不快乐）。支持较强。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>给「走神」装计时器：发现自己在悔恨/焦虑时，报出眼前 3 样实物回到当下</li><li>吃饭/走路/洗澡时只做这一件事，不叠加上信息流</li><li>把「过去的遗憾」写成清单做完即封存，不滚动播放</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>把「忙碌规划未来」当充实</li><li>用刷手机的方式「放松」（实际是给大脑更多噪音）</li></ul></div><blockquote>「思考的间隙即开悟。」<span class="src">— 第三章·幸福需要活在当下 p.128</span></blockquote><button class="learn" data-id="h3">✎ 学到了</button></div><div class="card ev-E" id="c-h4" data-ev="E"><div class="c-head"><h3>嫉妒：换位测试一次就治好</h3><span class="evb">经验智慧</span></div><p class="view">嫉妒别人 = 只嫉妒他的某个方面，却没看到他的全部人生。真正的解药是想通：把他的整个人生（连同所有阴暗面）与你完整交换，你愿意吗？答案几乎总是「不换」。</p><div class="evn"><b>依据</b> 心理技巧，无对照实验；与「社会比较破坏幸福感」实证一致（向上比较引发嫉妒与自我贬低）。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>嫉妒冒头时做「整全交换测试」：他的全部人生换你的一切，换吗？</li><li>把嫉妒对象清单改写成「他的哪一点我想学」——嫉妒转成教材</li><li>减少嫉妒燃料：比较发生最多的 App 排前三个，考虑卸载或限时</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>一边嫉妒一边继续刷制造嫉妒的信息流</li><li>把羡慕憋成自我贬低</li></ul></div><blockquote>「归根到底，它并不能改善你的生活，只会让你不快乐。」<span class="src">— 第三章·嫉妒是幸福的敌人 p.139</span></blockquote><button class="learn" data-id="h4">✎ 学到了</button></div><div class="card ev-S" id="c-h5" data-ev="S"><div class="c-head"><h3>接受无法改变的：改变/接受/逃避三选一</h3><span class="evb">有科学支撑</span></div><p class="view">面对任何状况只有三条路：改变它、接受它、逃避它。改变是欲望，在接受之前会持续痛苦。接受不了大目标时，从坦然面对死亡这个终极事实开始——它会重新校准所有事情的权重。</p><div class="evn"><b>依据</b> 与接纳承诺疗法（ACT）核心一致：接纳不可控、投入价值行动可减轻痛苦，RCT 证据较多。「死亡校准」为个人修行法。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>遇卡壳事件先三分类：能改变吗？能接受吗？只能逃吗？——每周复盘一次分类是否做对</li><li>做「死亡校准」：想象 1 万年后无人记得你，再问眼前这件事值不值得焦虑</li><li>接受不等于躺平：接受的是「事实」，不放弃的是「行动」</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>在不改变的事实上无限内耗</li><li>把「接受」当成逃避行动的借口</li></ul></div><blockquote>「无论面对何种状况，你都有三种选择：改变现状，接受现状，逃避现状。」<span class="src">— 第三章·于接受中寻找幸福 p.156</span></blockquote><button class="learn" data-id="h5">✎ 学到了</button></div><div class="card ev-S" id="c-h6" data-ev="S"><div class="c-head"><h3>幸福的本质是平和，不是兴奋</h3><span class="evb">有科学支撑</span></div><p class="view">幸福更接近平和而非快乐。大多数人都有如影随形的轻微焦虑——它源于大脑一刻不停地念叨「下一步」。解法不是对抗，而是觉察后自问：「我是想执着于这些想法，还是想重获内心的平静？」</p><div class="evn"><b>依据</b> 与正念研究一致：对念头的「觉察而不对抗」（认知解离）可降低反刍思维与焦虑；「平和优先于兴奋」是价值取向，属个人偏好。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>焦虑冒头时先不做事，坐下 2 分钟只观察念头，不评判</li><li>用原文问句自问：「执着于这些想法，还是重获平静？」然后选后者</li><li>每天留一段「什么都不做」时间（不读书不听音乐不看手机），练坐得住</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>用娱乐刺激覆盖焦虑（越盖越厚）</li><li>把「有事要做」的催促感当成必须服从的指令</li></ul></div><blockquote>「我是想一直执着于这些想法，还是想重获内心的平静？」<span class="src">— 第三章·幸福需要心境平和 p.130</span></blockquote><button class="learn" data-id="h6">✎ 学到了</button></div><div class="card ev-S" id="c-h7" data-ev="S"><div class="c-head"><h3>成功不一定带来幸福：享乐适应是默认结局</h3><span class="evb">有科学支撑</span></div><p class="view">幸福=满足现状，成功源于对现状不满，两者只能选一个。纳瓦尔自述完全符合享乐适应：再好的东西很快习惯，不再带来刺激。身边更成功的人并不更幸福。幸福的秘诀在于知道何时停下劳作、开始随心玩耍。</p><div class="evn"><b>依据</b> 享乐适应（hedonic adaptation）是实证心理学的成熟概念；「收入与幸福感边际递减」也有较充分证据。原书为个人经验陈述，学理支撑扎实。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>给「得到后的快乐」预期打折：买前写下预计快乐值，一个月后回看实际值</li><li>识别自己在玩的「游戏」（赚钱/地位），定期问：玩到哪一关就够？</li><li>把「停下的标准」提前定好（存款数/职位/作品数），到了就换玩法</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>以为「下一个目标达成后就幸福」</li><li>无止境升级游戏难度却不设终点</li></ul></div><blockquote>「幸福就是满足现状。而成功源于对现状的不满，是对现状的改造。两者只能选一个。」<span class="src">— 第三章·成功不一定带来幸福 p.135</span></blockquote><button class="learn" data-id="h7">✎ 学到了</button></div></section>
+<section class="page" id="b-body" data-b="body"><h2>身体与习惯</h2><div class="card ev-E" id="c-b1" data-ev="E"><div class="c-head"><h3>健康排在所有事情前面</h3><span class="evb">经验智慧</span></div><p class="view">纳瓦尔的排序：身体健康 &gt; 心理健康 &gt; 家人 &gt; 工作。健康是一切的乘数——不是「有余力再健身」，而是先健身再谈别的。</p><div class="evn"><b>依据</b> 价值排序是个人选择；但「身体健康支撑心理与工作表现」有强医学共识支持。排序本身无客观对错。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>把锻炼写进日历，当作不可协商的会议，而不是「有空再说」</li><li>用同样的优先级对待睡眠：不靠意志力，靠固定作息时间</li><li>每年一次体检 + 一次「身体复盘」（体能/体重/睡眠质量趋势）</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>用「忙」合理化连续透支</li><li>只在乎体检指标，不在乎日常精力状态</li></ul></div><blockquote>「我生活中的第一要务是我的身体健康。对我来说，健康的重要性高于幸福，高于家庭，高于工作。」<span class="src">— 第四章·选择关爱自己 p.161</span></blockquote><button class="learn" data-id="b1">✎ 学到了</button></div><div class="card ev-S" id="c-b2" data-ev="S"><div class="c-head"><h3>生命公式：健康 = 锻炼 + 饮食 + 睡眠</h3><span class="evb">有科学支撑</span></div><p class="view">纳瓦尔的算法：幸福 = 健康 + 财富 + 良好的人际关系；健康 = 锻炼 + 饮食 + 睡眠；睡眠 = 不要闹钟 + 8～9 小时 + 昼夜节律。把人生目标拆到可执行的变量级。</p><div class="evn"><b>依据</b> 睡眠 8-9 小时与昼夜节律有强证据（睡眠医学共识）；规律锻炼收益证据充分；「自然睡醒不靠闹钟」在固定作息前提下成立。公式本身是框架，非实验结论。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>自查三变量：每周锻炼频次 / 饮食质量 / 睡眠时长与起床方式，各打分找最弱项</li><li>优先修睡眠：固定起床时间 → 缩短入睡波动 → 逐步摆脱闹钟</li><li>锻炼 = 高强度耐力 + 运动 + 休息，三者都要排期，休息不是偷懒</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>只补一个变量（狂练不睡）</li><li>用周末补觉抵偿长期节律紊乱</li></ul></div><blockquote>「睡眠 = 不要闹钟 + 8～9 小时 + 昼夜节律。」<span class="src">— 额外推荐·生命公式一 p.217</span></blockquote><button class="learn" data-id="b2">✎ 学到了</button></div><div class="card ev-S" id="c-b3" data-ev="S"><div class="c-head"><h3>饮食：控制质量优于控制数量，警惕糖+脂肪组合</h3><span class="evb">有科学支撑</span></div><p class="view">糖制造饥饿感、脂肪制造饱腹感，两者结合（几乎所有甜点）会让人暴饮暴食。因此纳瓦尔的实操只有一条主线：避免糖和脂肪的混合摄入，管「吃什么」比管「吃多少」更容易也有效。</p><div class="evn"><b>依据</b> 糖脂组合促进过食有较好实证支持（超加工食品与「糖×脂肪」奖赏叠加效应）；「控制质量比数量易执行」与饮食行为研究一致。「接近原始饮食更好」是个人叙事（标经验），营养学界仍有争议。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>查日常零食：同时高糖高脂肪的直接清出购物车（蛋糕/冰淇淋/酥点）</li><li>用「天然食物优先」做默认：加工食品越少越好</li><li>按周管理而不是按顿自责：每周糖脂组合摄入次数做趋势记录</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>用「少吃了」掩盖「吃得更精加工」</li><li>迷信单一饮食法（生酮/断食）当万能药</li></ul></div><blockquote>「糖和脂肪的结合是致命的，在饮食中我们必须注意避免摄入此类食物。」<span class="src">— 第四章·选择关爱自己 p.165</span></blockquote><button class="learn" data-id="b3">✎ 学到了</button></div><div class="card ev-S" id="c-b4" data-ev="S"><div class="c-head"><h3>每天锻炼：情绪稳定的最低成本方案</h3><span class="evb">有科学支撑</span></div><p class="view">纳瓦尔的亲测：每天锻炼让他更快乐、情绪更稳定。「身体健康，内心就更容易平和」——锻炼同时作用于心理与生理，是幸福感投入产出比最高的习惯。</p><div class="evn"><b>依据</b> 运动改善情绪的证据强（对轻中度抑郁焦虑的效果在多项 meta 分析中显著）。注意：重度抑郁不能替代治疗。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>固定时段（如晨间）锻炼，靠时间锚点而不是当天心情</li><li>形式不重要，坚持才重要：户外快走/力量/游泳，选你能天天做的</li><li>强度递进：以「练完今天还想练明天」为度，避免一次练伤直接断更</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>等「有大块时间」再练（30 分钟也是练）</li><li>三分钟热度定过高目标，两周弃坑</li></ul></div><blockquote>「我认为每天锻炼让我更快乐了。身体健康，内心就更容易平和。」<span class="src">— 第四章·幸福源于好习惯 p.141 / 选择关爱自己</span></blockquote><button class="learn" data-id="b4">✎ 学到了</button></div><div class="card ev-S" id="c-b5" data-ev="S"><div class="c-head"><h3>冥想：给意识做「间歇性禁食」</h3><span class="evb">有科学支撑</span></div><p class="view">冥想 = 定期独处，让超负荷的大脑清空缓冲区。形式不限：坐姿/内观/行走冥想都行，20 分钟也有效——关键是广泛试错，找到能让你进入状态的那种。呼吸是冥想的核心杠杆——它是意识与自主神经系统的少数交汇处之一（原文表述），因此可以自主调节。</p><div class="evn"><b>依据</b> 正念冥想对注意力、焦虑、情绪调节的干预证据较充分（meta 分析支持中等效应）；呼吸调节激活副交感神经有生理学依据。纳瓦尔的「菱脑资源分配」说法是个人化解释（标经验面）。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>从每天 20 分钟起步，形式试到合手为止（App 引导/静坐/行走）</li><li>配合写日记或纯独处（无手机）时段，定期清空未处理情绪</li><li>情绪上头时用「慢呼吸 6 次」做第一响应，再决定说什么</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>只试一次觉得「没感觉」就下结论</li><li>把冥想神化成万能药（该就医的问题要就医）</li></ul></div><blockquote>「冥想是思想意识的间歇性禁食。」<span class="src">— 第四章·冥想+精神力量 p.168</span></blockquote><button class="learn" data-id="b5">✎ 学到了</button></div><div class="card ev-X" id="c-b6" data-ev="X"><div class="c-head"><h3>冷水澡与「痛苦来自逃避」的课</h3><span class="evb">存疑提示</span></div><p class="view">纳瓦尔用冷水澡练一个心智动作：痛苦主要来自进入前的逃避与踟蹰，而不是冷本身。直面身体感受、不做精神放大，是一堂每天早上都能复习的课。他同时受维姆·霍夫启发相信冷暴露激活免疫系统。</p><div class="evn"><b>依据</b> 「痛苦来自逃避」是有用的心理框架（与暴露疗法原理相通）。但「冷暴露激活免疫系统」目前证据薄弱（有初步研究但不成熟）；冷水澡有心脑血管风险，高血压/心脏病者不宜。标存疑提示。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>想试的人：从洗澡最后 30 秒转凉水起步，逐步延长，心脑血管问题者不要试</li><li>把动作练习化：进水前不犹豫、进水后只描述身体感觉（冷），不放大灾难</li><li>不试冷水澡也能学内核：做畏难事时，把「启动那一刻」拆到 5 分钟内完成</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>把冷水澡当养生神药</li><li>在健身房大课/冰桶挑战式的攀比中冒健康风险</li></ul></div><blockquote>「我们大部分的痛苦都来自逃避。」<span class="src">— 第四章·冥想+精神力量 p.170</span></blockquote><button class="learn" data-id="b6">✎ 学到了</button></div><div class="card ev-S" id="c-b7" data-ev="S"><div class="c-head"><h3>习惯就是一切：一年只改一个习惯</h3><span class="evb">有科学支撑</span></div><p class="view">纳瓦尔：习惯主导一切行为和思维方式。改变自己不是靠决心宣言，而是选中一个习惯（如戒酒/戒糖/早睡）死磕到位，再换下一个。同时降低外部刺激：不喝酒不吃糖、远离社交媒体，情绪稳定性立涨。</p><div class="evn"><b>依据</b> 习惯形成研究支持：行为自动化需要平均约 66 天且靠环境线索而非意志力；酒精/咖啡因对睡眠与情绪的影响有证据。「远离社交媒体提升情绪」证据混杂（青少年研究有争议），标注为方向参考。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>每年只选一个要改的习惯，写出「触发场景→替代动作」两张清单</li><li>调整环境而非意志：家里不存糖/酒，手机首屏不放高刺激 App</li><li>用月度趋势（情绪稳定性/睡眠质量自评）验收，而不是靠感觉</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>一口气改五个习惯，全部反弹</li><li>在原环境里硬扛，指望意志力硬撑</li></ul></div><blockquote>「生活的过程就是用精心培养的好习惯替换那些在不经意间养成的坏习惯。」<span class="src">— 第四章·幸福源于好习惯 p.141 / 选择自我塑造 p.174</span></blockquote><button class="learn" data-id="b7">✎ 学到了</button></div></section>
+<section class="page" id="b-phil" data-b="phil"><h2>生活哲学</h2><div class="card ev-E" id="c-p1" data-ev="E"><div class="c-head"><h3>做最真实的自己：伪装是长期复利的负资产</h3><span class="evb">经验智慧</span></div><p class="view">「做最真实的自己」——伪装意味着年复一年困在错配的关系和工作里。任何标签（职业/出身/立场）都会变成思维的牢笼，妨碍你看清真相。</p><div class="evn"><b>依据</b> 与自我一致性（authenticity）研究部分相容：长期自我压抑与更低幸福感相关。是价值主张而非实验结论。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>定期做「标签清点」：我头上挂着哪些标签？它们还在帮我，还是只在限制我？</li><li>重要关系里练习说真实版本的话（不等于口无遮拦）</li><li>择业/择友时用「真实的我会不会选它」复核一次</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>用标签换社交便利，然后被标签驯化</li><li>把「做自己」当口无遮拦的通行证</li></ul></div><blockquote>「做最真实的自己。伪装意味着要年复一年地（而不是几分钟）让自己身处烦心伤脑的关系和工作中。」<span class="src">— 第四章·选择解放自己 p.183</span></blockquote><button class="learn" data-id="p1">✎ 学到了</button></div><div class="card ev-E" id="c-p2" data-ev="E"><div class="c-head"><h3>解放自己：从「想做什么就做什么」到「不想做什么就不做什么」</h3><span class="evb">经验智慧</span></div><p class="view">两种自由：外在自由（想做就做）和内在自由（不想做就不做）。后者更高级：从愤怒、悲伤、被迫反应中解脱出来的自由。具体动作：定期删除——不再回的消息、不再赴的局、不再接的活。</p><div class="evn"><b>依据</b> 个人实践框架；与「自主感（autonomy）是幸福核心成分」的自我决定理论相容。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>每季度做一次「退出审计」：哪些承诺已经不想要了？礼貌退出</li><li>练「延迟答应」：任何新承诺先说「我看看安排再回你」</li><li>给愤怒装缓冲：不立刻回应，24 小时后仍想回应再回应</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>用「礼貌」绑架自己接下所有请求</li><li>把自由误解为想干嘛干嘛（那是被欲望牵着走）</li></ul></div><blockquote>「以前我总是在追求“想做什么就做什么”的自由，现在我追求“不想做什么就不做什么”的自由。」<span class="src">— 第四章·选择解放自己 p.183</span></blockquote><button class="learn" data-id="p2">✎ 学到了</button></div><div class="card ev-E" id="c-p3" data-ev="E"><div class="c-head"><h3>诚实是默认策略：具体地表扬，泛泛地批评</h3><span class="evb">经验智慧</span></div><p class="view">任何时候都要完全诚实——原书给的理由：心里一套、嘴上一套，大脑就需要多个线程同时处理信息，你就无法活在当下。反馈遵循巴菲特式原则：表扬要具体，批评要泛化（对事不对人）。</p><div class="evn"><b>依据</b> 价值主张；「具体表扬/泛泛批评」与有效反馈研究（行为定向反馈）方向一致。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>本周起：不确认的信息不转发，不认同的观点不假称认同</li><li>给同事/家人反馈时执行「具体+泛化」模板：说行为，不说人格</li><li>发现自己想修饰事实时，先问「我在怕什么」</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>用「善意谎言」积累需维护的版本库</li><li>把直率当刻薄（批评对事，表扬对人）</li></ul></div><blockquote>「任何时候都要完全诚实。诚实待人、积极向上。」<span class="src">— 额外推荐·个人原则 p.219</span></blockquote><button class="learn" data-id="p3">✎ 学到了</button></div><div class="card ev-E" id="c-p4" data-ev="E"><div class="c-head"><h3>理性佛教：把教义当假设，把生活当实验室</h3><span class="evb">经验智慧</span></div><p class="view">纳瓦尔的生活哲学底座：像科学家一样只接受可证伪、经得起时间检验的东西；像佛学那样修心，但拒绝一切不可验证的教条。「真理是具有预测能力的理论」——拿预测力当真理标准。</p><div class="evn"><b>依据</b> 方法论主张（实证主义+实用主义的混合），非实证结论本身。作为学习姿态有可取之处：防止盲信任何权威。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>对任何人生建议（包括本手册）都先小成本试错，用自身结果说话</li><li>判断一条信念：它能做出预测吗？过去 1000 年还成立吗？</li><li>保留精神生活（敬畏感/意义感），但不给无法验证的东西让渡决策权</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>把任何大师（包括纳瓦尔）当不可质疑的权威</li><li>把「理性」用来只否定对自己不利的证据</li></ul></div><blockquote>「真理是具有预测能力的理论。」<span class="src">— 第四章·理性佛教 p.192 / 个人原则 p.219</span></blockquote><button class="learn" data-id="p4">✎ 学到了</button></div><div class="card ev-E" id="c-p5" data-ev="E"><div class="c-head"><h3>生命的意义：重要的不是答案，而是问题</h3><span class="evb">经验智慧</span></div><p class="view">纳瓦尔的三层回答：①意义是私人问题，别人的答案（无论佛陀还是他）听起来都像胡说八道，必须自己找；②宇宙尺度上生命没有意义——100 亿年的宇宙里，你的生命相当于不存在；③正因如此，意义要自己创造，找到后它会成为你生活的根基。</p><div class="evn"><b>依据</b> 哲学立场（存在主义式回答），无对错可言；「目的感与幸福感正相关」的心理学研究与第③层相容。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>每年问自己一次「我为什么做现在做的事」，写下答案存档对比</li><li>接受「意义是自己赋予的」——那就认真编一个让自己有力量的版本</li><li>用问题驱动而非答案驱动：好问题比标准答案更有用</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>等一个权威（书/大师）给出人生答案</li><li>因为「终将归于尘土」滑向虚无躺平</li></ul></div><blockquote>「重要的不是答案，而是问题。」<span class="src">— 第五章·生命的意义 p.189</span></blockquote><button class="learn" data-id="p5">✎ 学到了</button></div><div class="card ev-E" id="c-p6" data-ev="E"><div class="c-head"><h3>纳瓦尔的五个不妥协（价值观清单）</h3><span class="evb">经验智慧</span></div><p class="view">①诚实=做真实的自己：心里一套嘴上一套，大脑就要多线程处理信息，无法活在当下；②拒绝一切短期思维与短期交易；③只要平级关系，不要等级关系；④愤怒毫无意义，把愤怒的人从生活里剔除；⑤一切回报来自复利，只选值得深交一辈子的伙伴和长期回报的事。</p><div class="evn"><b>依据</b> 价值清单，主观选择；「口是心非损耗认知资源」与自我一致性研究相容。清单本身不建议照抄——纳瓦尔也强调每人要长出自己的版本。</div><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>写下自己的 5 条不妥协清单（必须自己长出来，不能照抄）</li><li>识别身边的等级关系与短期交易者，逐步淡出</li><li>遇到「必须心口不一」的场合：要么改环境，要么退出</li></ul></div><div class="pit"><div class="pb-t">⚠ 避坑</div><ul><li>用别人的价值观清单过自己的人生</li><li>和愤怒的人长期共处还期待他改</li></ul></div><blockquote>「在对别人撒谎之前，你必须先对自己撒谎。」<span class="src">— 第五章·按照自己的价值观生活 p.192</span></blockquote><button class="learn" data-id="p6">✎ 学到了</button></div></section>
+<section class="page" id="b-pit" data-b="pit"><h2>避坑清单</h2><div class="card" data-ev="E" id="c-pit-list"><div class="c-head"><h3>不要做清单 · 18 条</h3><span class="evb ev-E">经验智慧</span></div><p class="view">负面清单比正面清单好执行：避开这些，剩下的路自动浮出来。纳瓦尔的智慧一半是「不要做」。点击任意一条跳转到对应详解卡片。</p><div class="how"><div class="pb-t">✔ 怎么做</div><ul><li>每季度对照打分：过去一个季度踩了哪几条？写出对应修正动作</li><li>把最常踩的 3 条贴在工作区可见处</li><li>重大决策前扫一遍本清单（2 分钟）</li></ul></div><blockquote>「99%的努力终将白费。」<span class="src">— 个人原则 p.219</span></blockquote><div class="pitlist"><a class="pitrow" data-jump="w1"><span class="pn">01</span>用加班时长感动自己，不检查方向</a><a class="pitrow" data-jump="w2"><span class="pn">02</span>依赖单一工资，收入里没有任何所有权</a><a class="pitrow" data-jump="w3"><span class="pn">03</span>追风口学「人人都在学」的技能</a><a class="pitrow" data-jump="w4"><span class="pn">04</span>试图靠「多管人」放大产出，忽视无许可杠杆</a><a class="pitrow" data-jump="w5"><span class="pn">05</span>匿名做事、不敢署名，信誉永远无法复利</a><a class="pitrow" data-jump="w6"><span class="pn">06</span>把「没运气」当不行动的借口</a><a class="pitrow" data-jump="w7"><span class="pn">07</span>频繁换赛道换圈子，亲手打断复利</a><a class="pitrow" data-jump="j5"><span class="pn">08</span>重大决定只在情绪峰值里拍板</a><a class="pitrow" data-jump="j4"><span class="pn">09</span>用解读版替代原著、比读书速度</a><a class="pitrow" data-jump="h2"><span class="pn">10</span>同时挂满欲望，还觉得自己在全力以赴</a><a class="pitrow" data-jump="h4"><span class="pn">11</span>一边嫉妒一边继续刷比较信息流</a><a class="pitrow" data-jump="h5"><span class="pn">12</span>在不改变的事实上无限内耗</a><a class="pitrow" data-jump="b1"><span class="pn">13</span>健康给工作让路，睡眠给手机让路</a><a class="pitrow" data-jump="b3"><span class="pn">14</span>高糖+高脂肪组合当日常零食</a><a class="pitrow" data-jump="b7"><span class="pn">15</span>一口气改五个习惯，靠意志力硬撑</a><a class="pitrow" data-jump="b6"><span class="pn">16</span>把冷水澡/禁食当养生神药</a><a class="pitrow" data-jump="h6"><span class="pn">17</span>用娱乐刺激覆盖焦虑，从不直面念头</a><a class="pitrow" data-jump="w8"><span class="pn">18</span>为省小钱浪费大块时间，从不给时间定价</a><a class="pitrow" data-jump="w9"><span class="pn">19</span>把退休当 65 岁以后的事，今天全押给加班</a><a class="pitrow" data-jump="h7"><span class="pn">20</span>以为「下一个目标达成后就幸福」</a><a class="pitrow" data-jump="p5"><span class="pn">21</span>等权威给出人生答案，不自己坐下来想</a><a class="pitrow" data-jump="p6"><span class="pn">22</span>用别人的价值观清单过自己的人生</a><a class="pitrow" data-jump="p4"><span class="pn">23</span>用别人的价值观清单过人生</a><a class="pitrow" data-jump="p1"><span class="pn">24</span>用标签换便利，最后被标签驯化</a><a class="pitrow" data-jump="p4"><span class="pn">25</span>把任何大师当不可质疑的权威</a></div></div></section>
+<section class="page" id="b-act" data-b="act"><h2>落地行动清单</h2><div class="card"><div class="c-head"><h3>从书到日常：四档行动清单</h3><span class="evb ev-E" id="actCount">0/18</span></div><p class="view">勾选项存在本地浏览器，完成后自动计入进度。清单宁少勿多：先跑通每日档，再加每周档。</p><div class="actg"><div class="ag-t">每日</div><label class="act"><input type="checkbox" data-act="晨间锻炼 30-60 分钟（形式不限，先固定时段）"><span>晨间锻炼 30-60 分钟（形式不限，先固定时段）</span></label><label class="act"><input type="checkbox" data-act="冥想 20 分钟（形式自选，坐/走/引导均可）"><span>冥想 20 分钟（形式自选，坐/走/引导均可）</span></label><label class="act"><input type="checkbox" data-act="慢阅读 1 小时（一本好书，不刷书单）"><span>慢阅读 1 小时（一本好书，不刷书单）</span></label><label class="act"><input type="checkbox" data-act="独处/写日记 10 分钟，清空当天情绪缓存"><span>独处/写日记 10 分钟，清空当天情绪缓存</span></label><label class="act"><input type="checkbox" data-act="睡 8-9 小时，固定起床时间"><span>睡 8-9 小时，固定起床时间</span></label></div><div class="actg"><div class="ag-t">每周</div><label class="act"><input type="checkbox" data-act="1 小时「方向题」：我在做什么、和谁做、时机对不对"><span>1 小时「方向题」：我在做什么、和谁做、时机对不对</span></label><label class="act"><input type="checkbox" data-act="做一次产出性动作：写一段代码/一篇文章/一个模板（无许可杠杆）"><span>做一次产出性动作：写一段代码/一篇文章/一个模板（无许可杠杆）</span></label><label class="act"><input type="checkbox" data-act="复核本周决策日志：有没有情绪拍板"><span>复核本周决策日志：有没有情绪拍板</span></label></div><div class="actg"><div class="ag-t">每季度</div><label class="act"><input type="checkbox" data-act="欲望清单盘点：只保留一个，其余显式暂缓"><span>欲望清单盘点：只保留一个，其余显式暂缓</span></label><label class="act"><input type="checkbox" data-act="退出审计：礼貌退出已不想要的承诺与关系"><span>退出审计：礼貌退出已不想要的承诺与关系</span></label><label class="act"><input type="checkbox" data-act="收入结构检查：所有权占比有没有变化"><span>收入结构检查：所有权占比有没有变化</span></label><label class="act"><input type="checkbox" data-act="对照避坑清单自检一次"><span>对照避坑清单自检一次</span></label></div><div class="actg"><div class="ag-t">每年</div><label class="act"><input type="checkbox" data-act="坐下来逐年回顾：「X 年我在做什么，我感觉怎么样」写满近 5 年"><span>坐下来逐年回顾：「X 年我在做什么，我感觉怎么样」写满近 5 年</span></label><label class="act"><input type="checkbox" data-act="给 10 年后的自己写一条建议"><span>给 10 年后的自己写一条建议</span></label><label class="act"><input type="checkbox" data-act="重问一次「生命的意义」，与去年的答案对比"><span>重问一次「生命的意义」，与去年的答案对比</span></label></div><div class="actg"><div class="ag-t">进阶挑战（可选）</div><label class="act"><input type="checkbox" data-act="戒糖 30 天，记录情绪稳定性变化"><span>戒糖 30 天，记录情绪稳定性变化</span></label><label class="act"><input type="checkbox" data-act="30 天冷水澡挑战（心脑血管疾病者勿试）"><span>30 天冷水澡挑战（心脑血管疾病者勿试）</span></label><label class="act"><input type="checkbox" data-act="重读一本你今年最好的书"><span>重读一本你今年最好的书</span></label></div><div class="evn"><b>依据</b> 每日档对应原书高频实践（锻炼/冥想/阅读/独处/睡眠），证据分级见各详解卡。</div></div></section>
+    <div class="nav"><button id="prevBtn">← 上一板块</button><button id="nextBtn">下一板块 →</button></div>
+  </div></main>
+</div>
+<div id="mask"></div>
+<button id="menuBtn" aria-label="打开目录">☰</button>
+<script>
+var BOARDS = ["frame", "wealth", "judge", "happy", "body", "phil", "pit", "act"];
+var CUR = 0, EVF = 'all';
+var learned = {}, actSet = {};
+try { learned = JSON.parse(localStorage.getItem('navalLearned') || '{}'); } catch (e) { learned = {}; }
+try { actSet = JSON.parse(localStorage.getItem('navalAct') || '{}'); } catch (e) { actSet = {}; }
+if (!learned || typeof learned !== 'object') learned = {};
+if (!actSet || typeof actSet !== 'object') actSet = {};
+
+function $(s){return document.querySelector(s);}
+function $all(s){return Array.prototype.slice.call(document.querySelectorAll(s));}
+
+/* UI 更新永远先行；环境增强 API（hash/scroll）全部 try/catch 放末尾 */
+function apply(){
+  $all('.page').forEach(function(p){
+    p.classList.toggle('vis', p.getAttribute('data-b') === BOARDS[CUR]);
+  });
+  $all('#tree a.tboard').forEach(function(a,i){
+    a.classList.toggle('on', i === CUR);
+  });
+  $('#prevBtn').disabled = CUR <= 0;
+  $('#nextBtn').disabled = CUR >= BOARDS.length - 1;
+  var n = 0; for (var k in learned) if (learned[k]) n++;
+  $('#pTxt').textContent = n + '/34';
+  $('#pBar').style.width = (n / 34 * 100) + '%';
+  $all('.learn').forEach(function(b){
+    var on = !!learned[b.getAttribute('data-id')];
+    b.classList.toggle('done', on);
+    b.textContent = on ? '✓ 已学到（点击撤销）' : '✎ 学到了';
+  });
+  $all('#tree a.titem').forEach(function(a){
+    var j = a.getAttribute('data-jump');
+    a.classList.toggle('learned', !!(learned[j]));
+  });
+  var acts = $all('.act input'), done = 0;
+  acts.forEach(function(c){ c.checked = !!actSet[c.getAttribute('data-act')]; if (c.checked) done++; });
+  var ac = $('#actCount'); if (ac) ac.textContent = done + '/' + acts.length;
+  $all('#evidChips button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-ev') === EVF);
+  });
+  $all('.card[data-ev]').forEach(function(c){
+    c.style.display = (EVF === 'all' || c.getAttribute('data-ev') === EVF) ? '' : 'none';
+  });
+}
+
+function go(i, noTop){
+  if (i < 0 || i >= BOARDS.length) return;
+  CUR = i;
+  apply();
+  if (!noTop){ try { window.scrollTo(0, 0); } catch (e) {} }
+  var h = '#b-' + BOARDS[CUR];
+  try { if (location.hash !== h) history.replaceState(null, '', h); } catch (e) {}
+}
+
+function jump(id){
+  for (var i = 0; i < BOARDS.length; i++){
+    var pg = document.getElementById('b-' + BOARDS[i]);
+    var card = pg ? pg.querySelector('#c-' + id) : null;
+    if (pg && (card || id === 'USAGE' && BOARDS[i] === 'frame')){
+      CUR = i; apply();
+      var el = card || pg;
+      try { el.scrollIntoView(); } catch (e) { try { window.scrollTo(0,0); } catch (e2) {} }
+      el.classList.remove('flash');
+      try { void el.offsetWidth; } catch (e) {}
+      el.classList.add('flash');
+      try { if (location.hash !== '#b-' + BOARDS[i]) history.replaceState(null, '', '#b-' + BOARDS[i]); } catch (e) {}
+      return;
+    }
+  }
+}
+
+function initFromHash(){
+  var m = /^#b-(.+)$/.exec(location.hash || '');
+  if (m){
+    for (var i = 0; i < BOARDS.length; i++){
+      if (BOARDS[i] === m[1]){ go(i, true); return; }
+    }
+  }
+  apply();
+}
+
+/* 事件绑定 */
+$all('#tree a.tboard').forEach(function(a, i){
+  a.addEventListener('click', function(ev){ ev.preventDefault(); go(i); closeSide(); });
+});
+$all('#tree a.titem').forEach(function(a){
+  a.addEventListener('click', function(ev){ ev.preventDefault(); jump(a.getAttribute('data-jump')); closeSide(); });
+});
+$all('.pitrow').forEach(function(a){
+  a.addEventListener('click', function(){ jump(a.getAttribute('data-jump')); });
+});
+$all('.learn').forEach(function(b){
+  b.addEventListener('click', function(){
+    var id = b.getAttribute('data-id');
+    learned[id] = !learned[id];
+    try { localStorage.setItem('navalLearned', JSON.stringify(learned)); } catch (e) {}
+    apply();
+  });
+});
+$all('.act input').forEach(function(c){
+  c.addEventListener('change', function(){
+    actSet[c.getAttribute('data-act')] = c.checked;
+    try { localStorage.setItem('navalAct', JSON.stringify(actSet)); } catch (e) {}
+    apply();
+  });
+});
+$all('#evidChips button').forEach(function(b){
+  b.addEventListener('click', function(){ EVF = b.getAttribute('data-ev'); apply(); });
+});
+function closeSide(){ $('#side').classList.remove('open'); $('#mask').classList.remove('open'); }
+$('#menuBtn').addEventListener('click', function(){
+  $('#side').classList.toggle('open'); $('#mask').classList.toggle('open');
+});
+$('#mask').addEventListener('click', closeSide);
+$('#prevBtn').addEventListener('click', function(){ go(CUR - 1); });
+$('#nextBtn').addEventListener('click', function(){ go(CUR + 1); });
+document.addEventListener('keydown', function(e){
+  if (e.target && e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowLeft') go(CUR - 1);
+  if (e.key === 'ArrowRight') go(CUR + 1);
+});
+
+/* 搜索 */
+$('#search').addEventListener('input', function(){
+  var q = this.value.trim();
+  $all('#tree mark').forEach(function(m){
+    var p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize();
+  });
+  $all('#tree .hit-info').forEach(function(el){ el.remove(); });
+  $all('#tree a').forEach(function(a){ a.style.display = ''; });
+  if (!q) return;
+  var needle = q.replace(/\s+/g, '');
+  $all('#tree a.titem').forEach(function(a){
+    var id = a.getAttribute('data-jump');
+    var el = document.getElementById('c-' + id);
+    var txt = el ? el.textContent.replace(/\s+/g, '') : '';
+    var hit = a.textContent.replace(/\s+/g, '').indexOf(needle) >= 0 || txt.indexOf(needle) >= 0;
+    a.style.display = hit ? '' : 'none';
+    if (hit){
+      var t = a.textContent, idx = t.replace(/\s+/g, '').indexOf(needle);
+      if (idx >= 0 && t.indexOf(needle) >= 0){
+        var i2 = t.indexOf(needle);
+        a.innerHTML = t.slice(0, i2) + '<mark>' + t.slice(i2, i2 + needle.length) + '</mark>' + t.slice(i2 + needle.length);
+      }
+    }
+  });
+  $all('#tree a.tboard').forEach(function(a){ a.style.display = ''; });
+  var hits = $all('#tree a.titem').filter(function(a){ return a.style.display !== 'none'; }).length;
+  var info = document.createElement('div');
+  info.className = 'hit-info';
+  info.textContent = hits ? '命中 ' + hits + ' 条' : '无命中';
+  $('#tree').insertBefore(info, $('#tree').firstChild);
+});
+
+initFromHash();
+</script>
+</body>
+</html>

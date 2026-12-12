@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>科学穿衣盖被手册</title>
+<style>
+:root{
+  --ink:#1C1C1E; --sub:#6D6D72; --faint:#A0A0A6;
+  --bg:#F2F2F7; --card:#FFFFFF; --line:#E5E5EA; --hair:#C6C6C8;
+  --primary:#2F5B7C; --green:#34C759; --danger:#D9482B; --warm:#C77414;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC','Helvetica Neue','Microsoft YaHei',sans-serif;
+  font-size:15px; line-height:1.5;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom));
+  -webkit-tap-highlight-color:transparent;
+}
+#app{max-width:680px;margin:0 auto;padding:0 16px}
+
+/* ---- 导航大标题 ---- */
+.nav{padding:34px 4px 6px}
+.nav h1{font-size:30px;font-weight:800;letter-spacing:-.5px}
+.nav .navsub{color:var(--sub);font-size:13.5px;margin-top:3px}
+.nav .navsub:empty{display:none}
+
+/* ---- 卡片 ---- */
+.card{background:var(--card);border-radius:16px;padding:16px 18px;margin:12px 0;
+  box-shadow:0 .5px 0 rgba(60,60,67,.08);position:relative}
+/* 织唛缝线工装风（2026-11-03 TA 拍板方向 C，与面料库同语言）：缝线包边 + 单品组织唛 + 组标织带 */
+.card::after{content:"";position:absolute;inset:5px;border:1px dashed rgba(160,136,112,.28);border-radius:12px;pointer-events:none}
+.grp-card{overflow:hidden;padding-left:26px}
+.grp-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:#A08870;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.35) 0 1px,transparent 1px 3px);box-shadow:inset -1.5px 0 0 rgba(255,255,255,.5)}
+.grp-h::before{content:"";display:inline-block;width:18px;height:6px;border-radius:3px;margin-right:7px;vertical-align:middle;background-image:repeating-linear-gradient(45deg,rgba(160,136,112,.34) 0 2px,transparent 2px 5px)}
+.card h3{font-size:13px;font-weight:600;color:var(--sub);
+  text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px}
+
+/* ---- 温度滑块 ---- */
+.tval{display:flex;align-items:baseline;justify-content:space-between}
+.tval .big{font-size:44px;font-weight:700;letter-spacing:-1px;
+  font-variant-numeric:tabular-nums}
+.tval .unit{font-size:17px;color:var(--sub);font-weight:500;margin-left:2px}
+.tval .tier{font-size:14px;color:var(--sub);font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:none;margin:6px 0 2px}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;
+  background:linear-gradient(90deg,#3D7DC8 0%,#49B3FC 18%,#FCD12D 42%,#FDB833 55%,#F58323 72%,#E8563F 100%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;
+  border-radius:50%;background:#fff;border:.5px solid rgba(0,0,0,.06);
+  box-shadow:0 3px 8px rgba(0,0,0,.18),0 1px 1px rgba(0,0,0,.1);margin-top:-11px;cursor:grab}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;
+  background:linear-gradient(90deg,#3D7DC8 0%,#49B3FC 18%,#FCD12D 42%,#FDB833 55%,#F58323 72%,#E8563F 100%)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;
+  border:.5px solid rgba(0,0,0,.06);box-shadow:0 3px 8px rgba(0,0,0,.18);cursor:grab}
+
+/* ---- iOS 开关行 ---- */
+.swrow{display:flex;align-items:center;gap:12px;padding:11px 2px;
+  border-bottom:.5px solid var(--line)}
+.swrow:last-child{border-bottom:none}
+.swrow .ic{width:29px;height:29px;border-radius:7px;display:flex;
+  align-items:center;justify-content:center;color:#fff;flex:none;font-size:15px}
+.swrow .tx{flex:1;min-width:0}
+.swrow .tx b{font-size:15px;font-weight:600;display:block}
+.swrow .tx span{font-size:12px;color:var(--sub);display:block;margin-top:1px}
+.iossw{flex:none;width:50px;height:30px;border-radius:15px;background:#E9E9EB;
+  position:relative;transition:background .2s;border:none;cursor:pointer}
+.iossw.on{background:var(--green)}
+.iossw::after{content:'';position:absolute;top:2px;left:2px;width:26px;height:26px;
+  border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2),0 0 1px rgba(0,0,0,.1);
+  transition:transform .2s}
+.iossw.on::after{transform:translateX(20px)}
+
+/* ---- segmented ---- */
+.seg{display:flex;background:#EBEBF0;border-radius:11px;padding:2px;margin:12px 0}
+.seg button{flex:1;border:none;background:none;padding:7px 0;border-radius:9px;
+  font-size:13.5px;font-weight:600;color:var(--sub);cursor:pointer;transition:all .18s}
+.seg button.on{background:#fff;color:var(--ink);
+  box-shadow:0 1px 4px rgba(0,0,0,.14),0 0 1px rgba(0,0,0,.1)}
+
+/* ---- 方案卡头：体感大字 ---- */
+.feelsv b{font-size:21px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.feelsv i{font-style:normal;font-size:13px;color:var(--sub);font-weight:600;margin-left:4px}
+
+/* ---- 单品库 ---- */
+.ifeel{font-size:12.5px;color:var(--sub);text-align:center;margin:10px 0 2px}
+.ifeel b{color:var(--ink);font-variant-numeric:tabular-nums}
+.grp-h{font-size:12.5px;font-weight:700;color:var(--sub);margin:14px 2px 6px;letter-spacing:.4px}
+.grp-card{padding:2px 16px}
+.irow{padding:10px 0;border-bottom:.5px solid var(--line)}
+.irow:last-child{border-bottom:none}
+.irow .l1{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.irow .l1 b{font-size:15px;font-weight:600}
+.irow .l2{font-size:12.5px;color:var(--sub);margin-top:3px}
+.irow .l3{font-size:12px;color:var(--faint);margin-top:2px;line-height:1.45}
+.ibadge{flex:none;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.96);
+  padding:2.5px 8px;border-radius:99px;letter-spacing:.3px;white-space:nowrap}
+.ibadge.dk{color:#22303C}
+.irow.match{box-shadow:inset 3px 0 0 var(--primary);padding-left:10px}
+.irow.match .l1 b{color:var(--primary);font-weight:800}
+
+/* ---- 红线 ---- */
+#redBanner{display:none;background:linear-gradient(135deg,#E8563F,#D9482B);
+  color:#fff;border-radius:14px;padding:13px 16px;margin:12px 0;font-size:14px;
+  font-weight:600;line-height:1.45}
+#redBanner.show{display:block}
+
+/* ---- 方案卡 ---- */
+.plan-tier{font-size:21px;font-weight:800;letter-spacing:-.3px;display:flex;
+  align-items:center;gap:8px;flex-wrap:wrap}
+.plan-tier .tag{font-size:11.5px;font-weight:700;color:#fff;background:var(--primary);
+  padding:2px 9px;border-radius:99px;letter-spacing:.3px}
+.plan-tier .tag.hike{background:var(--warm)}
+.plan-tier .tag.still{background:#6B7A8C}
+.rows{margin-top:12px}
+.rows .r{display:flex;gap:10px;padding:8px 0;border-bottom:.5px solid var(--line);font-size:14px}
+.rows .r:last-child{border-bottom:none}
+.rows .r .k{flex:none;width:38px;color:var(--faint);font-size:12.5px;font-weight:600;padding-top:1px}
+.rows .r .v{flex:1;line-height:1.5}
+#coldCard{border-left:4px solid var(--warm);background:#FFF8F0;margin:12px 0;
+  border-radius:12px;padding:12px 16px;display:none}
+#coldCard.show{display:block}
+#coldCard b{color:var(--warm);font-size:12.5px;letter-spacing:.4px}
+#coldCard p{font-size:14px;margin-top:2px;line-height:1.55}
+
+/* ---- 被子 ---- */
+#bedTierName{font-size:20px;font-weight:800;letter-spacing:-.3px}
+#bedTierName small{font-size:13px;color:var(--sub);font-weight:600;margin-left:6px}
+.mat{display:flex;justify-content:space-between;padding:9px 0;
+  border-bottom:.5px solid var(--line);font-size:14px}
+.mat:last-child{border-bottom:none}
+.mat .n{color:var(--ink);font-weight:500}
+.mat .q{color:var(--sub);font-variant-numeric:tabular-nums}
+.mat.off{display:none}
+.bednote{margin-top:10px;font-size:12.5px;color:var(--sub);line-height:1.55}
+
+/* ---- 月历 ---- */
+#calList{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.mcard{border-radius:14px;padding:13px 10px 11px;text-align:center;cursor:pointer;
+  color:#fff;position:relative;border:none;transition:transform .12s}
+.mcard:active{transform:scale(.95)}
+.mcard.on{outline:2.5px solid var(--ink);outline-offset:1px}
+.mcard .m{font-size:16px;font-weight:800}
+.mcard .t{font-size:11px;opacity:.93;margin-top:2px;font-variant-numeric:tabular-nums}
+.mcard .node{position:absolute;top:-6px;right:-4px;background:var(--warm);color:#fff;
+  font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:99px;
+  box-shadow:0 1px 3px rgba(0,0,0,.25)}
+#calDetail{display:none}
+#calDetail.show{display:block;margin:12px 0 2px}
+#calBack{display:flex;align-items:center;gap:4px;border:none;background:none;
+  color:var(--primary);font-size:15px;font-weight:600;padding:6px 2px;cursor:pointer;margin:10px 0 4px}
+#calBack svg{width:11px;height:11px}
+.mdrow{display:flex;gap:10px;padding:10px 0;border-bottom:.5px solid var(--line);font-size:14px}
+.mdrow:last-child{border-bottom:none}
+.mdrow .k{flex:none;width:38px;color:var(--faint);font-size:12.5px;font-weight:600;padding-top:1px}
+.mdrow em{color:var(--warm);font-style:normal;font-weight:600}
+
+/* ---- 底部 tab bar ---- */
+#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:rgba(249,249,251,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-top:.5px solid var(--hair);
+  display:flex;justify-content:center}
+#tabbar .bar{display:flex;width:100%;max-width:680px}
+#tabbar button{flex:1;border:none;background:none;padding:8px 0 6px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--faint);
+  padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+#tabbar button svg{width:25px;height:25px}
+#tabbar button span{font-size:10.5px;font-weight:600}
+#tabbar button.on{color:var(--primary)}
+
+/* ---- tab 切换 ---- */
+.tabsec{display:none;animation:fadein .22s ease}
+.tabsec.show{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.foot{color:var(--faint);font-size:11.5px;text-align:center;margin:20px 0 8px;line-height:1.6}
+@media (max-width:420px){
+  .nav h1{font-size:26px}
+  .tval .big{font-size:38px}
+  #calList{gap:8px}
+  .mcard{padding:11px 6px 9px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<header class="nav">
+  <h1 id="navTitle">穿衣</h1>
+  <div class="navsub" id="navSub"></div>
+</header>
+
+<!-- ================= TAB 1 穿衣 ================= -->
+<section class="tabsec" id="tab-wear">
+  <div class="card">
+    <div class="tval">
+      <div><span class="big" id="airBig">18</span><span class="unit">°C 气温</span></div>
+    </div>
+    <input type="range" id="airRange" min="-16" max="40" step="1" value="18" aria-label="气温">
+  </div>
+
+  <div class="card">
+    <div class="tval">
+      <div><span class="big" id="humidBig">60</span><span class="unit">% 湿度</span></div>
+      <div class="tier"><span id="humidHint"></span></div>
+    </div>
+    <input type="range" id="humidRange" min="0" max="100" step="5" value="60" aria-label="湿度">
+  </div>
+
+  <div class="card">
+    <h3>天气修正</h3>
+    <div class="swrow">
+      <div class="ic" style="background:#49B3FC"><svg viewBox="0 0 14 14" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M1.5 4.5h6.5M3.5 7.5h9M1.5 10.5h4.5"/></svg></div>
+      <div class="tx"><b>起风</b><span>风寒效应 · 体感 −3°</span></div>
+      <button class="iossw" id="windBtn" role="switch" aria-label="起风"></button>
+    </div>
+    <div class="swrow">
+      <div class="ic" style="background:#5AA7E8"><svg viewBox="0 0 14 14" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 6.8a3.1 3.1 0 1 1 6-1.2A2.4 2.4 0 1 1 10.3 10H4.6a2.3 2.3 0 0 1-.4-3.2z"/><path d="M5 11.5l-.5 1M8 11.5l-.5 1M10.8 11.5l-.5 1"/></svg></div>
+      <div class="tx"><b>下雨</b><span>湿冷贴身 · 体感 −3°</span></div>
+      <button class="iossw" id="rainBtn" role="switch" aria-label="下雨"></button>
+    </div>
+  </div>
+
+  <div class="seg" id="sceneSeg">
+    <button data-scene="commute" class="on">通勤</button>
+    <button data-scene="still">静坐居家</button>
+    <button data-scene="hike">徒步</button>
+  </div>
+
+  <div class="card">
+    <div class="swrow" style="border:none;padding-top:2px">
+      <div class="ic" style="background:#F58323">❄</div>
+      <div class="tx"><b>怕冷模式</b><span>末梢保暖强化 · 出行默认开</span></div>
+      <button class="iossw on" id="coldBtn" role="switch" aria-label="怕冷模式"></button>
+    </div>
+  </div>
+
+  <div id="redBanner" role="alert">⚠ 体感 ≥33°C 红线：徒步/跑步/骑行等户外活动不安排，改傍晚或室内；通勤走阴凉+补水盐。</div>
+
+  <div class="card">
+    <div class="plan-tier" id="planTier"></div>
+    <div class="rows" id="wearRows"></div>
+  </div>
+  <div id="coldCard"><b>怕冷执行</b><p id="coldTxt"></p></div>
+</section>
+
+<!-- ================= TAB 2 盖被 ================= -->
+<section class="tabsec" id="tab-bed">
+  <div class="card">
+    <div class="tval">
+      <div><span class="big" id="bedBig">20</span><span class="unit">°C 卧室夜间</span></div>
+    </div>
+    <input type="range" id="bedRange" min="6" max="28" step="1" value="20" aria-label="卧室温度">
+  </div>
+  <div class="card">
+    <div id="bedTierName"></div>
+    <div id="bedMats"></div>
+    <div class="bednote" id="bedNote"></div>
+  </div>
+</section>
+
+<!-- ================= TAB 3 月历 ================= -->
+<section class="tabsec" id="tab-cal">
+  <div id="calDetail">
+    <button id="calBack" aria-label="收起详情"><svg viewBox="0 0 8 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 1 1.5 6l5 5"/></svg>收起</button>
+    <div class="card">
+      <div class="plan-tier" id="mdTitle"></div>
+      <div id="mdBody" style="margin-top:8px"></div>
+    </div>
+  </div>
+  <div id="calList"><button class="mcard" data-m="1" style="background:#A5D8FA"><span class='m'>1月</span><span class='t'>5~10°C</span></button><button class="mcard" data-m="2" style="background:#C8E8FE"><span class='m'>2月</span><span class='t'>7~12°C</span></button><button class="mcard" data-m="3" style="background:#FCD12D"><span class='m'>3月</span><span class='t'>11~17°C</span></button><button class="mcard" data-m="4" style="background:#FCD12D"><span class="node">换被</span><span class='m'>4月</span><span class='t'>14~21°C</span></button><button class="mcard" data-m="5" style="background:#FDB833"><span class='m'>5月</span><span class='t'>18~26°C</span></button><button class="mcard" data-m="6" style="background:#F58323"><span class="node">换被</span><span class='m'>6月</span><span class='t'>22~30°C</span></button><button class="mcard" data-m="7" style="background:#EF6C33"><span class='m'>7月</span><span class='t'>25~35°C+</span></button><button class="mcard" data-m="8" style="background:#EF6C33"><span class='m'>8月</span><span class='t'>25~36°C</span></button><button class="mcard" data-m="9" style="background:#F58323"><span class='m'>9月</span><span class='t'>21~29°C</span></button><button class="mcard" data-m="10" style="background:#FDB833"><span class='m'>10月</span><span class='t'>15~22°C</span></button><button class="mcard" data-m="11" style="background:#FCD12D"><span class="node">换被</span><span class='m'>11月</span><span class='t'>10~16°C</span></button><button class="mcard" data-m="12" style="background:#A5D8FA"><span class='m'>12月</span><span class='t'>6~11°C</span></button></div>
+</section>
+
+<!-- ================= TAB 4 单品 ================= -->
+<section class="tabsec" id="tab-item">
+  <div class="ifeel">当前体感 <b id="itemFeel"></b>°C · 适用单品左侧标注</div>
+  <div id="itemList"></div>
+</section>
+
+<footer class="foot">clo/tog 为工程参考值，方案为经验组合 · 数据 V3 · 单品 37 件含混纺配比 · 改数据走 build_dress_db.py 同源管线</footer>
+</div>
+
+<nav id="tabbar"><div class="bar">
+  <button data-tab="wear" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3.5 11.5 4.6c.3.9 1.7.9 2 0L16 3.5l4.2 3-2.3 2.4.4.8V20.5H5.7V9.7l.4-.8L3.8 6.5z"/></svg><span>穿衣</span></button>
+  <button data-tab="bed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9.5c0-1.4 1.1-2.5 2.5-2.5h13c1.4 0 2.5 1.1 2.5 2.5V18h-2v-2H5v2H3z"/><rect x="5.5" y="10" width="3.4" height="2.6" rx="1.1"/></svg><span>盖被</span></button>
+  <button data-tab="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>月历</span></button>
+  <button data-tab="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="M14 14.5h6M17 14.5v6M14 20.5h6"/></svg><span>单品</span></button>
+</div></nav>
+
+<script>
+const DATA = {"meta": {"name": "科学穿衣盖被手册", "version": "V3", "built": "2026-10-26", "personal_default": "cold", "step_c": null, "blocks": 11, "hike_redline": "≥33", "bed_scope": "home_only", "panel_form": "C", "bed_limits": {"羽绒(充绒g)": 1000, "蚕丝(斤)": 3, "羊毛(斤)": 6, "棉(斤)": 8, "科技棉(斤)": 5}, "layering_rules": "羽绒服=最外层勿叠硬壳；硬壳穿薄保暖层外；静坐不穿壳先升室温；徒步行进穿薄停歇外套羽绒；纯棉禁户外贴身", "caliber": "clo/tog 为工程参考值，方案为经验组合，非医疗建议"}, "blocks": [{"range": "-16~-10", "clo": 2.1, "cold": "充绒量顶格(300g+)＋暖宝宝贴腹腰；面部加面罩防冻", "commute": {"top": "双层打底(德绒＋美利奴厚)＋厚抓绒＋重型羽绒服(充绒250~300g)", "pants": "羊毛打底裤＋羽绒裤", "shoes": "保暖靴/雪地靴(防滑底)", "acc": "毛线帽＋围巾/面罩＋厚手套＋厚羊毛袜", "tip": "羽绒服即最外层（自带防风），勿再套硬壳——外层压缩羽绒=保暖量白费；持续雨雪天改「硬壳＋厚抓绒」，羽绒收包"}, "static": {"top": "德绒＋美利奴厚＋厚抓绒＋厚棉服/厚羽绒(居家版)", "pants": "加绒家居裤＋羊毛打底裤", "shoes": "加绒棉拖鞋＋厚羊毛袜", "acc": "毛线帽室内也戴（头部散热大头）", "tip": "先升室温再谈穿衣：空调/电暖拉到 16°C+；久坐末梢冷=厚袜+盖腿毯+每小时起身活动"}, "hike": {"top": "行进：双层打底＋抓绒＋硬壳；停歇：外套厚羽绒(充绒250g+)", "pants": "行进：加绒软壳裤；停歇：加羽绒裤", "shoes": "高帮登山靴＋雪套(-12°C以下加冰爪)", "acc": "毛线帽＋脖套＋厚手套＋厚登山袜", "tip": "行进穿薄（防风排汗为主），羽绒收包；停歇超10分钟立刻把羽绒套在硬壳外"}, "lo": -16.0, "hi": -10.0, "still": {"top": "德绒＋美利奴厚＋厚抓绒＋厚棉服/厚羽绒(居家版)", "pants": "加绒家居裤＋羊毛打底裤", "shoes": "加绒棉拖鞋＋厚羊毛袜", "acc": "毛线帽室内也戴（头部散热大头）", "tip": "先升室温再谈穿衣：空调/电暖拉到 16°C+；久坐末梢冷=厚袜+盖腿毯+每小时起身活动"}}, {"range": "-9~-4", "clo": 1.8, "cold": "厚羽绒加码至充绒250g+，手套帽子换加厚款", "commute": {"top": "双层打底(德绒＋美利奴厚)＋厚抓绒＋厚羽绒服(充绒200~250g)", "pants": "羊毛打底裤＋加绒软壳裤", "shoes": "短靴/加绒鞋", "acc": "毛线帽＋手套＋厚袜", "tip": "羽绒服=最外层；重庆寒潮天按此块；雨雪天改「硬壳＋厚抓绒」"}, "static": {"top": "德绒＋厚抓绒＋厚棉服/厚羽绒", "pants": "加绒家居裤＋薄打底裤", "shoes": "加绒棉拖鞋＋厚羊毛袜", "acc": "—", "tip": "室内低温静坐的正确解是先开空调制热(16~18°C)，不是穿成粽子硬扛；久坐备盖腿毯"}, "hike": {"top": "行进：双层打底＋厚抓绒＋硬壳；停歇：外套厚羽绒(充绒200g+)", "pants": "羊毛打底裤＋加绒软壳裤", "shoes": "高帮防水登山鞋＋厚登山袜", "acc": "毛线帽＋脖套＋手套", "tip": "行进勿穿羽绒（出汗闷+湿）；停歇立刻外套羽绒"}, "lo": -9.0, "hi": -4.0, "still": {"top": "德绒＋厚抓绒＋厚棉服/厚羽绒", "pants": "加绒家居裤＋薄打底裤", "shoes": "加绒棉拖鞋＋厚羊毛袜", "acc": "—", "tip": "室内低温静坐的正确解是先开空调制热(16~18°C)，不是穿成粽子硬扛；久坐备盖腿毯"}}, {"range": "-3~2", "clo": 1.45, "cold": "中羽绒加码至充绒200g+，或抓绒外加羽绒马甲", "commute": {"top": "德绒＋美利奴厚打底＋厚抓绒＋中羽绒服(充绒150~200g)", "pants": "加绒软壳裤", "shoes": "加厚运动鞋/短靴", "acc": "毛线帽＋手套＋厚袜", "tip": "羽绒服=最外层；大风灌颈时围巾封领口"}, "static": {"top": "德绒＋厚抓绒＋棉服/薄羽绒", "pants": "加绒家居裤", "shoes": "加绒棉拖鞋＋厚羊毛袜", "acc": "—", "tip": "先开空调制热到 16~18°C；久坐末梢冷=厚袜+盖腿毯+起身活动"}, "hike": {"top": "行进：双层打底＋厚抓绒＋硬壳/软壳；停歇：外套羽绒服", "pants": "加绒软壳裤", "shoes": "中帮防水徒步鞋＋登山袜", "acc": "毛线帽＋手套", "tip": "行进穿此套，停歇超10分钟套羽绒在硬壳外"}, "lo": -3.0, "hi": 2.0, "still": {"top": "德绒＋厚抓绒＋棉服/薄羽绒", "pants": "加绒家居裤", "shoes": "加绒棉拖鞋＋厚羊毛袜", "acc": "—", "tip": "先开空调制热到 16~18°C；久坐末梢冷=厚袜+盖腿毯+起身活动"}}, {"range": "3~5", "clo": 1.2, "cold": "薄羽绒加码至充绒150g+，帽子手套上全", "commute": {"top": "美利奴厚(230g/㎡)＋厚抓绒＋薄羽绒服(充绒100~150g)", "pants": "加绒软壳裤", "shoes": "加厚运动鞋/短靴", "acc": "毛线帽＋薄手套＋厚袜", "tip": "羽绒服=最外层；重庆湿冷冬天按此块为主"}, "static": {"top": "美利奴＋厚抓绒＋厚外套(棉服/薄羽绒)", "pants": "加绒家居裤", "shoes": "加绒棉拖鞋＋厚袜", "acc": "—", "tip": "湿冷天先除湿/升室温（空调制热 16~18°C），体感立刻+2~3°C"}, "hike": {"top": "行进：美利奴＋抓绒＋软壳；停歇：外套薄羽绒", "pants": "加绒软壳裤", "shoes": "中帮防水徒步鞋＋登山袜", "acc": "毛线帽＋薄手套", "tip": "湿冷山谷行进防风为主；停歇套羽绒"}, "lo": 3.0, "hi": 5.0, "still": {"top": "美利奴＋厚抓绒＋厚外套(棉服/薄羽绒)", "pants": "加绒家居裤", "shoes": "加绒棉拖鞋＋厚袜", "acc": "—", "tip": "湿冷天先除湿/升室温（空调制热 16~18°C），体感立刻+2~3°C"}}, {"range": "6~8", "clo": 1.05, "cold": "马甲换薄羽绒(充绒80~120g)＋毛线帽", "commute": {"top": "美利奴(150~230g/㎡)＋厚抓绒 或 羽绒马甲＋防风外套(风衣/软壳)", "pants": "软壳裤", "shoes": "厚运动鞋/短靴", "acc": "毛线帽＋薄手套", "tip": "早晚与午间差一整层，洋葱式穿脱"}, "static": {"top": "德绒打底＋厚抓绒＋厚外套", "pants": "长家居裤", "shoes": "棉拖鞋＋厚袜", "acc": "—", "tip": "白天房间开空调制热的话，此块室内可减到两层"}, "hike": {"top": "行进：美利奴＋厚抓绒(或薄羽绒)；停歇：加防风壳", "pants": "软壳裤", "shoes": "中帮防水徒步鞋＋登山袜", "acc": "薄帽备", "tip": "行进微冷=正常；停歇加防风壳"}, "lo": 6.0, "hi": 8.0, "still": {"top": "德绒打底＋厚抓绒＋厚外套", "pants": "长家居裤", "shoes": "棉拖鞋＋厚袜", "acc": "—", "tip": "白天房间开空调制热的话，此块室内可减到两层"}}, {"range": "9~11", "clo": 0.9, "cold": "厚抓绒换薄羽绒(充绒50~80g)，帽子手套上", "commute": {"top": "美利奴(150~230g/㎡)＋厚抓绒＋防风外套", "pants": "软壳裤", "shoes": "休闲鞋/板鞋＋薄袜", "acc": "薄帽＋薄手套备", "tip": "重庆 11 月/3 月主档；湿冷体感再降一档"}, "static": {"top": "薄打底＋厚抓绒＋外套", "pants": "长家居裤", "shoes": "棉拖鞋＋薄袜", "acc": "—", "tip": "久坐备盖腿毯"}, "hike": {"top": "行进：美利奴＋抓绒＋防风；停歇：外套薄羽绒/马甲", "pants": "长裤", "shoes": "中帮防水徒步鞋", "acc": "—", "tip": "行进穿两层即可，保暖层收包"}, "lo": 9.0, "hi": 11.0, "still": {"top": "薄打底＋厚抓绒＋外套", "pants": "长家居裤", "shoes": "棉拖鞋＋薄袜", "acc": "—", "tip": "久坐备盖腿毯"}}, {"range": "12~17", "clo": 0.65, "cold": "抓绒换厚抓绒＋羽绒马甲", "commute": {"top": "德绒/美利奴薄打底(150g/㎡)＋抓绒(150~200g/㎡)＋软壳/风衣", "pants": "长裤", "shoes": "休闲鞋/板鞋＋薄袜", "acc": "薄帽备(早晚)", "tip": "重庆 3~4 月/10~11 月主档；早晚与午间差一层，洋葱式"}, "static": {"top": "薄打底＋抓绒＋薄外套", "pants": "长家居裤", "shoes": "拖鞋＋薄袜", "acc": "—", "tip": "此档室内基本不用空调"}, "hike": {"top": "行进：薄打底＋抓绒；停歇：套防风壳/马甲", "pants": "长裤", "shoes": "透气防滑徒步鞋", "acc": "—", "tip": "行进单层+薄抓绒，停歇加防风"}, "lo": 12.0, "hi": 17.0, "still": {"top": "薄打底＋抓绒＋薄外套", "pants": "长家居裤", "shoes": "拖鞋＋薄袜", "acc": "—", "tip": "此档室内基本不用空调"}}, {"range": "18~20", "clo": 0.45, "cold": "薄抓绒换厚抓绒(200g/㎡)", "commute": {"top": "长袖速干T＋薄抓绒(100~150g/㎡)＋防风衣/风衣", "pants": "长裤", "shoes": "网面跑鞋/休闲鞋", "acc": "—", "tip": "早晚温差开始拉大，外套早晚穿"}, "static": {"top": "长袖速干T＋薄抓绒", "pants": "长家居裤", "shoes": "拖鞋＋薄袜", "acc": "—", "tip": "室内无需空调"}, "hike": {"top": "行进：长袖速干＋皮肤衣/薄防风；停歇：套薄抓绒", "pants": "长裤", "shoes": "透气徒步鞋", "acc": "—", "tip": "白天行进长袖单层即可"}, "lo": 18.0, "hi": 20.0, "still": {"top": "长袖速干T＋薄抓绒", "pants": "长家居裤", "shoes": "拖鞋＋薄袜", "acc": "—", "tip": "室内无需空调"}}, {"range": "21~26", "clo": 0.3, "cold": "早晚薄衬衫换薄风衣", "commute": {"top": "速干短袖/长袖＋薄长裤＋早晚薄衬衫/防晒衣备", "pants": "薄长裤", "shoes": "网面跑鞋/休闲鞋", "acc": "—", "tip": "5 月/9~10 月白天主档；早晚加薄衬衫"}, "static": {"top": "短袖/长袖", "pants": "薄家居裤", "shoes": "拖鞋＋薄袜", "acc": "—", "tip": "室内无需空调；夜间盖薄被"}, "hike": {"top": "行进：速干短袖＋防晒衣", "pants": "薄长裤", "shoes": "透气网面徒步鞋", "acc": "遮阳帽", "tip": "24°C+注意防晒补水"}, "lo": 21.0, "hi": 26.0, "still": {"top": "短袖/长袖", "pants": "薄家居裤", "shoes": "拖鞋＋薄袜", "acc": "—", "tip": "室内无需空调；夜间盖薄被"}}, {"range": "27~32", "clo": 0.15, "cold": "同块（热就是热），空调房备薄毯", "commute": {"top": "速干短袖＋薄速干裤＋防晒衣备(空调房用)", "pants": "薄速干裤", "shoes": "透气网面跑鞋/凉鞋", "acc": "遮阳帽＋墨镜", "tip": "30°C+高温防中暑：10-16点减少户外，补水补盐"}, "static": {"top": "速干短袖", "pants": "薄家居裤", "shoes": "居家拖鞋", "acc": "—", "tip": "空调 26°C 为宜：出风避人，备薄毯盖腿；进出温差大门口缓一缓"}, "hike": {"top": "行进：速干短袖(轻装)", "pants": "薄速干裤", "shoes": "透气网面徒步鞋", "acc": "遮阳帽＋墨镜", "tip": "30~32°C 尽量改清晨/傍晚出行，10-16点不安排"}, "lo": 27.0, "hi": 32.0, "still": {"top": "速干短袖", "pants": "薄家居裤", "shoes": "居家拖鞋", "acc": "—", "tip": "空调 26°C 为宜：出风避人，备薄毯盖腿；进出温差大门口缓一缓"}}, {"range": "≥33", "clo": 0.1, "cold": "同块（怕冷也热）", "commute": {"top": "速干短袖＋薄速干裤＋防晒衣备(空调房用)", "pants": "薄速干裤", "shoes": "凉鞋/透气网面鞋", "acc": "遮阳帽＋墨镜＋防晒袖套", "tip": "红线档：10-16点减少户外，必须出门走阴凉+补水盐；室内统一开空调"}, "static": {"top": "速干短袖(空调房)", "pants": "薄家居裤", "shoes": "居家拖鞋", "acc": "—", "tip": "室内统一开空调：26°C 为宜，出风避人，备薄毯盖腿"}, "hike": {"top": "不安排户外徒步/跑步/骑行等活动", "pants": "—", "shoes": "—(不安排)", "acc": "—", "tip": "体感≥33°C 红线：改期、改傍晚，或转室内运动；必须出行=阴凉+强补水"}, "lo": 33.0, "hi": 99, "still": {"top": "速干短袖(空调房)", "pants": "薄家居裤", "shoes": "居家拖鞋", "acc": "—", "tip": "室内统一开空调：26°C 为宜，出风避人，备薄毯盖腿"}}], "bed_tiers": [{"lo": 25.0, "hi": 99, "range": "≥25°C", "first": "夏被：蚕丝被 或 空调被", "dn": "—", "ss": "2", "ym": "—", "mh": "—", "kj": "1~1.5", "fl": "毛巾被/薄毛绒毯可选", "tog": "1.5~3", "note": "只盖蚕丝被或空调被；空调 26°C 配套，被口透气"}, {"lo": 22.0, "hi": 24.0, "range": "22~24°C", "first": "薄被＋毛毯过渡", "dn": "—", "ss": "2~3", "ym": "—", "mh": "—", "kj": "2", "fl": "薄毯叠盖，热了踢", "tog": "3~4.5", "note": "过渡段：夜里不够先加毯，不加被"}, {"lo": 20.0, "hi": 21.0, "range": "20~21°C", "first": "蚕丝被(3斤上限)＋毛毯叠盖", "dn": "—", "ss": "3(上限)", "ym": "—", "mh": "—", "kj": "2~3", "fl": "毛毯叠盖补足", "tog": "4.5~6", "note": "20~25 过渡段：夜里不够先加毯，不加被"}, {"lo": 16.0, "hi": 19.0, "range": "16~19°C", "first": "正式春秋被", "dn": "200~300", "ss": "3＋毯", "ym": "3~4", "mh": "4~5", "kj": "3~4", "fl": "视夜温加毯", "tog": "6~9", "note": "<20°C 切正式被子；重庆 4~5 月/10~11 月夜温"}, {"lo": 12.0, "hi": 15.0, "range": "12~15°C", "first": "加厚春秋/薄冬被", "dn": "400~500", "ss": "3＋厚毯", "ym": "4~5", "mh": "5~6", "kj": "4~5", "fl": "可压毯", "tog": "9~12", "note": "重庆 11 月~3 月夜温主档；蚕丝靠叠毯补暖"}, {"lo": 8.0, "hi": 11.0, "range": "8~11°C", "first": "冬被主力档", "dn": "600~800", "ss": "3＋厚毯", "ym": "5~6", "mh": "7~8", "kj": "5(上限)", "fl": "毛绒毯压被增强", "tog": "12~15", "note": "电热毯预热建议档：睡前30~60分钟开、入睡即关"}, {"lo": -99, "hi": 7.0, "range": "≤7°C", "first": "冬被顶配（材质达上限）", "dn": "800~1000(上限)", "ss": "3＋双层毯", "ym": "6(上限)", "mh": "8(上限)", "kj": "5(上限)＋毯", "fl": "毛绒毯压被标配", "tog": "15+", "note": "全材质到上限：更冷不再加被子，靠电热毯/升室温解决；怕冷体质到这档直接上电热毯"}], "bed_materials": [["羽绒", "充绒量(g)＋蓬松度", "最轻最暖", "好（需高蓬松度支撑）", "湿冷区可用但怕潮：选800+蓬松度、外层防绒面料好的；勤晾晒", "主力冬被", "不能水洗勿拍打，阴干通风；湿了保暖骤降", "贵"], ["蚕丝", "净重(斤)", "中等", "优（吸湿排湿王者）", "湿冷区贴身首选：排湿不闷；但3斤是保暖上限，更冷靠叠毯", "春秋主力/冬被内层", "勿暴晒，通风阴干；忌重压", "中高"], ["羊毛", "净重(斤)", "中高（吸湿放热）", "优", "湿冷区稳：吸湿还能放热，盖着不闷；重量偏大", "冬被", "可晾晒通风；防虫收纳", "中"], ["棉花", "净重(斤)", "中等", "一般（吸湿后保暖骤降）", "湿冷区短板：吸潮后越盖越冷，需勤晒；干冷区性价比高", "冬被（勤晒前提）", "必须常晒；重", "低"], ["科技棉", "净重(斤)/g/㎡", "中等（蓬松仿羽绒）", "良", "湿冷区实用主义：不怕潮、可机洗、快干；保暖/重量比不如羽绒", "四季备用被", "可机洗，最省心", "低中"], ["毛绒毯", "克重(g/㎡)", "低（辅助）", "一般", "不当主被：做压被（盖在主被上压住热空气）或过渡叠盖", "叠盖/压被/夏薄被", "可水洗；易起球看材质", "低"]], "factors": [["风寒", "风力≥3级", "体感-2~-4°C；5级以上-4~-6°C", "加防风层优先于加厚；山脊/垭口按再低一档执行"], ["降雨", "雨中户外", "体感-2~-4°C", "硬壳+防水鞋；纯棉外衣禁；发抖=失温前兆，立即避险"], ["湿度-冬", "RH≥80% 湿冷", "体感约-2~-4°C", "贴身美利奴/德绒，保暖层化纤或羊毛；羽绒外必须有防风防潮外层"], ["湿度-夏", "RH≥70% 高温", "体感+3~5°C（桑拿感）", "速干+透气+浅色；体感≥33°C 按红线档执行"], ["日照", "晴天冬季白天", "体感+2°C 左右", "向阳处可减一层；背阴/入夜恢复原档"], ["个人系数", "怕冷/怕热", "怕冷=按块内「怕冷执行」列（默认，你）；怕热=减一件", "面板做三档开关，默认「怕冷」"], ["活动强度", "通勤→徒步", "徒步产热高：行进需求clo约减半", "行进少穿、停歇加衣；背包常备压缩羽绒"], ["高温红线", "体感≥33°C", "—", "徒步/跑步/骑行等户外活动不安排；室内统一开空调；必须出门=阴凉+补水补盐"]], "months": [["1月", "5~10°C", "湿冷阴雨，日照少", "美利奴厚＋厚抓绒＋薄羽绒服", "冬被主力档", "年中最冷月；电热毯季"], ["2月", "7~12°C", "湿冷渐退", "美利奴＋厚抓绒 或 羽绒马甲＋防风外套", "冬被主力档", "警惕倒春寒，勿急减"], ["3月", "11~17°C", "回暖波动大", "美利奴＋厚抓绒＋防风外套", "加厚春秋/薄冬被", "洋葱式，早晚仍冷"], ["4月", "14~21°C", "舒适多夜雨", "德绒/美利奴薄打底＋抓绒＋软壳/风衣", "正式春秋被", "4月初换下冬被"], ["5月", "18~26°C", "暮春入夏前奏", "长袖速干T＋薄抓绒＋防风衣/风衣", "薄被＋毛毯过渡", "早晚薄外套"], ["6月", "22~30°C", "入梅闷热多雨", "速干短袖/长袖＋薄长裤＋早晚薄衬衫/防晒衣备", "薄被＋毛毯过渡", "6月上换夏被；防潮晾被"], ["7月", "25~35°C+", "酷热伏旱", "速干短袖/长袖＋薄长裤＋早晚薄衬衫/防晒衣备", "夏被：蚕丝被 或 空调被", "高温预警频繁；红线日不安排户外"], ["8月", "25~36°C", "酷热＋秋老虎前奏", "速干短袖/长袖＋薄长裤＋早晚薄衬衫/防晒衣备", "夏被：蚕丝被 或 空调被", "同7月"], ["9月", "21~29°C", "秋老虎余威", "速干短袖/长袖＋薄长裤＋早晚薄衬衫/防晒衣备", "薄被＋毛毯过渡", "月底夜温转凉"], ["10月", "15~22°C", "秋爽多雾", "德绒/美利奴薄打底＋抓绒＋软壳/风衣", "正式春秋被", "10月中上春秋厚被"], ["11月", "10~16°C", "秋冬过渡湿冷回归", "美利奴＋厚抓绒＋防风外套", "加厚春秋/薄冬被", "11月中换冬被＋电热毯备勤"], ["12月", "6~11°C", "湿冷入冬", "美利奴＋厚抓绒 或 羽绒马甲＋防风外套", "冬被主力档", "电热毯季；寒潮按-3~2块"]], "items": [["速干短袖T", "排汗层", "聚酯 88%/氨纶 12% · 120~150g/㎡", "0.10", "≥21", "弹力速干；忌纯棉贴身"], ["速干长袖T", "排汗层", "聚酯 82%/锦纶 13%/氨纶 5% · 150g/㎡", "0.20", "12~26", "春秋内搭主力 · 锦纶增耐磨"], ["德绒打底衫", "排汗层", "德绒(腈纶) 65%/莫代尔 30%/氨纶 5%", "0.25", "-9~11", "冬季贴身主力 · 磨毛蓄热"], ["美利奴薄款", "排汗层", "美利奴 87%/锦纶 13% · 150g/㎡", "0.25", "3~18", "徒步多日首选 · ≤17.5μm不扎肤、混纺防缩水"], ["美利奴厚款", "排汗层", "美利奴 80%/锦纶 15%/氨纶 5% · 230~260g/㎡", "0.35", "-16~11", "怕冷主力打底 · 氨纶贴合不移位"], ["棉混纺T恤(CVC)", "—", "棉 60%/聚酯 40%", "0.12", "仅日常干态", "折中日常干态；出汗场景仍选聚酯系（湿棉失温）"], ["薄抓绒", "保暖层", "聚酯摇粒 100g/㎡", "0.25", "12~20", "内搭/静坐薄层"], ["抓绒", "保暖层", "聚酯摇粒 200g/㎡", "0.35", "6~17", "主力保暖层"], ["厚抓绒", "保暖层", "聚酯摇粒 300g/㎡", "0.50", "-9~11", "低温中间层"], ["薄羽绒", "保暖层", "充绒50~150g", "0.55", "3~14", "轻量通勤"], ["中羽绒", "保暖层", "充绒150~250g", "0.70", "-9~5", "冬主力；=最外层"], ["厚羽绒", "保暖层", "充绒250~500g", "0.90", "-16~-4", "高寒旅行；=最外层"], ["羽绒马甲", "保暖层", "充绒50~80g", "0.45", "6~17", "核心保暖手臂自由"], ["P棉/科技棉服", "保暖层", "仿羽绒结构", "0.55", "-9~8", "不怕潮，湿冷徒步替代羽绒"], ["羊毛衫", "保暖层", "羊毛", "0.30", "3~14", "通勤商务"], ["皮肤衣", "防护层", "锦纶超薄", "0.10", "≥21", "防晒防风微"], ["风衣", "防护层", "聚酯薄", "0.15", "12~20", "通勤防风"], ["软壳", "防护层", "弹力面料+防泼水", "0.35", "-3~14", "日常户外主力外层"], ["硬壳", "防护层", "防水透气膜", "0.25", "雨雪/高寒", "雨雪+徒步行进穿；勿套在羽绒外"], ["毛呢大衣", "防护层", "羊毛厚", "0.60", "-3~8", "通勤；领口配围巾防灌风"], ["加绒卫衣", "保暖层", "棉/聚酯", "0.30", "6~14", "居家通勤两用"], ["厚棉服", "防护层", "棉填充", "0.65", "-9~2", "怕冷通勤备选"], ["速干长裤", "下装", "聚酯弹力", "0.25", "≥18", ""], ["普通长裤/牛仔", "下装", "棉", "0.28", "12~20", "湿冷区牛仔干得慢慎用"], ["软壳裤", "下装", "弹力+防泼水", "0.35", "-3~11", ""], ["加绒软壳裤", "下装", "内加摇粒绒", "0.45", "-16~5", "冬主力下装"], ["羊毛打底裤", "下装", "羊毛薄", "0.25", "≤0", "叠穿在软壳裤内"], ["羽绒裤", "下装", "充绒100~150g", "0.65", "-16~-4", "高寒/静止场景"], ["毛线帽", "配件", "羊毛", "0.05", "≤10", "头部散热大头，怕冷重点"], ["围巾/脖套", "配件", "羊毛/聚酯", "0.05", "≤10", "封领口防灌风"], ["薄手套/厚手套", "配件", "聚酯/羊毛", "0.05/0.10", "≤11 / ≤2", "手脚冰凉重点配件"], ["厚羊毛袜", "鞋袜", "羊毛 70%/锦纶 25%/氨纶 5%", "0.05", "≤12", "脚冷最低成本方案"], ["羊毛混纺薄袜", "鞋袜", "绵羊毛 68.1%/锦纶 30.3%/氨纶 1.6% · 42g/双", "0.03", "≤20", "20°以下主力 · 混纺耐磨不缩水"], ["速干功能袜", "鞋袜", "棉 37%/聚酯 31%/锦纶 25%/二烯类弹性纤维 4%/氨纶 3%", "0.02", "≥21", "20°以上主力 · 混纺快干排汗"], ["透气网面跑鞋", "鞋袜", "网面", "0.02", "≥18", "通勤主力"], ["防水徒步鞋", "鞋袜", "防泼水+防滑", "0.02", "0~17", "徒步主力；雨天通勤也可"], ["高帮登山靴", "鞋袜", "防水+支撑", "0.03", "≤-3", "高寒/重装；配雪套"]], "notes": [["定位", "把「穿什么、盖什么」变成体感温度的函数：温度区间→穿衣块×场景；卧室夜温→被子档。目标=出汗速干、起风保暖、换季有节奏，核心体温稳在高效窗口。"], ["版本", "V3（2026-10-26）：18个3°C硬档合并为11个变宽方案块；修复低温层叠错误（详见「层叠铁律」）。"], ["怎么用(三步)", "① 算体感：气温＋修正因子表（风/雨/湿/个人系数）→ 得体感温度；② 查穿衣：体感温度落进哪个块→ 按场景（通勤/静坐/徒步）取行，怕冷直接看「怕冷执行」列；③ 查被子：卧室夜间温度→ 被子档表。"], ["层叠铁律", "① 羽绒服=最外层，勿再套硬壳——硬壳压缩羽绒，充绒量白费；雨雪天改「硬壳＋厚抓绒」，羽绒收包。② 硬壳穿在薄保暖层外（雨雪/徒步行进排汗场景）。③ 静坐居家不穿壳（室内无风），室内冷先升室温再加衣。④ 徒步行进穿薄、停歇把羽绒套在硬壳外。⑤ 纯棉禁户外贴身。"], ["怕冷系数", "你=怕冷档（默认）：每块「怕冷执行」列直接写加厚哪件，无需跳档查表。"], ["电热毯口径", "睡前30~60分钟定时预热、入睡即关（你的现用法是对的）。被子按后半夜无热源配足，不因电热毯减配。"], ["被子三段式", "≥25°C 只盖蚕丝被或空调被；20~24°C 薄被＋毛毯叠盖过渡；<20°C 切正式被。材质上限：羽绒≤1000g、蚕丝≤3斤、羊毛≤6斤、棉≤8斤、科技棉≤5斤——达上限后更冷=叠毛毯/上电热毯/升室温，不再加厚被子。"], ["高温红线", "体感≥33°C：徒步/跑步/骑行等户外活动不安排；室内统一开空调（26°C 为宜）。"], ["数据源口径", "clo/tog 为工程参考值（ASHRAE/ISO 9920 量级），方案为经验成熟组合，本表为通用参考非医疗建议；校验示例：18°C 通勤=长袖0.20＋裤0.28＋薄抓绒0.25＋防风0.15≈0.88，落在需求0.45~0.65×怕冷余量区间内。"], ["维护方式", "改 research/build_dress_db.py 一处 → 重跑，xlsx / json / 面板永远同源。加一块/加单品/加被子=各加一行。"], ["单品回填", "单品库「我拥有」列二期回填你的实体衣物后，组合推荐可落到真衣服。"]], "rows": [{"tier": "-16~-10", "scene": "通勤", "top": "双层打底(德绒＋美利奴厚)＋厚抓绒＋重型羽绒服(充绒250~300g)", "pants": "羊毛打底裤＋羽绒裤", "shoes": "保暖靴/雪地靴(防滑底)", "acc": "毛线帽＋围巾/面罩＋厚手套＋厚羊毛袜", "tip": "羽绒服即最外层（自带防风），勿再套硬壳——外层压缩羽绒=保暖量白费；持续雨雪天改「硬壳＋厚抓绒」，羽绒收包", "clo": 2.1, "cold_shift": "充绒量顶格(300g+)＋暖宝宝贴腹腰；面部加面罩防冻"}, {"tier": "-16~-10", "scene": "静坐居家", "top": "德绒＋美利奴厚＋厚抓绒＋厚棉服/厚羽绒(居家版)", "pants": "加绒家居裤＋羊毛打底裤", "shoes": "加绒棉拖鞋＋厚羊毛袜", "acc": "毛线帽室内也戴（头部散热大头）", "tip": "先升室温再谈穿衣：空调/电暖拉到 16°C+；久坐末梢冷=厚袜+盖腿毯+每小时起身活动", "clo": 2.1, "cold_shift": "充绒量顶格(300g+)＋暖宝宝贴腹腰；面部加面罩防冻"}, {"tier": "-16~-10", "scene": "徒步", "top": "行进：双层打底＋抓绒＋硬壳；停歇：外套厚羽绒(充绒250g+)", "pants": "行进：加绒软壳裤；停歇：加羽绒裤", "shoes": "高帮登山靴＋雪套(-12°C以下加冰爪)", "acc": "毛线帽＋脖套＋厚手套＋厚登山袜", "tip": "行进穿薄（防风排汗为主），羽绒收包；停歇超10分钟立刻把羽绒套在硬壳外", "clo": 2.1, "cold_shift": "充绒量顶格(300g+)＋暖宝宝贴腹腰；面部加面罩防冻"}, {"tier": "-9~-4", "scene": "通勤", "top": "双层打底(德绒＋美利奴厚)＋厚抓绒＋厚羽绒服(充绒200~250g)", "pants": "羊毛打底裤＋加绒软壳裤", "shoes": "短靴/加绒鞋", "acc": "毛线帽＋手套＋厚袜", "tip": "羽绒服=最外层；重庆寒潮天按此块；雨雪天改「硬壳＋厚抓绒」", "clo": 1.8, "cold_shift": "厚羽绒加码至充绒250g+，手套帽子换加厚款"}, {"tier": "-9~-4", "scene": "静坐居家", "top": "德绒＋厚抓绒＋厚棉服/厚羽绒", "pants": "加绒家居裤＋薄打底裤", "shoes": "加绒棉拖鞋＋厚羊毛袜", "acc": "—", "tip": "室内低温静坐的正确解是先开空调制热(16~18°C)，不是穿成粽子硬扛；久坐备盖腿毯", "clo": 1.8, "cold_shift": "厚羽绒加码至充绒250g+，手套帽子换加厚款"}, {"tier": "-9~-4", "scene": "徒步", "top": "行进：双层打底＋厚抓绒＋硬壳；停歇：外套厚羽绒(充绒200g+)", "pants": "羊毛打底裤＋加绒软壳裤", "shoes": "高帮防水登山鞋＋厚登山袜", "acc": "毛线帽＋脖套＋手套", "tip": "行进勿穿羽绒（出汗闷+湿）；停歇立刻外套羽绒", "clo": 1.8, "cold_shift": "厚羽绒加码至充绒250g+，手套帽子换加厚款"}, {"tier": "-3~2", "scene": "通勤", "top": "德绒＋美利奴厚打底＋厚抓绒＋中羽绒服(充绒150~200g)", "pants": "加绒软壳裤", "shoes": "加厚运动鞋/短靴", "acc": "毛线帽＋手套＋厚袜", "tip": "羽绒服=最外层；大风灌颈时围巾封领口", "clo": 1.45, "cold_shift": "中羽绒加码至充绒200g+，或抓绒外加羽绒马甲"}, {"tier": "-3~2", "scene": "静坐居家", "top": "德绒＋厚抓绒＋棉服/薄羽绒", "pants": "加绒家居裤", "shoes": "加绒棉拖鞋＋厚羊毛袜", "acc": "—", "tip": "先开空调制热到 16~18°C；久坐末梢冷=厚袜+盖腿毯+起身活动", "clo": 1.45, "cold_shift": "中羽绒加码至充绒200g+，或抓绒外加羽绒马甲"}, {"tier": "-3~2", "scene": "徒步", "top": "行进：双层打底＋厚抓绒＋硬壳/软壳；停歇：外套羽绒服", "pants": "加绒软壳裤", "shoes": "中帮防水徒步鞋＋登山袜", "acc": "毛线帽＋手套", "tip": "行进穿此套，停歇超10分钟套羽绒在硬壳外", "clo": 1.45, "cold_shift": "中羽绒加码至充绒200g+，或抓绒外加羽绒马甲"}, {"tier": "3~5", "scene": "通勤", "top": "美利奴厚(230g/㎡)＋厚抓绒＋薄羽绒服(充绒100~150g)", "pants": "加绒软壳裤", "shoes": "加厚运动鞋/短靴", "acc": "毛线帽＋薄手套＋厚袜", "tip": "羽绒服=最外层；重庆湿冷冬天按此块为主", "clo": 1.2, "cold_shift": "薄羽绒加码至充绒150g+，帽子手套上全"}, {"tier": "3~5", "scene": "静坐居家", "top": "美利奴＋厚抓绒＋厚外套(棉服/薄羽绒)", "pants": "加绒家居裤", "shoes": "加绒棉拖鞋＋厚袜", "acc": "—", "tip": "湿冷天先除湿/升室温（空调制热 16~18°C），体感立刻+2~3°C", "clo": 1.2, "cold_shift": "薄羽绒加码至充绒150g+，帽子手套上全"}, {"tier": "3~5", "scene": "徒步", "top": "行进：美利奴＋抓绒＋软壳；停歇：外套薄羽绒", "pants": "加绒软壳裤", "shoes": "中帮防水徒步鞋＋登山袜", "acc": "毛线帽＋薄手套", "tip": "湿冷山谷行进防风为主；停歇套羽绒", "clo": 1.2, "cold_shift": "薄羽绒加码至充绒150g+，帽子手套上全"}, {"tier": "6~8", "scene": "通勤", "top": "美利奴(150~230g/㎡)＋厚抓绒 或 羽绒马甲＋防风外套(风衣/软壳)", "pants": "软壳裤", "shoes": "厚运动鞋/短靴", "acc": "毛线帽＋薄手套", "tip": "早晚与午间差一整层，洋葱式穿脱", "clo": 1.05, "cold_shift": "马甲换薄羽绒(充绒80~120g)＋毛线帽"}, {"tier": "6~8", "scene": "静坐居家", "top": "德绒打底＋厚抓绒＋厚外套", "pants": "长家居裤", "shoes": "棉拖鞋＋厚袜", "acc": "—", "tip": "白天房间开空调制热的话，此块室内可减到两层", "clo": 1.05, "cold_shift": "马甲换薄羽绒(充绒80~120g)＋毛线帽"}, {"tier": "6~8", "scene": "徒步", "top": "行进：美利奴＋厚抓绒(或薄羽绒)；停歇：加防风壳", "pants": "软壳裤", "shoes": "中帮防水徒步鞋＋登山袜", "acc": "薄帽备", "tip": "行进微冷=正常；停歇加防风壳", "clo": 1.05, "cold_shift": "马甲换薄羽绒(充绒80~120g)＋毛线帽"}, {"tier": "9~11", "scene": "通勤", "top": "美利奴(150~230g/㎡)＋厚抓绒＋防风外套", "pants": "软壳裤", "shoes": "休闲鞋/板鞋＋薄袜", "acc": "薄帽＋薄手套备", "tip": "重庆 11 月/3 月主档；湿冷体感再降一档", "clo": 0.9, "cold_shift": "厚抓绒换薄羽绒(充绒50~80g)，帽子手套上"}, {"tier": "9~11", "scene": "静坐居家", "top": "薄打底＋厚抓绒＋外套", "pants": "长家居裤", "shoes": "棉拖鞋＋薄袜", "acc": "—", "tip": "久坐备盖腿毯", "clo": 0.9, "cold_shift": "厚抓绒换薄羽绒(充绒50~80g)，帽子手套上"}, {"tier": "9~11", "scene": "徒步", "top": "行进：美利奴＋抓绒＋防风；停歇：外套薄羽绒/马甲", "pants": "长裤", "shoes": "中帮防水徒步鞋", "acc": "—", "tip": "行进穿两层即可，保暖层收包", "clo": 0.9, "cold_shift": "厚抓绒换薄羽绒(充绒50~80g)，帽子手套上"}, {"tier": "12~17", "scene": "通勤", "top": "德绒/美利奴薄打底(150g/㎡)＋抓绒(150~200g/㎡)＋软壳/风衣", "pants": "长裤", "shoes": "休闲鞋/板鞋＋薄袜", "acc": "薄帽备(早晚)", "tip": "重庆 3~4 月/10~11 月主档；早晚与午间差一层，洋葱式", "clo": 0.65, "cold_shift": "抓绒换厚抓绒＋羽绒马甲"}, {"tier": "12~17", "scene": "静坐居家", "top": "薄打底＋抓绒＋薄外套", "pants": "长家居裤", "shoes": "拖鞋＋薄袜", "acc": "—", "tip": "此档室内基本不用空调", "clo": 0.65, "cold_shift": "抓绒换厚抓绒＋羽绒马甲"}, {"tier": "12~17", "scene": "徒步", "top": "行进：薄打底＋抓绒；停歇：套防风壳/马甲", "pants": "长裤", "shoes": "透气防滑徒步鞋", "acc": "—", "tip": "行进单层+薄抓绒，停歇加防风", "clo": 0.65, "cold_shift": "抓绒换厚抓绒＋羽绒马甲"}, {"tier": "18~20", "scene": "通勤", "top": "长袖速干T＋薄抓绒(100~150g/㎡)＋防风衣/风衣", "pants": "长裤", "shoes": "网面跑鞋/休闲鞋", "acc": "—", "tip": "早晚温差开始拉大，外套早晚穿", "clo": 0.45, "cold_shift": "薄抓绒换厚抓绒(200g/㎡)"}, {"tier": "18~20", "scene": "静坐居家", "top": "长袖速干T＋薄抓绒", "pants": "长家居裤", "shoes": "拖鞋＋薄袜", "acc": "—", "tip": "室内无需空调", "clo": 0.45, "cold_shift": "薄抓绒换厚抓绒(200g/㎡)"}, {"tier": "18~20", "scene": "徒步", "top": "行进：长袖速干＋皮肤衣/薄防风；停歇：套薄抓绒", "pants": "长裤", "shoes": "透气徒步鞋", "acc": "—", "tip": "白天行进长袖单层即可", "clo": 0.45, "cold_shift": "薄抓绒换厚抓绒(200g/㎡)"}, {"tier": "21~26", "scene": "通勤", "top": "速干短袖/长袖＋薄长裤＋早晚薄衬衫/防晒衣备", "pants": "薄长裤", "shoes": "网面跑鞋/休闲鞋", "acc": "—", "tip": "5 月/9~10 月白天主档；早晚加薄衬衫", "clo": 0.3, "cold_shift": "早晚薄衬衫换薄风衣"}, {"tier": "21~26", "scene": "静坐居家", "top": "短袖/长袖", "pants": "薄家居裤", "shoes": "拖鞋＋薄袜", "acc": "—", "tip": "室内无需空调；夜间盖薄被", "clo": 0.3, "cold_shift": "早晚薄衬衫换薄风衣"}, {"tier": "21~26", "scene": "徒步", "top": "行进：速干短袖＋防晒衣", "pants": "薄长裤", "shoes": "透气网面徒步鞋", "acc": "遮阳帽", "tip": "24°C+注意防晒补水", "clo": 0.3, "cold_shift": "早晚薄衬衫换薄风衣"}, {"tier": "27~32", "scene": "通勤", "top": "速干短袖＋薄速干裤＋防晒衣备(空调房用)", "pants": "薄速干裤", "shoes": "透气网面跑鞋/凉鞋", "acc": "遮阳帽＋墨镜", "tip": "30°C+高温防中暑：10-16点减少户外，补水补盐", "clo": 0.15, "cold_shift": "同块（热就是热），空调房备薄毯"}, {"tier": "27~32", "scene": "静坐居家", "top": "速干短袖", "pants": "薄家居裤", "shoes": "居家拖鞋", "acc": "—", "tip": "空调 26°C 为宜：出风避人，备薄毯盖腿；进出温差大门口缓一缓", "clo": 0.15, "cold_shift": "同块（热就是热），空调房备薄毯"}, {"tier": "27~32", "scene": "徒步", "top": "行进：速干短袖(轻装)", "pants": "薄速干裤", "shoes": "透气网面徒步鞋", "acc": "遮阳帽＋墨镜", "tip": "30~32°C 尽量改清晨/傍晚出行，10-16点不安排", "clo": 0.15, "cold_shift": "同块（热就是热），空调房备薄毯"}, {"tier": "≥33", "scene": "通勤", "top": "速干短袖＋薄速干裤＋防晒衣备(空调房用)", "pants": "薄速干裤", "shoes": "凉鞋/透气网面鞋", "acc": "遮阳帽＋墨镜＋防晒袖套", "tip": "红线档：10-16点减少户外，必须出门走阴凉+补水盐；室内统一开空调", "clo": 0.1, "cold_shift": "同块（怕冷也热）"}, {"tier": "≥33", "scene": "静坐居家", "top": "速干短袖(空调房)", "pants": "薄家居裤", "shoes": "居家拖鞋", "acc": "—", "tip": "室内统一开空调：26°C 为宜，出风避人，备薄毯盖腿", "clo": 0.1, "cold_shift": "同块（怕冷也热）"}, {"tier": "≥33", "scene": "徒步", "top": "不安排户外徒步/跑步/骑行等活动", "pants": "—", "shoes": "—(不安排)", "acc": "—", "tip": "体感≥33°C 红线：改期、改傍晚，或转室内运动；必须出行=阴凉+强补水", "clo": 0.1, "cold_shift": "同块（怕冷也热）"}]};
+const S = {tab:'wear', air:18, wind:false, rain:false, humid:60,
+           scene:'commute', cold:true, bed:20, month:null};
+
+const $ = id => document.getElementById(id);
+
+function tempColor(t){
+  const stops=[[-20,'#3D7DC8'],[-9,'#49B3FC'],[-2,'#7BC8FD'],[5,'#A5D8FA'],[9,'#C8E8FE'],
+               [13,'#FCD12D'],[18.5,'#FDB833'],[23.5,'#F58323'],[29.5,'#EF6C33'],[34,'#E8563F']];
+  let c=stops[0][1];
+  for(const s of stops) if(t>=s[0]) c=s[1];
+  return c;
+}
+function hfix(t, h){  // 湿度修正：冬湿冷 / 夏桑拿，60~79 半档、≥80 全档
+  if(h < 60) return 0;
+  const full = h >= 80;
+  if(t < 12) return full ? -2 : -1;
+  if(t >= 27) return full ? 4 : 2;
+  return 0;
+}
+function humidLabel(t, h){  // 温湿矩阵标签（与 hfix 修正同源：湿冷/湿热才带数值）
+  if(t < 12)  return h < 60 ? '干冷' : '湿冷 '+(h>=80?'−2°':'−1°');
+  if(t >= 27) return h < 60 ? '干热' : '湿热 '+(h>=80?'+4°':'+2°');
+  return h < 40 ? '干燥' : (h <= 60 ? '舒适' : '潮湿');
+}
+function feels(){
+  return S.air + (S.wind?-3:0) + (S.rain?-3:0) + hfix(S.air, S.humid);
+}
+function blockOf(t){  // 越界兜底：冷于-16°落极寒块、热于40°落红线块（blocks 按温度升序）
+  return DATA.blocks.find(b => t>=b.lo && t<=b.hi) || (t < DATA.blocks[0].lo ? DATA.blocks[0] : DATA.blocks[DATA.blocks.length-1]);
+}
+function bedOf(t){ return DATA.bed_tiers.find(x => t>=x.lo && t<=x.hi) || DATA.bed_tiers[DATA.bed_tiers.length-1]; }
+const SCN = {commute:'通勤', still:'静坐居家', hike:'徒步'};
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+const MAT_UNIT = {'羽绒(充绒)':'g','蚕丝':'斤','羊毛':'斤','棉':'斤','科技棉':'斤'};
+function withUnit(name, v){  // 数字段补材质单位：600~800 → 600~800g、3＋厚毯 → 3斤＋厚毯
+  const u = MAT_UNIT[name];
+  if(!u || !v || v === '—') return v;
+  return v.replace(/\d+(?:~\d+)?/g, m => m + u);
+}
+function parseRange(s){  // 温段解析：≥21 / -9~11 / 12~26 → [lo,hi]；其余 null
+  const g=String(s).match(/^≥\s*(-?\d+)/); if(g) return [+g[1],99];
+  const l=String(s).match(/^≤\s*(-?\d+)/); if(l) return [-99,+l[1]];
+  const r=String(s).match(/^(-?\d+)\s*~\s*(-?\d+)$/); if(r) return [+r[1],+r[2]];
+  return null;
+}
+function lum(hex){const n=parseInt(hex.slice(1),16);
+  return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))/255;}
+function renderItems(){
+  const f=feels();
+  $('itemFeel').textContent=f;
+  const groups={};
+  DATA.items.forEach(it=>{(groups[it[1]] || (groups[it[1]]=[])).push(it);});
+  let html='';
+  for(const gname of Object.keys(groups)){
+    html+='<div class="grp"><div class="grp-h">'+esc(gname==='—'?'日常':gname)+
+      '</div><div class="card grp-card">';
+    for(const it of groups[gname]){
+      const rng=parseRange(it[4]);
+      const m=rng && f>=rng[0] && f<=rng[1];
+      const mid=rng?(rng[0]+rng[1])/2:15;
+      const col=tempColor(mid);
+      html+='<div class="irow'+(m?' match':'')+'">'+
+        '<div class="l1"><b>'+esc(it[0])+'</b>'+
+        '<span class="ibadge'+(lum(col)>0.65?' dk':'')+'" style="background:'+col+'">'+esc(it[4])+'</span></div>'+
+        '<div class="l2">'+esc(it[2])+' · clo '+it[3]+'</div>'+
+        (it[5]?'<div class="l3">'+esc(it[5])+'</div>':'')+
+        '</div>';
+    }
+    html+='</div></div>';
+  }
+  $('itemList').innerHTML=html;
+}
+
+function render(){
+  // 滑块值显示
+  $('airBig').textContent = S.air;
+  $('bedBig').textContent = S.bed;
+  $('humidBig').textContent = S.humid;
+  $('humidHint').textContent = humidLabel(S.air, S.humid);
+  // 体感
+  const f = feels(), b = blockOf(f);
+  // 场景分段高亮
+  document.querySelectorAll('#sceneSeg button').forEach(x=>
+    x.classList.toggle('on', x.dataset.scene===S.scene));
+  // 红线
+  $('redBanner').classList.toggle('show', f>=33);
+  // 穿衣卡
+  const row=b[S.scene];
+  $('planTier').innerHTML = '<span class="feelsv"><b>'+f+'°C</b><i>体感</i></span>'+
+    '<span class="tag '+S.scene+'">'+SCN[S.scene]+'</span>';
+  $('wearRows').innerHTML =
+    '<div class="r"><div class="k">上装</div><div class="v">'+esc(row.top)+'</div></div>'+
+    '<div class="r"><div class="k">下装</div><div class="v">'+esc(row.pants)+'</div></div>'+
+    '<div class="r"><div class="k">鞋</div><div class="v">'+esc(row.shoes)+'</div></div>'+
+    (row.acc&&row.acc!=='—' ? '<div class="r"><div class="k">配件</div><div class="v">'+esc(row.acc)+'</div></div>' : '')+
+    (row.tip ? '<div class="r"><div class="k">要点</div><div class="v" style="color:var(--sub)">'+esc(row.tip)+'</div></div>' : '');
+  // 怕冷卡
+  $('coldCard').classList.toggle('show', S.cold);
+  if(S.cold) $('coldTxt').textContent = b.cold;
+  // 被子
+  const t = bedOf(S.bed);
+  $('bedTierName').innerHTML = esc(t.range)+' <small>'+esc(t.first)+'</small>';
+  $('bedMats').innerHTML =
+    [['羽绒(充绒)',t.dn],['蚕丝',t.ss],['羊毛',t.ym],['棉',t.mh],['科技棉',t.kj],['毛绒毯',t.fl]]
+    .filter(x=>x[1]&&x[1]!=='—')
+    .map(x=>'<div class="mat"><span class="n">'+x[0]+'</span><span class="q">'+esc(withUnit(x[0],x[1]))+'</span></div>').join('');
+  $('bedNote').innerHTML = (t.note?esc(t.note):'')+
+    (t.tog?' · tog '+t.tog:'');
+}
+
+function renderMonths(){
+  document.querySelectorAll('#calList .mcard').forEach(el=>{
+    el.classList.toggle('on', +el.dataset.m===S.month);
+  });
+  if(S.month){
+    const m = DATA.months[S.month-1];
+    $('calDetail').classList.add('show');
+    $('mdTitle').textContent = m[0]+' · '+m[1];
+    $('mdBody').innerHTML =
+      '<div class="mdrow"><div class="k">天气</div><div>'+esc(m[2])+'</div></div>'+
+      '<div class="mdrow"><div class="k">穿衣</div><div>'+esc(m[3])+'</div></div>'+
+      '<div class="mdrow"><div class="k">被子</div><div>'+esc(m[4])+'</div></div>'+
+      (m[5]?'<div class="mdrow"><div class="k">节点</div><div><em>'+esc(m[5])+'</em></div></div>':'');
+  }else{
+    $('calDetail').classList.remove('show');
+  }
+}
+
+function setTab(t){
+  S.tab=t;
+  document.querySelectorAll('.tabsec').forEach(el=>el.classList.remove('show'));
+  $('tab-'+t).classList.add('show');
+  document.querySelectorAll('#tabbar button').forEach(el=>
+    el.classList.toggle('on', el.dataset.tab===t));
+  const titles={wear:['穿衣',''], bed:['盖被',''],
+                cal:['月历','重庆 12 月基线 · 换被节点'],
+                item:['单品库','按层分组 · 体感匹配高亮']};
+  $('navTitle').textContent=titles[t][0];
+  $('navSub').textContent=titles[t][1];
+  if(t==='item') renderItems();
+  window.scrollTo(0,0);
+}
+
+function bind(){
+  $('airRange').addEventListener('input', e=>{ S.air=+e.target.value; render(); });
+  $('bedRange').addEventListener('input', e=>{ S.bed=+e.target.value; render(); });
+  $('humidRange').addEventListener('input', e=>{ S.humid=+e.target.value; render(); });
+  [['windBtn','wind'],['rainBtn','rain'],['coldBtn','cold']]
+    .forEach(([id,k])=>$(id).addEventListener('click', ()=>{ S[k]=!S[k]; $(id).classList.toggle('on',S[k]); render(); }));
+  document.querySelectorAll('#sceneSeg button').forEach(b=>
+    b.addEventListener('click', ()=>{ S.scene=b.dataset.scene; render(); }));
+  document.querySelectorAll('#tabbar button').forEach(b=>
+    b.addEventListener('click', ()=>setTab(b.dataset.tab)));
+  document.querySelectorAll('#calList .mcard').forEach(el=>
+    el.addEventListener('click', ()=>{ S.month=+el.dataset.m; renderMonths(); }));
+  $('calBack').addEventListener('click', ()=>{ S.month=null; renderMonths(); });
+  // 点详情卡外收回（排除：卡内/月卡=开卡冒泡/收起钮自身）
+  document.addEventListener('click', e=>{
+    if(!S.month) return;
+    const t = e.target;
+    if(t.closest && (t.closest('#calDetail') || t.closest('.mcard') || t.closest('#calBack'))) return;
+    S.month=null; renderMonths();
+  });
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{ bind(); render(); renderMonths(); setTab('wear'); window.__ready=true; });
+</script>
+</body>
+</html>

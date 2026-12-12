@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>纺织材质科普与选购推荐</title>
+<style>
+  :root{
+    --bg:#F6F3EE; --card:#FFFFFF; --ink:#26221E; --sub:#8B8378; --line:#E8E2D9;
+    --acc:#8A5A3B; --acc-soft:#F0E7DE; --seg:#E5E0DA;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.55}
+  .wrap{max-width:820px;margin:0 auto;padding:0 14px calc(96px + env(safe-area-inset-bottom))}
+  header.hd{padding:18px 2px 6px}
+  .hd h1{font-size:21px;font-weight:700;letter-spacing:.3px}
+  .chips{position:sticky;top:0;z-index:40;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;background:rgba(246,243,238,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:9px 2px;margin:0 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .sec{margin:18px 2px 10px;font-size:15px;font-weight:700;display:flex;align-items:baseline;gap:8px;scroll-margin-top:58px}
+  .sec small{font-size:12px;font-weight:400;color:var(--sub)}
+  .note{background:var(--acc-soft);border-radius:12px;padding:10px 14px;font-size:13px;margin:10px 0;line-height:1.7}
+  .note .nr+.nr{margin-top:7px}
+  .tools{display:flex;gap:8px;flex-direction:column;margin:12px 0}
+  .qwrap{position:relative;border:1px dashed rgba(160,136,112,.45);border-radius:10px;padding:14px 16px 14px 26px;margin:0 0 14px;background:#FBF7F0;animation:qin .25s ease}
+  .qwrap::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;border-radius:9px 0 0 9px;background:repeating-linear-gradient(-45deg,#A08870 0 4px,#8F7A62 4px 8px)}
+  @keyframes qin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .qhead{display:flex;align-items:center;gap:10px;justify-content:space-between}
+  .qhead b{font-size:14px}
+  .qcnt{font-size:12px;color:#838A95}
+  .qbtn{background:#1A2029;color:#FFFFFF;border:1px solid #1A2029;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}
+  .qbtn2{background:#FFFFFF;color:#1A2029;border:1px solid #1A2029;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer}
+  .qbadge{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px;color:#FFFFFF;margin-bottom:8px;letter-spacing:1px}
+  .qR{background:#8A8F98}.qSR{background:#4969A8}.qSSR{background:#9A7B3F}
+  .qhook{font-size:16px;font-weight:700;line-height:1.5;margin:4px 0 10px}
+  .qbody{font-size:13.5px;line-height:1.75;color:#3A4048;margin-bottom:12px}
+  .qrow{display:flex;gap:10px;flex-wrap:wrap}
+  .search input{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;background:var(--card);color:var(--ink);outline:none}
+  .search input:focus{border-color:var(--acc)}
+  .chips button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .chips button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+  .card{background:var(--card);border-radius:14px;margin:10px 0;box-shadow:0 1px 2px rgba(38,34,30,.05);overflow:hidden;transition:background .18s,box-shadow .18s;position:relative}
+  .card.open{background:#F7F1E9;box-shadow:inset 3px 0 0 var(--acc),0 1px 2px rgba(38,34,30,.05)}
+  /* 织唛缝线工装风（2026-11-03 TA 拍板方向 C）：缝线包边 + 组卡织唛竖条 + sec 织带 */
+  .card::after{content:"";position:absolute;inset:4px;border:1px dashed rgba(160,136,112,.30);border-radius:10px;pointer-events:none}
+  .card.open::after{border-color:rgba(160,136,112,.45)}
+  .card.selv .chead::before{content:"";flex:none;align-self:stretch;width:10px;margin-left:-14px;background:#A08870;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.35) 0 1px,transparent 1px 3px);box-shadow:inset -1.5px 0 0 rgba(255,255,255,.5)}
+  .webbing{height:6px;border-radius:3px;margin-top:6px;background-image:repeating-linear-gradient(45deg,rgba(160,136,112,.28) 0 2px,transparent 2px 5px)}
+  sup{font-size:.62em;font-weight:400;color:var(--sub);letter-spacing:0}
+  .chead{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:12px 14px;cursor:pointer;text-align:left;font-family:inherit}
+  .ttl{flex:1;min-width:0}
+  .ttl .nm{font-size:15px;font-weight:600}
+  .ttl .al{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+  .badges{display:flex;gap:5px;flex-shrink:0}
+  .arrow{color:#C9BEB2;font-size:15px;transition:transform .18s;flex-shrink:0}
+  .chead[aria-expanded="true"] .arrow{transform:rotate(90deg)}
+  .rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 18px;padding:2px 16px 10px}
+  .rate{display:flex;align-items:center;justify-content:flex-start;gap:7px;font-size:12px;color:var(--sub)}
+  .segs{display:flex;gap:3px}
+  .segs i{width:14px;height:6px;border-radius:3px;background:var(--seg)}
+  .segs i.on{background:var(--acc)}
+  .body{padding:2px 14px 12px;font-size:13.5px}
+  .kv{display:flex;gap:8px;padding:5px 0;border-top:1px dashed var(--line)}
+  .kv:first-child{border-top:0}
+  .kv b{flex-shrink:0;color:var(--acc);font-weight:600;min-width:64px}
+  .kv span{min-width:0}
+  .kv.warn span{color:#A04B2E}
+  .gb{font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;color:#fff;white-space:nowrap}
+  .g-plant{background:#6E8B5E}.g-animal{background:#B07D5B}.g-other{background:#7B8FA3}
+  .g-regen{background:#5E8B84}.g-tech{background:#8A8F98}
+  .pb{font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;background:var(--acc-soft);color:var(--acc);white-space:nowrap}
+  .sb2{font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;background:var(--seg);color:var(--ink);white-space:nowrap}
+  .gi{padding:9px 0 7px;border-top:1px dashed var(--line)}
+  .gih{display:block}
+  .gih b{font-size:13.5px;font-weight:600}
+  .gis{display:block;font-size:11.5px;color:var(--sub);padding:1px 0 3px}
+  .gir{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 18px;padding:5px 0 2px}
+  .gir .rate{font-size:11.5px}
+  .git{font-size:12px;color:var(--sub);line-height:1.6;padding-top:2px}
+  .gtk{padding:3px 0}
+  .lb{font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;background:#EEF1F4;color:#5A6472;white-space:nowrap}
+  .rbar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:6px 0 4px}
+  .rbar i{height:100%}
+  .rleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--sub)}
+  .rleg em{display:inline-flex;align-items:center;gap:4px;font-style:normal}
+  .rleg i{width:8px;height:8px;border-radius:2px;display:inline-block}
+  .minitab{width:100%;border-collapse:collapse;font-size:12.5px;margin:4px 0}
+  .minitab th{color:var(--sub);font-weight:500;text-align:left;padding:4px 6px;border-top:1px dashed var(--line);white-space:nowrap}
+  .minitab td{padding:4px 6px;border-top:1px dashed var(--line)}
+  nav.navbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center;pointer-events:none}
+  .navin{pointer-events:auto;width:calc(100% - 28px);max-width:792px;margin:0 14px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-evenly;align-items:center;background:rgba(255,255,255,.96);backdrop-filter:saturate(180%) blur(14px);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px rgba(38,34,30,.14);padding:5px 4px}
+  .navin button{flex:0 1 auto;min-width:0;border:0;background:none;font-family:inherit;font-size:13.5px;font-weight:600;color:var(--sub);padding:9px 5px;cursor:pointer;position:relative;letter-spacing:0;border-radius:13px;transition:background .18s,color .18s}
+  .navin button.on{color:#fff;background:var(--acc)}
+  .foot{margin:26px 2px 8px;font-size:12px;color:var(--sub);line-height:1.8}
+  @media (min-width:600px){ .hd h1{font-size:24px} .navin button{font-size:14.5px;padding:10px 8px} .navin{padding:6px 6px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hd">
+    <h1>纺织材质科普与选购推荐</h1>
+  </header>
+  <main id="app"></main>
+  <div class="foot" id="foot"></div>
+</div>
+<nav class="navbar"><div class="navin" id="nav"></div></nav>
+<script>
+"use strict";
+const DATA = {"meta":{"title":"纺织材质科普与选购推荐","date":"2026-10-29","footer":"关键国标阈值 2026-10-28 联网校验","count_note":"性能评分 1~5（5 最强）为横向相对等级；回潮率=国标 GB 9994 公定数据"},"fibers":[{"name":"棉","alias":"Cotton。细绒棉为主｜长绒棉：匹马 Pima/埃及 Giza/新疆长绒","group":"天然·植物","regain":"8.5","a":5,"w":3,"d":1,"m":3,"s":1,"k":2,"e":5,"wash":"可机洗，深色分开。高温烘干易缩水","pros":"亲肤吸汗、透气、湿强更高（湿了反而更结实）、无静电。长绒棉（36mm+）可纺更细纱：更顺滑耐洗不易起毛起球","cons":"干得慢（吸水后贴身发冷）、易皱、易缩水、久穿易变形。长绒棉贵、普通棉常冒充","apps":"T恤、衬衫、床品、毛巾、内裤。长绒棉做高支衬衫(60S~100S+)、精品床品","tips":"认「精梳」(更顺滑不起毛)。克重看 GSM：T恤 180~220、卫衣 320~450。支数 40S 日常/60S 顺滑/80S+ 高档（越高越薄越娇贵）。运动场景慎选纯棉（湿不干即失温+水泡双险）","price":"低中"},{"name":"麻","alias":"亚麻 Linen / 苎麻 Ramie / 汉麻 Hemp（三种主流通用麻）","group":"天然·植物","regain":"12~13","a":5,"w":1,"d":3,"m":4,"s":1,"k":1,"e":5,"wash":"轻柔机洗，趁湿挂晾少熨。褶皱是气质","pros":"散热最快（天然空调）、吸湿放湿都快、强度高越洗越软、无静电","cons":"刺痒感（纯纺）、极易皱、弹性差易磨白。苎麻比亚麻更硬更刺痒。汉麻仍偏硬挺、款式少","apps":"夏衬衫、西裤、凉席。苎麻多见于桌布/夏凉被。汉麻做户外袜、T恤、牛仔","tips":"选麻棉混纺(55/45)解决刺痒。认「雨露麻」色泽更柔和。凉感可参考 GB/T 35263 Q-max 报告。苎麻纯纺贴身穿刺痒明显（「麻中皇后」看织法）。汉麻已去毒性化（THC<0.3%）别被名称吓退，抗菌宣称看检测报告","price":"中"},{"name":"蚕丝","alias":"桑蚕丝（家养·白亮细长）/ 柞蚕丝（野蚕丝·偏黄短粗）","group":"天然·动物","regain":"11","a":4,"w":3,"d":2,"m":2,"s":2,"k":3,"e":4,"wash":"丝毛净/中性剂手洗、避暴晒、低温垫布熨","pros":"亲肤蛋白纤维（18种氨基酸）、冬暖夏凉、垂坠光泽、天然抑螨。柞蚕丝便宜耐晒、蓬松度好（被芯填充常用）","cons":"怕碱怕暴晒怕勾丝、湿强低、贵、需精养。柞蚕丝色偏黄褐、短粗、手感不及桑蚕细滑","apps":"真丝眼罩、床品、丝巾、内裤。柞蚕丝宜做蚕丝被填充、混纺面料","tips":"床品看姆米：16~22 常用，19/22 耐用。洗涤必用中性剂（普通洗衣液偏碱性，伤丝）。商家常「柞充桑」，被子填充认准标注百分比","price":"中高"},{"name":"羊毛","alias":"美利奴 Merino<24μm（不扎）/ 普通绵羊毛 25μm+（扎）","group":"天然·动物","regain":"15~16","a":4,"w":4,"d":2,"m":2,"s":3,"k":4,"e":4,"wash":"认「机可洗」标（防缩处理），否则冷水轻柔洗平铺晾。普通羊毛更建议干洗","pros":"细度决定档位：美利奴 17.5~20μm 不刺痒、湿了仍保暖（回潮吸湿放热）、天然抗异味。普通羊毛保暖弹性好、挺括抗皱、价格友好","cons":"易起球（短纤浮毛正常）、耐磨一般、干得慢、怕热水碱水。普通羊毛粗（25μm+）贴身刺痒、易缩毡、易虫蛀","apps":"贴身打底、徒步袜、保暖内衣（美利奴）。毛衣、西装、大衣（普通羊毛）","tips":"细度比支数更重要（17.5μm 贴身无感）。贴身选美利奴、外穿普通羊毛即可。「100%羊毛」看细度标注。袜子选美利奴+锦纶混纺补耐磨。大衣看克重（500g+ 才有分量感）。起球≠假货，剪球别拽","price":"中高"},{"name":"羊绒","alias":"Cashmere、开司米","group":"天然·动物","regain":"≈15","a":4,"w":5,"d":2,"m":1,"s":3,"k":4,"e":4,"wash":"专业洗护/极轻柔手洗平铺，忌挂晾变形","pros":"细度 15~16μm、同厚度保暖是羊毛 1.5 倍+、轻若无物、亲肤","cons":"极不耐磨、起球明显（正常现象）、娇贵、假货重灾区","apps":"羊绒衫、围巾、冬季袜","tips":"认「100%羊绒」成分标（GB/T 允差5%）。「绵羊绒」实为绵羊毛，不是羊绒。价格低于大牌一半的慎入","price":"高"},{"name":"羊驼毛","alias":"Alpaca、阿尔帕卡","group":"天然·动物","regain":"≈13","a":3,"w":5,"d":2,"m":3,"s":2,"k":4,"e":3,"wash":"同羊毛，忌水洗高温","pros":"中空纤维保暖强、几乎无油脂所以更抗过敏、挺括不易毡化","cons":"纤维滑不易纺纯纱（常混羊毛）、略扎、量少价高","apps":"大衣、围巾、毯子","tips":"幼驼(Baby Alpaca≈21μm)更细软。「苏力(Suri)」光泽强。比羊绒耐穿，性价比替代思路","price":"中高"},{"name":"牦牛绒","alias":"Yak down、牦牛绒","group":"天然·动物","regain":"≈15","a":4,"w":5,"d":2,"m":2,"s":3,"k":4,"e":4,"wash":"同羊绒","pros":"细度接近羊绒、保暖性比肩羊绒、天然深色少漂染、青藏高原原料","cons":"产能小、产量少、认知度低常被当羊绒卖","apps":"围巾、毛衣、贴身保暖层","tips":"同价位比羊绒抗造。认「小绒」细度 16μm 级。是国内原料弯道超车选项","price":"中高"},{"name":"马海毛","alias":"Mohair、安哥拉山羊毛","group":"天然·动物","regain":"≈13","a":3,"w":4,"d":3,"m":3,"s":3,"k":4,"e":3,"wash":"轻柔手洗","pros":"光泽华丽、蓬松弹性大、不易毡缩","cons":"易掉毛浮毛、粗支扎感、多是混纺点缀","apps":"毛绒外套、围巾、圣诞风毛衣","tips":"含量 10%~30% 的「马海毛感」居多。买前掉毛心理预期。怕扎选幼年马海毛(Kid Mohair)","price":"中高"},{"name":"羽绒","alias":"Down（鹅绒/鸭绒）","group":"天然·动物","regain":"—","a":2,"w":5,"d":2,"m":2,"s":1,"k":5,"e":3,"wash":"中性剂轻柔洗+低温烘干烘透+拍散。或专业护理","pros":"保暖重量比之王、可极致压缩、寿命 10 年+、蓬松度决定档次（见对照表）","cons":"怕水怕压（湿态保暖剩不到 30%）、钻绒、气味、造假多","apps":"羽绒服、羽绒被、睡袋","tips":"新国标 GB/T 14272-2021：绒子含量≥50% 才算羽绒服，建议≥80%。「羽绒棉/羽丝绒」是化纤假羽绒。蓬松度常规 600~700FP、极寒 800FP+","price":"中高"},{"name":"粘胶纤维","alias":"人造棉、Rayon/Viscose","group":"再生·纤维素","regain":"13","a":5,"w":2,"d":2,"m":2,"s":1,"k":2,"e":4,"wash":"轻柔洗、湿态别拧（湿强低 40%）","pros":"吸湿接近棉、垂坠丝滑、染色鲜艳、便宜","cons":"湿强低易破、缩水率大、易起球、环保工艺参差","apps":"人造棉床单、夏裙、里料","tips":"湿态护理是命门。认兰精等大厂货源。「冰丝」多为粘胶/莱赛尔营销名","price":"低"},{"name":"莫代尔","alias":"Modal。TENCEL™ Modal（兰精）","group":"再生·纤维素","regain":"13","a":5,"w":2,"d":2,"m":3,"s":1,"k":3,"e":4,"wash":"可机洗（比粘胶耐造），低温烘","pros":"湿强比粘胶高、更柔软顺滑、缩水小、吸湿好","cons":"挺括性差（软塌）、易勾丝、非兰精货源质量参差","apps":"内裤、睡衣、床品、袜口","tips":"认 TENCEL™/兰精授权标（有追溯）。内衣选莫代尔+氨纶 95/5 经典组合","price":"中"},{"name":"莱赛尔","alias":"Lyocell、天丝®TENCEL™（兰精品牌）","group":"再生·纤维素","regain":"13","a":4,"w":2,"d":3,"m":3,"s":1,"k":3,"e":4,"wash":"机洗轻柔，避免与粗糙物同洗（原纤化起毛）","pros":"干湿强度都高、垂坠又挺括、吸湿排汗、闭环工艺环保、桃皮绒手感","cons":"原纤化（久磨起绒毛）、原丝怕多次剧烈机洗、仿「天丝」极多","apps":"夏裤、衬衫、床品、牛仔裤混纺","tips":"「天丝」是兰精注册商标，即莱赛尔纤维，成分标应写「莱赛尔」。写「天丝」不写含量与授权的要小心","price":"中"},{"name":"铜氨纤维","alias":"Cupro、宾霸","group":"再生·纤维素","regain":"13","a":4,"w":2,"d":2,"m":2,"s":1,"k":3,"e":4,"wash":"轻柔洗，同再生纤维素","pros":"极细（1.4dtex）极顺滑、垂坠如丝绸、吸湿好、里料之王","cons":"贵、产量少、湿强一般","apps":"西装里料、风衣里料、高端裙","tips":"里料见铜氨是档次信号。「宾霸」是旭化成品牌名。别拿铜氨当外层耐磨料","price":"中高"},{"name":"醋酸纤维","alias":"Acetate、亚酸","group":"再生·纤维素","regain":"7.0","a":3,"w":2,"d":3,"m":2,"s":1,"k":3,"e":3,"wash":"手洗低温，怕高温熨烫（熔缩）","pros":"缎面光泽高级（类似真丝）、垂坠、凉感顺滑","cons":"耐磨差、怕高温、洗护娇气","apps":"礼服里料、缎面裙、衬衫","tips":"醋酸缎裙拍照绝美但易刮丝。认三醋酸（Triacetate）更耐热易打理","price":"中"},{"name":"竹浆纤维","alias":"竹纤维（实为竹浆粘胶）","group":"再生·纤维素","regain":"13","a":5,"w":2,"d":2,"m":2,"s":1,"k":2,"e":4,"wash":"同粘胶，轻柔","pros":"吸湿放湿快、手感软滑、凉感好（多用凉感整理）","cons":"「天然抗菌」多为宣传（浆化后竹醌所剩无几）、本质是粘胶工艺","apps":"袜、内衣、毛巾、夏被","tips":"成分标写「粘胶纤维（竹浆）」才规范。抗菌宣称看检测报告。凉感看 GB/T 35263 报告","price":"低中"},{"name":"大豆蛋白纤维","alias":"大豆纤维、维卡","group":"再生·蛋白","regain":"≈8~9","a":4,"w":3,"d":2,"m":2,"s":2,"k":2,"e":4,"wash":"轻柔洗，防起毛起球","pros":"手感软糯如羊绒（人造羊绒）、光泽柔、吸湿导湿均衡、原料可再生","cons":"纯纺易起毛起球、湿态强度一般、市售多为混纺且比例存疑","apps":"秋衣秋裤、被子填充（大豆被）、内衣","tips":"认成分标「大豆蛋白纤维/聚乙烯醇复合」。大豆被多为大豆+涤纶混合，看比例。起球是通病看织物密度","price":"低中"},{"name":"牛奶蛋白纤维","alias":"牛奶丝、酪蛋白纤维","group":"再生·蛋白","regain":"≈5","a":3,"w":3,"d":3,"m":2,"s":2,"k":3,"e":3,"wash":"轻柔洗","pros":"亲肤顺滑、微弹、光泽柔和","cons":"实为酪蛋白接枝腈纶（蛋白占比有限）、营销远大于实质、起球","apps":"内衣、秋衣、袜","tips":"概念纤维代表：成分标多写「腈纶（蛋白改性）」。为「牛奶」二字付溢价不值","price":"低中"},{"name":"涤纶","alias":"聚酯纤维、Polyester、PET。rPET 再生涤纶即回收瓶环保线","group":"合成","regain":"0.4","a":1,"w":2,"d":5,"m":4,"s":3,"k":5,"e":1,"wash":"可机洗快干、免熨。静电季加柔顺剂","pros":"强度高耐磨、抗皱免烫、便宜耐造、可做异形截面（速干/凉感/中空保暖）。rPET 消费后回收瓶片再造、性能≈原生、碳足迹低","cons":"不吸水闷汗、易静电、易沾油污、贴身穿舒适度差。rPET 有微纤维脱落污染争议","apps":"速干衣、冲锋衣面料基布、填充棉、床品混纺。rPET 是抓绒主力（Polartec 已全用回收瓶）","tips":"市占第一的百搭底料：克重/截面/织法决定档次。运动选异形截面（Coolmax 类）不选普通涤纶。rPET 认 GRSTM（全球回收标准）认证，无认证的「环保」多为话术","price":"低"},{"name":"锦纶","alias":"尼龙、Nylon、聚酰胺 PA6/PA66","group":"合成","regain":"4.5","a":2,"w":2,"d":4,"m":5,"s":3,"k":4,"e":2,"wash":"可机洗。怕氯漂、忌长时间暴晒（光老化）","pros":"耐磨弹性之王（比涤纶强）、强度高、超细旦可做软糯手感、锦棉混纺亲肤又抗造","cons":"怕晒怕氯（泳池变黄变脆）、易静电、不吸湿闷","apps":"冲锋衣面料、羽绒服面料、背包、袜加固、泳衣（+氨纶）","tips":"看 D 数：20D 轻薄壳、70D 通勤、210D+ 抗造。高端轻量壳多为超细锦纶（如 7D/10D）。洗护避晒衣架阴干","price":"中"},{"name":"氨纶","alias":"Spandex、弹性纤维。LYCRA® 莱卡为第一品牌","group":"合成","regain":"0.4~1.3","a":1,"w":1,"d":4,"m":3,"s":5,"k":5,"e":2,"wash":"忌氯漂（泳池氯损害）、忌高温熨烫烘干","pros":"弹性 5~7 倍可拉伸、回弹保形、5% 即改变穿着感","cons":"强度差（从不 100% 用）、怕氯怕热老化、含量虚标重灾区","apps":"混纺弹力（裤、袜、内衣 2%~20%）","tips":"莱卡是品牌名≠材质（材质名氨纶/Spandex）。泳衣认耐氯弹力（莱卡 Xtra Life 类）。含量 3% 以下弹性感知弱，打底袜类看 10%+","price":"低"},{"name":"腈纶","alias":"亚克力、Acrylic、人造羊毛","group":"合成","regain":"2.0","a":2,"w":4,"d":4,"m":3,"s":2,"k":4,"e":2,"wash":"机洗轻柔，忌高温烘干（缩）","pros":"蓬松保暖似羊毛、轻、便宜、色牢度好、可做超细异形（德绒母体）","cons":"易起球起静电、吸湿弱闷、保暖持久性弱于羊毛","apps":"毛衣混纺、毛毯、保暖内衣（德绒系）、帽手套","tips":"「德绒」是超细异形腈纶（成分标腈纶）。100%腈纶毛毯便宜但静电大。与羊毛混纺兼顾蓬松与抗毡","price":"低"},{"name":"丙纶","alias":"聚丙烯、PP","group":"合成","regain":"0","a":1,"w":3,"d":5,"m":3,"s":2,"k":5,"e":1,"wash":"快干免熨。忌高温熨烫（熔点低）","pros":"密度最小（0.91 浮水）、零吸湿，导汗速干第一、保暖（中空）、轻","cons":"染色难、耐热差、易老化、手感偏蜡","apps":"排汗内层衣、运动内裤、保暖袜内层、无纺布","tips":"冬季徒步「出汗不湿身」内层可选丙纶（山系户外冷门神料）。市面少认准户外专业品牌","price":"低中"},{"name":"索罗娜","alias":"Sorona®（杜邦发明，现 Covation Bio）","group":"合成","regain":"≈0.3","a":1,"w":2,"d":5,"m":4,"s":4,"k":5,"e":2,"wash":"可机洗，耐氯性优于氨纶","pros":"PTT 聚合物：弹性持久且耐氯耐高温（氨纶痛点全解）、手感柔软、37% 植物基（玉米糖制 PDO，官方数据）、常温染色省能","cons":"弹性仍不及氨纶极致、认知度低、多与涤纶混纺使用","apps":"弹力裤、瑜伽服、户外软壳、Sorona Fill 保暖棉","tips":"弹力裤成分标见「PTT/Sorona」= 无氨纶弹力方案，泳池/高温场景比氨纶耐久。认 Sorona® 授权标","price":"中"},{"name":"T400/T800","alias":"双组分复合弹力丝（涤基）","group":"合成","regain":"0.4","a":1,"w":2,"d":5,"m":4,"s":4,"k":5,"e":2,"wash":"可机洗，耐氯耐高温优于氨纶","pros":"两种收缩率不同的涤纶复合成螺旋结构，带来永久弹力、保形挺括、弹力寿命长","cons":"弹性偏「挺」不够「贴」、手感略硬、弹力感知不如氨纶","apps":"西裤、衬衫、户外裤、校服","tips":"想要「不贴身但有型」的弹力选它。与氨纶互补：贴身要氨纶、抗造要 T400","price":"低中"}],"fillpower":{"rows":[{"cm":12.0,"fp":476,"grade":"A（CFDIA）","note":"入门线","tip":"合格羽绒服底线，预算款"},{"cm":12.5,"fp":496,"grade":"—","note":"—","tip":"—"},{"cm":13.0,"fp":516,"grade":"—","note":"—","tip":"日常低价款常见"},{"cm":13.5,"fp":536,"grade":"—","note":"—","tip":"—"},{"cm":14.0,"fp":556,"grade":"AA（CFDIA）","note":"中端","tip":"通勤够用"},{"cm":14.5,"fp":575,"grade":"—","note":"—","tip":"—"},{"cm":15.0,"fp":595,"grade":"—","note":"主流","tip":"鸭绒主流上限"},{"cm":15.5,"fp":615,"grade":"—","note":"主流","tip":"鸭绒常见高配"},{"cm":16.0,"fp":635,"grade":"AAA（CFDIA）","note":"高端线","tip":"鹅绒起步档"},{"cm":16.5,"fp":655,"grade":"—","note":"—","tip":"—"},{"cm":17.0,"fp":675,"grade":"—","note":"高端","tip":"700FP 级"},{"cm":18.0,"fp":714,"grade":"AAAA（CFDIA）","note":"高端鹅绒","tip":"重装/极寒配"},{"cm":19.0,"fp":754,"grade":"—","note":"—","tip":"—"},{"cm":20.0,"fp":794,"grade":"AAAAA（CFDIA）","note":"顶配","tip":"轻量化玩家"}],"note":"测法基准：GB/T 14272-2021 用 30g 羽绒在直径 288mm 筒中的高度(cm)。美标 FP=in³/30g。换算 cm×39.7≈FP（中纺联检数据）。选购：常规 600~700FP，极寒 800FP+。绒鸭绒 700FP 保暖可媲美 1000FP（Down Mark 数据）。"},"blends":[{"name":"棉＋氨纶","ratio":"95/5、92/8、90/10","give":"棉出亲肤吸湿，氨纶出弹性","logic":"互补：棉的舒适短板是不贴身，氨纶补上。弹性随含量增加（贴身>5% 才有感知）","apps":"T恤、打底衫、牛仔、内裤","tips":"氨纶怕氯漂高温：带氨纶衣物别用漂白剂/高温烘"},{"name":"棉＋涤（CVC）","ratio":"CVC 65/35（棉为主）","give":"棉出舒适，涤出挺括抗皱+耐用","logic":"互补：解决纯棉易皱易缩。成本也降","apps":"衬衫、床品、班服","tips":"CVC 棉≥50% 保住亲肤底线。涤≥50%（TC）透气感明显下降"},{"name":"涤＋棉（TC）","ratio":"TC 65/35（涤为主）","give":"涤出抗造便宜，棉压住舒适底线","logic":"增强「耐久省钱」方向，牺牲部分透气","apps":"工装、床包、帐篷","tips":"预算优先+追求耐造选它。贴身穿仍选 CVC 或纯棉"},{"name":"美利奴＋锦纶","ratio":"87/13、80/20（袜类锦纶可到 30~40%）","give":"美利奴出保暖舒适抗异味，锦纶出耐磨保形","logic":"互补：羊毛最大的短（不耐磨）被锦纶补齐，是现代户外袜的基石配方","apps":"徒步袜、贴身打底、骑行裤垫裆","tips":"袜子认「美利奴含量 55%+、锦纶 30%+」结构。纯美利奴袜舒适但一个月磨薄"},{"name":"美利奴＋天丝","ratio":"60~70 / 30~40","give":"美利奴出保暖，天丝出垂坠顺滑","logic":"互补：羊毛刺痒感被天丝包裹化解，贴身更服帖","apps":"贴身打底、贴腿秋裤","tips":"对羊毛敏感者的友好方案。注意起球仍看锦纶/氨纶比例"},{"name":"蚕丝＋棉","ratio":"丝 20~40 / 棉 60~80","give":"蚕丝出丝滑垂坠，棉出筋骨吸湿","logic":"互补：真丝贵且娇，少量丝提升整体手感档次","apps":"高端 T恤、内裤、床品","tips":"丝<20% 手感提升有限。「桑蚕丝混纺」看具体比例再谈性价比"},{"name":"麻＋棉","ratio":"55/45 为经典","give":"麻出凉感挺括，棉出软糯","logic":"互补：麻的刺痒与硬被棉化解，凉感保留大半","apps":"夏季衬衫、亚麻混纺裤","tips":"麻≥50% 才有明显凉挺感。「麻感」不够的混纺是噱头"},{"name":"羊毛＋涤","ratio":"70/30~55/45","give":"羊毛出挺括保暖，涤出抗皱易护理","logic":"互补：通勤西装免烫需求的标准解","apps":"西裤、西装、制服","tips":"涤≥40% 会有闷+静电感。正装面料认 Super 支数+克重（250~290g 四季）"},{"name":"天丝＋氨纶","ratio":"95/5~92/8","give":"天丝出垂坠凉感，氨纶出贴合弹","logic":"互补：夏季垂感裤装的黄金组合","apps":"夏裤、阔腿裤、连衣裙","tips":"洗后垂坠感保持好。氨纶老化后弹性衰退属正常寿命"},{"name":"Sorona＋涤","ratio":"PTT 20~40 / 涤 60~80","give":"Sorona 出持久弹力，涤出挺括低价","logic":"增强+互补：无氨纶弹力方案，耐氯耐高温不老化","apps":"户外弹力裤、瑜伽服、校服","tips":"怕氯（泳池）场景比棉氨纶耐久得多。弹力比氨纶略「板正」"},{"name":"德绒＋棉/莫代尔＋氨纶","ratio":"≈65/30/5","give":"德绒出蓬松微发热，棉/莫代尔出亲肤吸湿，氨纶出贴身","logic":"发热内衣黄金三角：发热（腈纶系）+排湿（纤维素）+贴身（氨纶）各司其职","apps":"发热保暖内衣","tips":"认吊牌 FZ/T 73036-2010（最高升温≥4.0℃+30min 平均≥3.0℃）。纯德绒静电大必须混"},{"name":"大豆蛋白＋棉＋氨纶","ratio":"大豆 30~50 / 棉 45~65 / 氨纶 5","give":"大豆出软糯手感，棉出吸湿，氨纶出弹","logic":"互补：「人造羊绒」手感落到可日常洗护的价位","apps":"秋衣秋裤、家居服","tips":"大豆纤维起毛是通病，看织物密度与绒面工艺。成分标写「大豆蛋白纤维」"},{"name":"羊毛＋锦纶（外套级）","ratio":"羊毛 60~80 / 锦纶 20~40","give":"羊毛出挺括保暖，锦纶出抗造","logic":"增强：高频摩擦部位（裤、外套）的羊毛耐久方案","apps":"户外呢裤、骑行外套、军事风衣","tips":"锦纶 20%+ 后可放心日常暴走。「100%羊毛」执念在该场景可放下"},{"name":"腈纶＋涤（发热平价款）","ratio":"各 40~50＋氨纶 5","give":"腈纶出蓬松保暖，涤出便宜挺括","logic":"成本导向的发热内衣配方，效果弱于德绒系","apps":"百元内保暖内衣","tips":"无 FZ/T 73036 标注的基本不达发热标准。当普通内衣用即可"}],"topitems":[{"name":"德绒混纺保暖内衣","mix":"65%德绒+30%棉/莫代尔+5%氨纶","fn":"吸湿发热","price":"低中","season":"秋冬","desc":"超细异形腈纶蓬松锁空气，吸湿微发热，薄而暖不臃肿。认吊牌 FZ/T 73036-2010（吸湿发热）。纯德绒静电大，必须选混纺款。","tag":"内穿"},{"name":"美利奴羊毛混纺内衣","mix":"87%美利奴羊毛+13%锦纶","fn":"保暖抗臭耐穿","price":"中高","season":"春秋冬","desc":"保暖抗异味，可连穿多日不臭，徒步旅行贴身层天花板。锦纶 13% 补羊毛不耐磨短板。机洗装洗衣袋防勾丝。","tag":"徒步"},{"name":"蚕丝混纺T恤","mix":"30%蚕丝+70%棉","fn":"亲肤顺滑垂坠","price":"中高","season":"四季","desc":"丝滑亲肤垂坠有筋骨，比纯棉高级、比纯丝耐造，皮肤敏感友好。中性洗涤剂手洗更久穿。忌暴晒。","tag":"亲肤"},{"name":"速干T恤","mix":"90%涤纶/锦纶+10%氨纶","fn":"速干排汗抗臭","price":"中","season":"夏季","desc":"Coolmax 四沟槽截面把汗导到表面蒸发，运动不贴背。银离子抑菌多日不臭。别用柔顺剂（堵导汗沟槽）。认 GB/T 21655 吸湿速干标准。银离子随洗涤衰减，冷水洗延缓。","tag":"运动"},{"name":"棉＋氨纶T恤","mix":"95%棉+5%氨纶","fn":"舒适弹力","price":"低","season":"四季","desc":"日常舒适弹力，便宜好买，衣橱基本盘。弹力感知≥5% 才明显。怕松垮选 95/5 而非 90/10。","tag":"日常"},{"name":"HEATTECH 保暖内衣","mix":"腈纶/粘纤/聚酯纤维+氨纶混纺","fn":"吸湿发热三档","price":"低中","season":"秋冬","desc":"优衣库×东丽：腈纶+粘纤（再生纤维素）+聚酯纤维+氨纶混纺，各款配比不同（成分标比例各异）。经典款/EXTRA WARM≈1.5 倍/ULTRA WARM≈2.25 倍三档（官方数据）。同门 PUFFTECH（2023 中空聚酯棉）走轻羽绒平价替代路线。通勤打底薄暖够用，大运动量不如专业速干。","tag":"通勤"},{"name":"Outlast 调温内搭","mix":"PCM 相变微胶囊面料","fn":"忽冷忽热缓冲","price":"高","season":"春秋冬","desc":"PCM 相变材料在温度波动时吸放热缓冲，通勤进出室内外、滑雪进场出场体感更稳。价格高。持续大运动时调温优势不明显。","tag":"通勤"},{"name":"石墨烯发热概念内衣","mix":"石墨烯改性涤纶混纺","fn":"吸湿发热（多为营销概念）","price":"中","season":"秋冬","desc":"多为改性涤纶+石墨烯涂层的营销概念，发热本质还是吸湿放热。别为「石墨烯」三个字多花钱。认吊牌 FZ/T 73036-2010 再买单。","tag":"通勤"}],"fleece":[{"series":"Polartec Micro","brand":"Polartec（美）","grams":"<100 g/m²","pos":"极轻贴身层/温和气候","w":2,"b":5,"s":3,"wind":1,"apps":"贴身或薄中间层。巴塔 R0 类","care":"机洗袋装防勾丝","tips":"微绒贴身不闷汗，与皮肤排汗层叠加的「轻暖」方案"},{"series":"Polartec Classic 100","brand":"Polartec","grams":"100~200 g/m²","pos":"轻量中间层（高透气）","w":3,"b":5,"s":3,"wind":1,"apps":"秋季行进层、跑山","care":"常规机洗","tips":"「保暖不闷」的行进层经典档。停下就冷，配羽绒/硬壳"},{"series":"Polartec Classic 200","brand":"Polartec","grams":"200~300 g/m²","pos":"全能经典（1981 PolarFleece 原型档）","w":4,"b":4,"s":3,"wind":1,"apps":"通勤+户外通吃。《时代》20 世纪最重要发明之一","care":"常规机洗","tips":"不知道买哪档抓绒就买 200。认官方吊牌防「Polar」仿名"},{"series":"Polartec Classic 300","brand":"Polartec","grams":">300 g/m²","pos":"重保暖静态层","w":5,"b":3,"s":2,"wind":1,"apps":"严寒静态/营地。巴塔 R3 类","care":"厚重注意烘干温度","tips":"笨重+不防风，城市冬季当外套需配防风外层"},{"series":"Polartec Power Grid","brand":"Polartec","grams":"93~250 g/m²（网格眼结构）","pos":"排汗中间层（网格）","w":3,"b":5,"s":4,"wind":1,"apps":"巴塔 R1、军品 L2（ECWCS）","care":"机洗快干","tips":"网格减重+贴身弹性。当「厚打底」而非外套。驴友徒步三层法的中间层主力"},{"series":"Polartec Power Stretch Pro","brand":"Polartec","grams":"≈250~350 g/m²","pos":"弹力贴身保暖（尼龙面+绒里）","w":4,"b":4,"s":5,"wind":2,"apps":"紧身中间层、攀冰/骑行打底","care":"勿与魔术贴同洗","tips":"四面弹+耐磨尼龙面，动起来最舒服的保暖层。价格高"},{"series":"Polartec Delta","brand":"Polartec","grams":"轻量网眼","pos":"冷却排汗（热天）","w":1,"b":5,"s":3,"wind":1,"apps":"夏季跑山、湿热气候","care":"机洗","tips":"抓绒里的「夏天版」，国内少见但思路值得了解"},{"series":"Polartec Wind Pro","brand":"Polartec","grams":"≈240~300 g/m²","pos":"高密防风抓绒（不带膜）","w":4,"b":3,"s":3,"wind":4,"apps":"冬季训练外套、骑行","care":"常规机洗","tips":"比 Classic 密织，挡风 4 倍以上，保留透气。「抓绒不防风」的例外"},{"series":"Polartec Windbloc","brand":"Polartec","grams":"—","pos":"带膜防风防泼水软壳抓绒","w":4,"b":2,"s":4,"wind":5,"apps":"大风天中间层、城市冬季外套","care":"轻柔洗护膜面","tips":"防风/透气二选一的选择：膜挡风也挡气。硬壳轻量化替代"},{"series":"Polartec Thermal Pro","brand":"Polartec","grams":"≈200~300 g/m²","pos":"异形高蓬保暖（毛感立体）","w":5,"b":4,"s":3,"wind":1,"apps":"巴塔 R2/R3、时尚毛外套","care":"防勾丝","tips":"同重保暖优于 Classic，绒面花式（羊羔绒感）。毛绒外壳单品的主力面料"},{"series":"国产通用摇粒绒","brand":"各面料厂","grams":"150~350 g/m²","pos":"性价比抓绒","w":3,"b":3,"s":2,"wind":1,"apps":"优衣库摇粒绒、迪卡侬","care":"易起球，翻面洗","tips":"百元价位完全够通勤。户外重用场景起球快、保暖衰减快。「Polar」开头≠Polartec"},{"series":"珊瑚绒/法兰绒","brand":"各面料厂","grams":"200~400 g/m²","pos":"家居睡衣面料","w":3,"b":1,"s":1,"wind":2,"apps":"睡袍、冬季床品","care":"易静电易粘毛","tips":"厚软但完全不运动性能。别当户外层。冬季暖气房居家舒服"},{"series":"银狐绒/水貂绒/金貂绒","brand":"各面料厂（营销名）","grams":"—","pos":"电商营销命名","w":3,"b":1,"s":1,"wind":2,"apps":"冬季家居服、网红外套","care":"掉毛重灾区","tips":"「貂绒」与貂无关，多为改性涤纶长毛绒。看成分标（基本都是聚酯纤维 100%）再决定"},{"series":"抓绒通用提醒","brand":"—","grams":"—","pos":"共性避坑","w":0,"b":0,"s":0,"wind":0,"apps":"—","care":"远离明火！涤纶抓绒遇火熔缩","tips":"①普通抓绒都不防风（Wind 系除外）②易燃是硬伤（营地火边注意）③起球属正常老化，剪球别拽"}],"insulation":[{"brand":"PrimaLoft Gold（P棉·金标）","cat":"科技棉·超细微纤维","fiber":"涤纶超细微纤维（直径≈10μm，普通喷胶棉 25~30μm），纤维级拒水处理","grams":"40/60/80/100/133/170/200","warm":5,"wet":5,"compress":5,"washdur":4,"feel":5,"apps":"Patagonia Nano Puff(60g)、Arc'teryx Atom、高端睡袋/手套","price":"高","tips":"1983 美军合同立项、1989 L.L.Bean 首个商用。湿态保暖保留≈96%（同湿羽绒<30%，官方数据）。同重 clo≈800FP 鹅绒略低。压缩≈羽绒 90%。买棉服认「Gold」字样标签"},{"brand":"PrimaLoft Gold Cross Core","cat":"科技棉·气凝胶复合","fiber":"Gold 絮片内嵌气凝胶（aerogel）微颗粒，导热更低","grams":"40~133","warm":5,"wet":5,"compress":4,"washdur":4,"feel":4,"apps":"旗舰城市棉服、极寒轻薄款","price":"高","tips":"同克重保暖比常规 Gold 更进一步（掺气凝胶）。买它是为「同厚度更暖」付溢价，预算紧选常规 Gold"},{"brand":"PrimaLoft Silver（银标）","cat":"科技棉·超细微纤维","fiber":"略粗纤维，微纤维+常规纤维混合","grams":"40~200","warm":4,"wet":4,"compress":3,"washdur":4,"feel":3,"apps":"性价比棉服、手套、裤装填充","price":"中高","tips":"「够用党」甜点：比 Gold 重一点、压缩差一点，价格降一档。看吊牌有 PrimaLoft® Silver 字样"},{"brand":"PrimaLoft Black（黑标）","cat":"科技棉·环保再生","fiber":"再生涤纶为主，主打可持续","grams":"40~200","warm":3,"wet":4,"compress":3,"washdur":4,"feel":3,"apps":"时尚品牌棉服、城市通勤","price":"中","tips":"环保卖点大于性能卖点。同价对比 Gold/Silver 性能更低，为环保标签买单需自知"},{"brand":"Climashield Apex（C棉）","cat":"科技棉·连续长丝","fiber":"连续涤纶长丝整片成型（非短纤梳理），回弹极好","grams":"60/100/133/170/200+","warm":4,"wet":4,"compress":4,"washdur":5,"feel":3,"apps":"KUIU 等轻量化棉服、军品睡袋、自带绒感冬被","price":"中高","tips":"连续长丝洗不塌、用十年保暖几乎不掉（耐洗第一梯队）。手感不如 P 棉的绒感，胜在「抗用」。军规血统"},{"brand":"3M Thinsulate G 型","cat":"科技棉·经济通用主力","fiber":"100% 聚酯·中等蓬松（G 即通用档）","grams":"40~200（克罗 0.9~3.3）","warm":3,"wet":3,"compress":2,"washdur":3,"feel":3,"apps":"棉服/裤通用填充","price":"中","tips":"3M 技术数据表：G 型热固结网结构耐久强。200g/m² 档克罗 3.3 不输 P 棉，薄型性价比主力"},{"brand":"3M Thinsulate KL 型","cat":"科技棉·高蓬松轻柔","fiber":"100% 聚酯·高蓬松（KL 即高蓬松档）","grams":"KL100~250（克罗 2.4~4.6）","warm":4,"wet":3,"compress":3,"washdur":3,"feel":4,"apps":"高端棉服、婴童 A 类用品","price":"中","tips":"官方 KL 表：KL100/150/200/250 克罗 2.4/3.1/4.0/4.6。达 GB 18401-2023 婴幼儿 A 类。150g 级保暖对标高蓬羽绒"},{"brand":"3M Thinsulate C 型","cat":"科技棉·超薄型","fiber":"超细聚酯（约 1~2.5D）·极薄","grams":"薄填充（鞋/手套位）","warm":2,"wet":3,"compress":1,"washdur":3,"feel":2,"apps":"手套、鞋靴、帽、轻薄内胆","price":"中","tips":"「薄而暖」主线：厚度受限的鞋内/手套位几乎无敌。厚外套场景不如 P/C 棉蓬松。认 3M 吊牌防仿冒"},{"brand":"G-Loft（G 棉）","cat":"科技棉·双组分中空","fiber":"奥地利产双组分中空卷曲纤维，蓬松似羽绒手感","grams":"50~400","warm":4,"wet":5,"compress":4,"washdur":5,"feel":5,"apps":"Carinthia 睡袋/棉服（欧洲军警主流）","price":"中高","tips":"湿态保暖+羽绒级蓬松手感的平衡王。国内认知度低但 Carinthia 用户口碑硬。军迷/欧洲线买手渠道常见"},{"brand":"Sorona Fill","cat":"科技棉·PTT 纤维","fiber":"Sorona®(PTT) 纤维填充，37% 植物基","grams":"60~300","warm":3,"wet":4,"compress":3,"washdur":4,"feel":4,"apps":"中端棉服、家纺被芯","price":"中","tips":"弹性好回弹快、环保故事好。保暖效率不及 P/C/G 棉，中端价位选它合理"},{"brand":"普通喷胶棉/仿丝棉","cat":"科技棉·低端","fiber":"普通涤纶短纤+胶水定型","grams":"80~300","warm":2,"wet":2,"compress":1,"washdur":2,"feel":2,"apps":"百元以下「棉服」「科技棉」电商款","price":"低","tips":"电商话术「科技棉」九成是它：洗几次就塌、保暖一次性。预算 <300 元棉服基本绕不开，降低预期"},{"brand":"羊毛絮片","cat":"天然絮片","fiber":"羊毛梳理成网（可混少量锦纶定型）","grams":"150~500","warm":4,"wet":5,"compress":1,"washdur":3,"feel":3,"apps":"羊毛被、厚呢大衣内絮、骑行外套","price":"中高","tips":"吸湿放热（回潮 15%）：湿冷环境体感反而暖。重且不可压缩，通勤/居家强，背包徒步弱"},{"brand":"羽绒·鹅绒","cat":"羽绒","fiber":"鹅绒朵绒（绒子），蓬松度 600~900FP","grams":"充绒量数据：轻薄 40~90g / 短款~130g / 中等~180g / 北方户外 180g+","warm":5,"wet":1,"compress":5,"washdur":3,"feel":5,"apps":"羽绒服、羽绒被、高山睡袋","price":"高","tips":"鹅绒朵大味小、同 FP 略优于鸭绒。但新国标不分白灰、鹅鸭同 FP 保暖差异远小于价格差，按 FP+绒子含量买不吃亏"},{"brand":"羽绒·鸭绒","cat":"羽绒","fiber":"鸭绒朵绒，主流 550~700FP","grams":"同上","warm":4,"wet":1,"compress":5,"washdur":3,"feel":4,"apps":"主流羽绒服、入门羽绒被","price":"中","tips":"性价比主力：650FP 90 绒子含量已覆盖绝大多数场景。气味控制看清洁度工艺。「白鸭绒比灰鸭绒暖」是误区"},{"brand":"绒鸭绒","cat":"羽绒·顶级","fiber":"绒鸭（Eider）巢绒，手工采集","grams":"—","warm":5,"wet":3,"compress":5,"washdur":3,"feel":5,"apps":"顶级登山睡袋、天价羽绒被","price":"高","tips":"700FP 保暖媲美 1000FP（Down Mark 数据）+天然带钩粘性抗钻绒。一两件天价单品，日常消费无需关注"},{"brand":"棉花絮片","cat":"天然絮片","fiber":"棉纤维（原生/再生棉）","grams":"500~3000（被子按斤计）","warm":3,"wet":1,"compress":1,"washdur":3,"feel":1,"apps":"传统棉被、棉衣","price":"低","tips":"重、湿塌最彻底（回潮后保暖骤降）。新疆棉被厚实耐晒，但湿冷地区/轻量需求勿选"}],"active":[{"brand":"Polartec Alpha（含 Direct）","cat":"透气保暖棉绒 · 主动保暖鼻祖","grams":"60/90/120 g/m²（绒毛直套）","w":4,"b":5,"s":3,"wind":1,"apps":"巴塔 R1 Air、KUIU Peloton、Melanzana","care":"易勾丝！单独洗、背包背负注意","price":"中高","tips":"「穿着像行走的静止空气」：持续活动不闷、停歇也扛得住，是「可以穿着徒步的保暖层」开山之作。怕勾丝是通病（Direct 版尤甚）。新一代已发布（官网）：专利结构抗勾丝+抗掉纤维"},{"brand":"Polartec Power Air","cat":"捕气保暖 · 关绒进笼","grams":"Stretch / Stream Mid / Base 三型","w":4,"b":4,"s":4,"wind":1,"apps":"Rab、Houdini Mono Air 等动态中间层","care":"常规机洗","price":"中高","tips":"Alpha 后继：保暖纤维捕集在立体网格内，微纤维排放比传统抓绒降 80%+（官方），同时解决 Direct 易勾丝与微纤污染两大痛点。保暖同档、透气略逊 Alpha"},{"brand":"PrimaLoft Gold Active","cat":"透气型科技棉絮片","grams":"60/80/100/133 g/m²","w":4,"b":5,"s":3,"wind":1,"apps":"Nano-Air 类棉服、滑雪中间层、跑步棉衣","care":"常规机洗","price":"高","tips":"「运动时不闷、停歇时扛风」：Gold 衍生透气絮片，气流可穿流。湿态保暖与 Gold 常规版同级（≈96%，官方）。静态保暖弱于常规 Gold，徒步行进层首选"},{"brand":"PrimaLoft Active Evolve","cat":"弹力透气保暖针织","grams":"—（针织绒面直织，免绗缝）","w":3,"b":5,"s":5,"wind":1,"apps":"越野跑/滑雪动态中间层、四季通勤","care":"常规机洗","price":"高","tips":"保暖纤维直接织成面料：免绗缝四面弹、汗汽可穿流。透气经 ASTM D737（空气）/ E96（透湿）/ ISO 11092（RET）三项实测（官方）、100% 无 PFC。保暖上限低于填充棉，极寒配外层"},{"brand":"Patagonia FullRange","cat":"弹力仿 Alpha 棉 · 自研","grams":"40/60/80 g/m² 絮片","w":4,"b":5,"s":4,"wind":1,"apps":"Patagonia Nano-Air / Nano-Air Light 全系","care":"常规机洗","price":"中高","tips":"Nano-Air 现象背后的面料：为「全天穿不脱」设计，弹力贴合+汗汽直排，湿态保暖优秀（官方口径）。同重保暖略低于 Gold，弹性更好"},{"brand":"The North Face Ventrix","cat":"活动调温弹力薄棉","grams":"25/40/60 g 三档（官方）","w":3,"b":4,"s":4,"wind":1,"apps":"Summit Series Ventrix 全系","care":"常规机洗","price":"中高","tips":"官方「adaptive performance」叙事：随体动开合微孔调温，运动散湿、静歇锁温。别指望极限静态保暖，动态舒适度高、弹力好"},{"brand":"The North Face Futurefleece","cat":"轻量动态抓绒 · 8D 异形纱","grams":"—（双层圈绒结构）","w":3,"b":5,"s":4,"wind":2,"apps":"Summit FUTUREFLEECE 全系","care":"常规机洗","price":"中高","tips":"8D 纱双层圈绒：外层平织挡风+内层圈绒抓暖，同重保暖对标 Alpha Direct 且不怕勾丝。2023 后 Summit 系主力中间层"}],"tech":[{"brand":"Gore-Tex Pro","cat":"防水透湿·旗舰硬壳","spec":"水压≥28,000mm、透湿阻力 RET<6（厂商数据）","how":"三层贴合 ePTFE/ePE 膜+表布，膜微孔(液体水进不去/水汽出得来)","pros":"重装硬壳天花板、极端天气可靠、耐造","cons":"贵、硬挺、日常通勤性能过剩","apps":"Alpha SV 类高山硬壳、重装徒步","care":"机洗专用程序+中低温烘干激活 DWR。禁柔顺剂","price":"高","layer":"防护"},{"brand":"Gore-Tex Performance","cat":"防水透湿·均衡","spec":"RET<13（厂商数据）","how":"2L/3L 膜贴合，性能与价格均衡","pros":"通用性最好、寿命长","cons":"透湿/轻量均非极致","apps":"大众户外硬壳、滑雪服","care":"同 GTX Pro","price":"中高","layer":"防护"},{"brand":"Gore-Tex Paclite","cat":"防水透湿·轻量应急","spec":"RET<13、可压缩小","how":"膜外 protective 层极简（2.5L），内表面光膜","pros":"轻、小、便宜（GTX 系内）","cons":"耐磨差（内衬怕背带摩擦）、体感黏","apps":"应急雨壳、城市轻壳","care":"同上","price":"中","layer":"防护"},{"brand":"Gore-Tex Active","cat":"防水透湿·高强度","spec":"RET<3（厂商最透湿档）","how":"超薄膜+简化结构，运动时湿气直排","pros":"跑步/快速徒步不闷王","cons":"耐磨/耐久低于 Pro","apps":"越野跑壳、骑行雨衣","care":"同上","price":"高","layer":"防护"},{"brand":"Gore-Tex Infinium","cat":"防风透湿·软壳（非全防水）","spec":"防风+高透湿，无防水保证","how":"贴合防风透湿膜，不主打防雨","pros":"风天保暖透气平衡、柔软贴身","cons":"下雨就露怯（别当雨衣）","apps":"冬季通勤外套、防风中间层","care":"常规洗护","price":"中高","layer":"防护"},{"brand":"Gore-Tex ePE 新膜","cat":"防水透湿·新膜（2022+）","spec":"更薄更轻、无氟（PFC-free）","how":"膨胀聚乙烯膜替代经典 ePTFE，黑标产品线逐步切换","pros":"减重+环保合规一步到位、性能保持","cons":"新工艺长期耐久待观察","apps":"2022 秋冬起各品牌新品硬壳","care":"同 GTX 系","price":"中高","layer":"防护"},{"brand":"eVent","cat":"防水透湿·直排风","spec":"防水+「直接通风」膜","how":"膜孔敞开式设计（不靠压差），汗气直接出","pros":"高强度运动透湿直接、不怕油污堵膜","cons":"表布需勤 DWR 维护、品牌声量小","apps":"军品、骑行壳、部分高山靴","care":"DWR 补喷频率高","price":"中高","layer":"防护"},{"brand":"Pertex Shield","cat":"防水·轻量壳","spec":"轻量防水膜（超轻徒步壳主力）","how":"超薄膜+轻量表布（7D~20D）","pros":"极致轻量（UL 徒步最爱）、可压缩","cons":"耐磨一般、暴雨大风长考","apps":"UL 塔帐配套壳、跑山壳","care":"轻柔洗","price":"中","layer":"防护"},{"brand":"Pertex Quantum","cat":"防风·羽绒面料","spec":"超轻高密防风防钻绒","how":"细旦密织（10D 级）防绒外钻","pros":"羽绒服面料标准答案：轻+防钻+透湿","cons":"自身不防水（靠 DWR）","apps":"高端羽绒外套/睡袋面料","care":"同羽绒洗护","price":"中高","layer":"防护"},{"brand":"Dermizax（东丽）","cat":"防水透湿·弹性膜","spec":"亲水无孔膜、可弹力","how":"亲水分子链「吸-传-放」水汽（无微孔）","pros":"膜可拉伸，适合滑雪/攀冰弹力壳。无孔不怕油污","cons":"高湿高热透湿衰减（亲水膜通病）","apps":"滑雪硬壳、弹力冲锋衣","care":"常规洗护","price":"中高","layer":"防护"},{"brand":"Sympatex","cat":"防水透湿·环保膜","spec":"亲水无孔膜、无氟、可回收","how":"聚醚嵌段共聚酯亲水导湿","pros":"环保答卷最完整（无氟+单体可回收）、弹力版","cons":"透湿峰值不如微孔膜极限场景","apps":"欧洲户外/工装/骑行服","care":"常规洗护","price":"中","layer":"防护"},{"brand":"Outdry","cat":"防水·外贴技术","spec":"膜贴外表面（无内衬）","how":"防水层直接覆在鞋/手套外表面，水不进夹层","pros":"鞋湿了干得快（无吸水内衬）、防水持久","cons":"手感偏硬、款式少","apps":"Scarpa 部分登山鞋、手套","care":"刷洗勿搓膜","price":"中高","layer":"防护"},{"brand":"DWR 无氟三防","cat":"防泼水整理","spec":"水珠接触角>90°泼水。无氟（PFC-free）为主流","how":"低表面能整理剂让水成珠滚落（非防水！）","pros":"维持面料透湿、防飞沫污渍","cons":"会磨损衰减：洗 5~10 次后明显下降，需热激活/补喷","apps":"所有冲锋衣、软壳、防泼水日常外套","care":"机洗后中温烘干可激活。失效买无氟补喷剂","price":"低","layer":"防护"},{"brand":"Schoeller（瑞士）","cat":"软壳防风·弹力面料","spec":"官方数据：WB-400 三层软壳结构、4-way stretch 四面弹、NanoSphere® 防污整理","how":"织法派防风：高密织造+弹力纱+微膜贴合，风进不来但汗出得去","pros":"四面弹活动自如、防风耐磨一体、软壳手感舒适不响","cons":"防水有限（防泼水级，大雨要另穿壳）、贵、防污涂层洗护讲究","apps":"软壳夹克、骑行服、滑雪中间层、战术/工装","care":"中性剂低温洗、忌柔顺剂（破坏防污整理）、悬挂晾干","price":"高","layer":"防护"},{"brand":"高密防风布（15~20D）","cat":"超轻防风·日常壳面料","spec":"15~20D 锦纶/涤纶高密织造（ripstop 格纹）+无氟 DWR。UPF40+（GB/T 18830）","how":"纱线细+织得密，风钻不进。不加膜所以透气尚可、整体超轻","pros":"整衣 50~100g 可收纳成拳、防风防紫外线、便宜量大","cons":"不防水（只防泼水）、面料薄易勾丝、DWR 洗多次衰减","apps":"皮肤风衣、防晒衣、轻量防风马甲、跑步风衣","care":"机洗装洗衣袋防勾丝、忌高温烘干、DWR 失效可喷剂恢复","price":"低中","layer":"防护"},{"brand":"Coolmax（INVISTA）","cat":"速干排汗","spec":"异形截面（4/6 沟槽）毛细导汗","how":"纤维表面沟槽形成毛细管道快速导汗扩散","pros":"速干看得见、夏季贴身不黏、洗护皮实","cons":"无保暖性、干燥地区凉感强冬天慎穿","apps":"跑袜、夏季 T、运动内衣","care":"常规机洗","price":"低中","layer":"贴身"},{"brand":"Thermolite（INVISTA）","cat":"保暖·中空涤","spec":"中空纤维锁空气","how":"纤维中空结构静态锁温","pros":"轻、湿后干得快、便宜","cons":"保暖效率低于 P/C 棉一档、闷","apps":"保暖内衣、冬季袜、内胆","care":"常规机洗","price":"低中","layer":"保暖"},{"brand":"Cordura（INVISTA）","cat":"耐磨·高强锦纶","spec":"锦纶 66 高强度纱（500D/1000D 档）","how":"高韧纤维+密织结构抗撕裂","pros":"耐磨标尺级（军规背包/工装裤）","cons":"重、硬、贵","apps":"战术裤、背包底、骑行服","care":"常规机洗","price":"中高","layer":"防护"},{"brand":"HEATTECH（优衣库×东丽）","cat":"吸湿发热","spec":"三档：经典款 / EXTRA WARM≈1.5 倍 / ULTRA WARM≈2.25 倍（官方数据）","how":"吸湿发热纤维吸收人体水汽放热（氢键结合产热）","pros":"便宜大碗、版型好、三档可选","cons":"本质「减冷非增温」：干燥地区/皮肤干者效果打折。久穿吸湿饱和要换","apps":"冬季打底衣裤。同门 PUFFTECH（2023 中空聚酯棉）走轻羽绒平价替代路线","care":"温水轻柔洗。达标产品吊牌可见 FZ/T 73036-2010","price":"低","layer":"贴身"},{"brand":"德绒（Dralon 系）","cat":"吸湿发热·超细异形腈纶","spec":"成分标「腈纶」。混纺发热内衣主力","how":"超细异形截面蓬松锁空气+亲水改性微发热","pros":"蓬松保暖+不起球（优于普通腈纶）、与棉/莫代尔混纺手感好","cons":"「德绒」是统称非单一品牌货、纯腈纶静电大","apps":"发热内衣（德绒 65+棉/莫代尔 30+氨纶 5 经典配方）","care":"轻柔洗防起球","price":"低中","layer":"贴身"},{"brand":"Outlast","cat":"调温·相变材料","spec":"PCM 微胶囊（航天技术出身）","how":"相变材料在温度波动时吸/放潜热缓冲","pros":"忽冷忽热场景（室内外切换）体感稳定","cons":"静态缓冲≠持续制冷/制热。洗护衰减","apps":"床垫、被芯、滑雪袜、头盔内衬","care":"避免高温烘干","price":"中高","layer":"保暖"},{"brand":"石墨烯纤维","cat":"概念防坑区","spec":"真石墨烯每克约千元、难以量产","how":"理论：导电导热抗菌。现实：市售多为微量掺混粘胶/涤纶","pros":"—（概念大于实质）","cons":"几十~几百元的「石墨烯内衣」不可能含有效量。宣称「发热」违反能量守恒","apps":"营销噱头重灾区","care":"看执行标准：远红外认 GB/T 30127（发射率≥0.88+温升≥1.4℃），无标准即话术","price":"—","layer":"贴身"},{"brand":"银离子/Polygiene","cat":"抗菌防臭","spec":"银离子抑制细菌繁殖（臭味来自细菌代谢物）","how":"银干扰细菌代谢","pros":"多日徒步衣物不臭、袜类友好","cons":"洗涤渐衰减。银过敏/敏感肌注意。「抗菌≠防病」","apps":"运动袜、速干 T、多日徒步贴身层","care":"冷水洗延缓衰减","price":"中","layer":"贴身"}],"pants":[{"grp":"内裤","name":"纯棉＋氨纶内裤","mat":"95%棉+5%氨纶","why":"亲肤透气，日常基本盘","scene":"日常通勤","price":"低","tips":"运动别选纯棉（湿贴磨裆）。深色先洗","season":"四季","tag":"日常"},{"grp":"内裤","name":"莫代尔内裤","mat":"90%莫代尔+10%氨纶","why":"比棉更滑软、吸湿快，久坐不闷","scene":"贴身舒适党、办公室久坐","price":"低中","tips":"认兰精 TENCEL™ Modal 授权标","season":"四季","tag":"通勤"},{"grp":"内裤","name":"莱赛尔（天丝）内裤","mat":"90%莱赛尔+10%氨纶","why":"凉感垂顺，湿热季节首选","scene":"夏季、湿热气候","price":"中","tips":"无 TENCEL™ 商标只能叫「莱赛尔」，溢价要认对","season":"夏季","tag":"湿热"},{"grp":"内裤","name":"锦纶速干内裤","mat":"80%锦纶+20%氨纶","why":"速干耐磨弹力大，运动不磨裆","scene":"跑步、徒步、球类","price":"中","tips":"选平缝（无骨）工艺防磨。涉水行程多备两条","season":"四季","tag":"运动"},{"grp":"内裤","name":"美利奴内裤","mat":"85%美利奴+15%锦纶/氨纶","why":"抗臭可多日轮换，长途旅行减负神器","scene":"多日徒步、露营","price":"中高","tips":"机洗装洗衣袋防勾丝","season":"春秋冬","tag":"徒步"},{"grp":"保暖裤","name":"德绒混纺秋裤","mat":"65%德绒+30%莫代尔/棉+5%氨纶","why":"发热贴身薄而不臃肿，秋裤主力","scene":"秋冬内穿","price":"低中","tips":"认 FZ/T 73036","season":"秋冬","tag":"内穿"},{"grp":"保暖裤","name":"美利奴打底裤","mat":"90%美利奴+10%锦纶/氨纶","why":"湿了也保温、抗臭，户外中间层首选","scene":"徒步中间层、滑雪内搭","price":"中高","tips":"怕起球认「防起球处理」。贴身穿无刺痒选 17.5μm 级","season":"秋冬","tag":"户外"},{"grp":"保暖裤","name":"加绒软壳裤","mat":"锦纶/涤弹力面+抓绒内里+DWR","why":"行进保暖防风一体，冬季户外主力","scene":"冬季徒步、通勤","price":"中","tips":"绒里禁高温烘干。看克重 250~350g/m²","season":"冬季","tag":"户外"},{"grp":"保暖裤","name":"羽绒裤","mat":"锦纶面+充绒 80~150g（绒子 90%）","why":"静态极寒保暖之王","scene":"高寒旅行、滑雪缆车、球场看台","price":"中高","tips":"怕勾丝怕压缩收纳。认 GB/T 14272 绒子含量","season":"冬季","tag":"高寒"},{"grp":"保暖裤","name":"纯棉棉毛裤","mat":"100%棉","why":"透气舒适传统款，居家静坐够用","scene":"居家静坐","price":"低","tips":"湿了干得慢，户外行进慎穿","season":"秋冬","tag":"居家"},{"grp":"外裤","name":"软壳裤","mat":"锦纶/涤+氨纶 弹力编织+DWR","why":"防风透湿弹力好，春秋户外通勤两用","scene":"春秋徒步、通勤","price":"中高","tips":"弹力≥8% 蹲跨无阻。三防洗后热激活","season":"春秋","tag":"户外"},{"grp":"外裤","name":"冲锋裤","mat":"锦纶+GTX/自研防水膜","why":"暴雨大风挡到底，硬壳外裤","scene":"重装、雨季、雪线","price":"高","tips":"全侧拉链款不脱鞋就能穿脱。防水≠透气，选带透气标","season":"春秋冬","tag":"雨雪"},{"grp":"外裤","name":"速干裤","mat":"90%涤纶/锦纶+10%氨纶","why":"轻快速干，夏季与涉水行程主力","scene":"夏季徒步、旅行","price":"中","tips":"带 UPF 标注加分。口袋带拉链防丢物","season":"夏季","tag":"徒步"},{"grp":"外裤","name":"牛仔裤","mat":"98%棉+2%氨纶","why":"耐磨百搭，城市旅行合适","scene":"日常、城市旅行","price":"低中","tips":"徒步旅行别穿：湿重、干得慢、磨裆","season":"四季","tag":"城市"},{"grp":"外裤","name":"Cordura 耐磨裤","mat":"锦纶 66（Cordura）+氨纶","why":"蹲跪岩石不怕破，耐磨标尺级","scene":"野线攀爬、工装","price":"中高","tips":"认 Cordura 吊牌。偏硬挺选薄款 500D 级","season":"春秋冬","tag":"野线"},{"grp":"外裤","name":"卫裤/运动裤","mat":"65%棉+35%聚酯+少量氨纶","why":"居家运动舒服不讲究","scene":"居家、轻运动","price":"低","tips":"涤比例高更耐穿不易皱","season":"四季","tag":"居家"}],"shoeguide":[{"scene":"徒步登山","combo":"中高帮＋GTX/膜防水＋PU/EVA 中底＋Vibram Megagrip（齿深 4~5mm）","why":"防扭伤、防湿、防滑三件套一次配齐","tips":"长下坡脚趾顶说明要买大半码。新鞋先短途磨合"},{"scene":"越野跑","combo":"工程网布＋无膜密织/轻量膜＋超临界/TPU 中底＋深齿大底","why":"轻快第一，防水靠速干而非膜","tips":"碎石路选带岩石板款。鞋头防撞头重要"},{"scene":"城市通勤","combo":"真皮/超纤＋无膜＋EVA＋橡胶底","why":"舒适好看为先，防泼水靠 DWR","tips":"暴雨天交给雨鞋。真皮定期上油"},{"scene":"雪地靴","combo":"羊毛内里＋防水鞋面＋深齿软胶大底","why":"保暖防滑双全，末梢保暖关键件","tips":"防水高度过踝。-10℃ 以下配简易冰爪"},{"scene":"公路跑鞋","combo":"网布＋超临界 PEBA 中底＋碳板/尼龙板","why":"回弹推进，竞速体验天花板","tips":"中底寿命约 600~800km，塌了就换。训练竞速分开买"}],"shoecat":[{"kind":"重装徒步靴","upper":"头层皮/Nubuck＋网布","wp":"GTX Extended Comfort 级膜","mid":"PU（耐久支撑）","out":"Vibram Megagrip","note":"负重 15kg+ 首选，靴筒护踝"},{"kind":"轻量徒步鞋","upper":"网布＋TPU 防撞","wp":"GTX Performance 或无膜密织","mid":"EVA/TPU 发泡","out":"Vibram 或自研橡胶","note":"主流百搭，通勤户外两用"},{"kind":"越野跑鞋","upper":"工程提花网布","wp":"无膜为主（速干思路）","mid":"超临界/TPU＋岩石板","out":"Megagrip/Trac 深齿","note":"配速优先，防水交给速干"},{"kind":"公路跑鞋","upper":"轻量网布","wp":"无","mid":"超临界 PEBA（ZoomX 级）＋碳板","out":"耐磨橡胶局部覆盖","note":"竞速训练分开买，中底有寿命"},{"kind":"雪地靴","upper":"皮革/织物＋羊毛内里","wp":"膜或喷涂防水","mid":"厚 EVA","out":"软胶深齿＋防滑纹","note":"-10℃ 以下外挂冰爪"}],"socks":[{"kind":"徒步登山袜","struct":"55~70%美利奴+30~40%锦纶+2~3%氨纶。中高帮+毛圈底+加固跟尖","spec":"针数 200N 细密更贴脚。帮高过靴口防沙","scene":"多日徒步、越野","tips":"纯棉袜是水泡元凶（湿不干）。美利奴出舒适、锦纶出寿命，缺一不可","season":"春秋冬","tag":"徒步"},{"kind":"跑步袜","struct":"Coolmax/超细锦纶+氨纶。薄型+网眼透气区+无骨缝头","spec":"足弓压缩带防滑移。缝头要「hand-linked 无骨」","scene":"路跑、马拉松","tips":"重点防摩擦点（脚趾/足跟）起泡。薄≠好，看结构与缝头","season":"四季","tag":"路跑"},{"kind":"通勤袜","struct":"70~80%精梳棉/莫代尔+2~3%氨纶","spec":"60S+ 纱线更细腻。罗口弹力适中","scene":"办公、日常","tips":"罗口过紧勒腿，坐久易腿胀。纯棉 100% 反而塌筒，留 2~3% 氨纶","season":"四季","tag":"办公"},{"kind":"冬季保暖袜","struct":"美利奴加厚/羊绒混纺+丙纶或 Coolmax 内层导汗","spec":"克重翻倍（厚圈底）。过小腿防风","scene":"寒区旅行、滑雪","tips":"末梢保暖重点位（手脚易冷人群）：厚袜+干爽双保险。汗脚先排汗层再保暖层","season":"冬季","tag":"寒区"},{"kind":"压缩袜","struct":"锦纶+氨纶高比例（逐级压力编织）","spec":"日常 15~20mmHg。运动恢复 20~30mmHg","scene":"长途飞行、久站、跑后恢复","tips":"压力值必须标在吊牌。尺码按小腿围而非鞋码。越紧越好是误区","season":"四季","tag":"久坐"},{"kind":"睡眠袜","struct":"美利奴薄款/纯棉宽松","spec":"宽口不勒（压迫反而影响循环）","scene":"冬季睡眠（手脚冰凉人群）","tips":"睡觉只选「宽松暖」，弹力袜睡前脱掉。配合厚被脚部微热即可","season":"冬季","tag":"睡眠"},{"kind":"结构术语速查","struct":"毛圈底（毛巾圈缓冲）· 网眼区（透气）· 加固跟尖（耐磨）· 无骨缝头（不硌趾）· Y 跟（贴合）","spec":"针数：144N 普通 / 200N 细密","scene":"选购通用","tips":"描述里出现越多结构词，通常越专业。但成本也高，按场景取舍"},{"kind":"袜子通用避坑","struct":"①纯棉运动袜 ②松紧带过紧 ③廉价腈纶起球掉毛 ④「银离子抗菌」无报告 ⑤只看颜值不看缝头","spec":"—","scene":"—","tips":"好袜公式：对纤维（美利奴/Coolmax）＋对结构（加固/无骨）＋对帮高（场景）"}],"shoes":[{"part":"鞋面","mat":"头层牛皮","spec":"厚实耐造（1.8~2.5mm 重装靴）","pros":"耐磨、防泼水、可塑形贴合","cons":"重、需保养、新鞋磨合期长","reps":"Scarpa、Lowa 重装线","tips":"登山重装选皮面+膜组合。日常不推荐（重+贵）"},{"part":"鞋面","mat":"磨砂/翻毛（Nubuck/Suede）","spec":"绒面质感款","pros":"质感好、轻于光皮","cons":"怕脏难打理、沾水留印","reps":"Danner、Salomon 黑科技款","tips":"买前接受「脏了没法救」。Nubuck 比 Suede 更耐造"},{"part":"鞋面","mat":"超细纤维（超纤）","spec":"合成皮替代","pros":"均匀轻量、低保养、价格友好","cons":"透气弱、寿命低于真皮","reps":"多数城市徒步鞋","tips":"轻量化+低预算优选。长途多日慎选（透气弱易闷脚）"},{"part":"鞋面","mat":"网布＋TPU 骨架","spec":"轻量越野/徒步 hybrid","pros":"轻+透气第一梯队","cons":"怕树枝刮、防水靠膜或不防水","reps":"HOKA、Salomon 越野线","tips":"夏季/快速徒步首选。砂石多的线路选网眼密度高的"},{"part":"防水","mat":"Gore-Tex（鞋类）","spec":"Performance（大众）/ Extended Comfort（轻量）/ Invisible Fit（膜贴表布不起皱）","pros":"防水可靠、行业标准","cons":"防水≠透气：湿反+闷脚双倍报应","reps":"各户外品牌 GTX 版本","tips":"雨天徒步：配 GTX+防水袜。夏季多雨湿热地区反而推荐网布速干鞋"},{"part":"防水","mat":"eVent 等直排膜","spec":"透湿更直接的鞋膜","pros":"运动时鞋内湿气出得快","cons":"款式少、DWR 维护勤","reps":"部分军靴、登山鞋","tips":"高强度雪线/雨线可考虑。日常 GTX 足够"},{"part":"防水","mat":"无膜密织＋DWR","spec":"超密织布+泼水整理（如 Salomon 某些款）","pros":"透气天花板、轻","cons":"持续暴雨会浸透（泼水≠防水）","reps":"轻量越野鞋","tips":"「快干优于防水」思路：适合湿热多雨但强度大的徒步"},{"part":"中底","mat":"EVA 发泡","spec":"软弹轻便。密度决定寿命","pros":"便宜、轻、初始脚感好","cons":"会塌（压实变薄变硬），寿命 1~2 年","reps":"大多数入门徒步鞋","tips":"「越软越好」是误区：软则塌得快。看密度档位与品牌承诺"},{"part":"中底","mat":"PU","spec":"高密度微孔 PU","pros":"耐久支撑强（不塌）、稳定","cons":"重、低温变硬","reps":"Lowa、Scarpa 重装线","tips":"重装长线选 PU 中底抗塌陷。通勤嫌重"},{"part":"中底","mat":"TPU 发泡（BOOST 类）","spec":"TPU 颗粒发泡","pros":"回弹+耐久兼得（比 EVA 寿命长一倍+）","cons":"重 10~15%、低温偏硬、贵","reps":"adidas BOOST、部分户外品牌","tips":"通勤+轻徒步全能。冬季选加改进低温配方版本"},{"part":"中底","mat":"超临界 PEBA（ZoomX 类）","spec":"PEBA 泡沫（超临界发泡）","pros":"回弹率顶配（70%+）、极致轻","cons":"不耐磨、怕剐、寿命短、贵","reps":"Nike ZoomX、跑鞋竞速线","tips":"竞速买它，日常通勤不值（寿命短）。户外暂无必要"},{"part":"支撑","mat":"碳板/尼龙板","spec":"推进型（竞速碳板）/ 防扭伤型（徒步尼龙板）","pros":"碳板推进省力。尼龙板崎岖路防崴脚","cons":"硬：长下坡顶脚趾。碳板不耐磨托","reps":"竞速跑鞋 / 低帮徒步鞋","tips":"徒步选「尼龙板+中帮」防扭伤组合。跑步碳板注意长下坡指甲顶伤"},{"part":"大底","mat":"Vibram（金章）","spec":"Megagrip（湿滑全能王）/ Arctic Grip（低温冰面）/ Litebase（减重 30%）","pros":"耐磨抓地标尺、系列按需选","cons":"假 Vibram 多。冰面抓地各家都有限","reps":"各品牌合作款","tips":"认鞋底 Vibram 银标。Megagrip 泥地湿岩放心。Arctic Grip 只为冰面专精"},{"part":"大底","mat":"马牌/自研大底","spec":"Continental（adidas 合作）/ Contagrip（Salomon 自研）","pros":"马牌湿地抓地强。自研整体调校均衡","cons":"性能略偏科（如马牌耐磨一般）","reps":"adidas 越野、Salomon 全线","tips":"大底逻辑：看齿深（越野 4~5mm+）+材质组合，比「名字」重要"}],"qcovers":[{"name":"全棉贡缎被套","spec":"100%棉，40~100S 高支高密织造","pros":"亲肤枕压感好，60S 起明显顺滑","price":"低中","tips":"认 GB 18401-2023 A/B 类。支数越高越滑也越娇贵，80S 手洗更稳","season":"四季","tag":"亲肤"},{"name":"天丝被套","spec":"60%莱赛尔+40%棉（常见配比）","pros":"凉感垂顺贴身，夏季被窝不闷","price":"中高","tips":"易勾丝单独洗。认 TENCEL™ 授权标","season":"夏季","tag":"凉感"},{"name":"水洗棉被套","spec":"100%棉 水洗工艺","pros":"免烫自然褶皱，越洗越软，懒人友好","price":"低中","tips":"缩水在出厂前已定型，买大 5cm 余量即可","season":"四季","tag":"懒人"},{"name":"高密防钻绒被套/面料","spec":"涤/棉 80 支以上高密织造","pros":"织物密到绒钻不出来，羽绒被专用","price":"中","tips":"羽绒被必配。凑近逆光看透光均匀度，漏光点即易钻绒处","season":"四季","tag":"羽绒被"},{"name":"A 类婴幼儿级床品","spec":"GB 18401-2023 A 类（甲醛≤20mg/kg）","pros":"敏感肌、孕妇、婴幼儿友好","price":"中高","tips":"吊牌必须印「A 类 婴幼儿」字样，仅写「A 类标准」要问清","season":"四季","tag":"婴幼"}],"quilts":[{"kind":"羽绒被（绒子≥95%）","spec":"GB/T 14272-2021（服装）/ QB/T 1193（被）：绒子含量、蓬松度（见对照表）、清洁度","warm":5,"air":4,"hug":5,"care":"被套常洗。被芯每年通风晾晒（忌暴晒）+专业护理","price":"高","fit":"<20℃ 厚被主力。上限：羽绒≤1000g","tips":"轻暖压缩之王但怕湿：湿冷无空调房注意防潮。「95 绒子+高 FP」对应冬被 1000~1600g 充绒即可"},{"kind":"羽绒被（绒子 90%档/混合）","spec":"同上，绒子 50%~95% 均合规（≥50% 才叫羽绒被）","warm":4,"air":4,"hug":5,"care":"同上","price":"中高","fit":"过渡季+预算款","tips":"绒子含量每降 5%，保暖手感受影响不大但价格降一档。低于 50% 严禁称羽绒被"},{"kind":"蚕丝被（长丝绵）","spec":"GB/T 24252-2019：蚕丝≥50% 才叫蚕丝被。100% 才是纯蚕丝被。优等/一等品须长丝绵。检测口≥70cm","warm":3,"air":5,"hug":5,"care":"忌重压忌暴晒。通风阴晾。被套隔脏","price":"高","fit":"≥25℃ 蚕丝被/空调被档。上限：蚕丝≤3 斤","tips":"贴身轻盈透气第一，适合怕压身者。整张被缝死，有短丝绗缝嫌疑（防查看）。增重处理（吸增重剂）是大坑，认「不得增重」条款"},{"kind":"蚕丝被（混合/中短丝）","spec":"蚕丝 50~100% 之间称「混合蚕丝被」。丝绵长度须标注","warm":3,"air":4,"hug":4,"care":"同上","price":"中","fit":"体验蚕丝的入门款","tips":"「夹心被」套路：表层真丝内里化纤，拉开检测口查内芯。桑蚕丝白亮细长、柞蚕丝偏黄偏短"},{"kind":"羊毛被","spec":"羊毛含量 30%+ 可标羊毛被（常见 50~100% 羊毛+涤包覆）","warm":4,"air":5,"hug":2,"care":"通风晾晒。忌水洗","price":"中高","fit":"20~24℃ 毛毯/薄被档。上限：羊毛≤6 斤","tips":"吸湿排湿强，睡汗星人友好。偏重+略板，「压身感」喜欢者选它"},{"kind":"纤维被（四孔/七孔）","spec":"中空涤纶：孔数指纤维空腔数（与支数无关）。GB 18401-2023 B 类起","warm":3,"air":3,"hug":2,"care":"可水洗！勤洗防螨","price":"低中","fit":"易过敏者+宿舍+常洗场景","tips":"「七孔被」≠七倍保暖，只是中空结构名。用 2~3 年压实后保暖下降，属于消耗品"},{"kind":"大豆纤维被","spec":"多为大豆蛋白纤维+涤纶混合填充","warm":3,"air":4,"hug":4,"care":"轻柔洗/局部清洁","price":"低中","fit":"追求软糯手感的中端预算","tips":"手感好但本质混纺：看成分比例（大豆占比）。宣称「纯大豆被」的先存疑"},{"kind":"棉被","spec":"棉花絮片，按斤计（4~8 斤冬被）","warm":4,"air":3,"hug":1,"care":"常晒防潮防霉","price":"低","fit":"传统厚实偏好。上限：棉≤8 斤","tips":"压身+怕潮：重庆湿冷地区梅雨季易吸潮板结，需勤晒。备两条薄棉被优于一条厚被（灵活叠盖）"},{"kind":"概念被（石墨烯/纳米金/雪糕被）","spec":"凉感认 FZ/T 62042-2020（AAA≥0.30 且洗后数据）。发热认 FZ/T 73036","warm":2,"air":3,"hug":3,"care":"按洗护标","price":"中","fit":"按具体执行标准判断，不按名词判断","tips":"概念词≠性能：凉感被要看「洗后 Q-max」。「远红外养生」看 GB/T 30127 报告。无标准号即话术"}],"acc":[{"grp":"帽子","name":"羊毛针织帽","mat":"100%美利奴/羊毛","why":"头部是散热大头，冬季保暖第一优先级","scene":"冬季通勤、户外","price":"中","tips":"手洗平铺晾","season":"冬季","tag":"通勤"},{"grp":"帽子","name":"抓绒帽","mat":"涤纶抓绒","why":"湿了也保暖，运动冬帽","scene":"跑步、滑雪","price":"低","tips":"不防风，大风天配防风帽壳款","season":"冬季","tag":"运动"},{"grp":"帽子","name":"防晒渔夫帽","mat":"锦纶凉感+UPF50+","why":"硬防晒比防晒霜靠谱，帽檐 7cm+ 才够","scene":"夏季徒步、通勤","price":"低中","tips":"认 GB/T 18830 UPF50+ 标","season":"夏季","tag":"防晒"},{"grp":"面罩/脖套","name":"美利奴脖套","mat":"90%美利奴+10%锦纶","why":"一条顶围巾+面罩，拉过鼻梁就是面罩","scene":"冬季通勤、徒步","price":"中","tips":"薄款四季用，厚款冬季。旅行减负一物多用","season":"冬季","tag":"户外"},{"grp":"面罩/脖套","name":"防风面罩","mat":"抓绒+防风膜/涂层","why":"骑行滑雪防风防冻脸","scene":"摩托、滑雪、寒潮骑行","price":"中","tips":"带呼吸阀款防眼镜起雾","season":"冬季","tag":"骑行"},{"grp":"耳罩","name":"抓绒耳罩","mat":"涤绒+可折叠头架","why":"耳朵末梢怕冷首选，可折叠好收纳","scene":"冬季通勤","price":"低中","tips":"戴帽人群选细架款不冲突","season":"冬季","tag":"通勤"},{"grp":"围脖/围巾","name":"羊绒围巾","mat":"100%羊绒","why":"最轻最暖最体面，通勤正装配","scene":"通勤、正装场合","price":"高","tips":"起球正常属短纤浮毛，定期修剪。认「100%山羊绒」","season":"冬季","tag":"正装"},{"grp":"围脖/围巾","name":"美利奴多用围巾","mat":"100%美利奴","why":"可当围巾/头套/发带，户外通勤两用","scene":"徒步、旅行","price":"中","tips":"一物多用旅行减负。机可洗选「机可洗处理」款","season":"春秋冬","tag":"户外"},{"grp":"袖套","name":"防晒袖套","mat":"锦纶凉感+UPF50+","why":"开车骑行护臂，比反复涂防晒省事","scene":"夏季驾驶、骑行、钓鱼","price":"低","tips":"凉感认 Q-max≥0.15。指洞款防滑落","season":"夏季","tag":"防晒"},{"grp":"手套","name":"Thinsulate 防寒手套","mat":"新雪丽（T棉）填充 40~80g+防风面","why":"薄而暖，城市通勤主力手套","scene":"冬季通勤","price":"中","tips":"看填充克重。触屏款认指尖导电纱","season":"冬季","tag":"通勤"},{"grp":"手套","name":"触屏美利奴手套","mat":"95%美利奴+5%导电纱（指尖）","why":"滑手机不冻手，薄款四季过渡","scene":"日常、徒步","price":"中","tips":"十指触屏优于两指。作内胆配防水壳手套","season":"秋冬","tag":"日常"},{"grp":"手套","name":"防风软壳手套","mat":"软壳面+抓绒里+掌部PU","why":"行进防风透气，握杖不打滑","scene":"秋冬徒步","price":"中","tips":"湿雪暴雨天换防水硬壳手套","season":"秋冬","tag":"徒步"},{"grp":"腰带","name":"弹力编织腰带","mat":"锦纶/涤弹力织带+合金扣","why":"久坐不勒，弹性跟随腹围变化","scene":"通勤、旅行","price":"低中","tips":"过安检选无金属扣或塑料扣款","season":"四季","tag":"通勤"},{"grp":"背包","name":"重装登山包","mat":"锦纶/涤+底部 Cordura+钢架/框架背负","why":"35L+ 多日重装，背负系统比面料更决定体验","scene":"露营徒步多日","price":"高","tips":"腰带承重约 80% 原则：先试腰带贴合再谈容量","season":"春秋冬","tag":"重装"},{"grp":"背包","name":"城市轻量包","mat":"涤纶 420D+防水涂层","why":"通勤电脑包防泼水，轻便日常","scene":"通勤、短途","price":"低中","tips":"拉链认 YKK。电脑仓独立缓冲","season":"四季","tag":"通勤"},{"grp":"护膝护踝","name":"针织运动护膝","mat":"锦纶+氨纶+硅胶环","why":"髌骨固定缓震，下山保护膝盖","scene":"徒步下山、球类","price":"中","tips":"登山惯例：下山戴上山脱（上山绑紧影响发力）","season":"四季","tag":"下山"},{"grp":"护膝护踝","name":"护踝","mat":"锦纶织带+调节绑带","why":"有崴脚史必配，防复崴","scene":"越野、篮羽毛球","price":"中","tips":"绑带款支撑可调，优于固定套筒款","season":"四季","tag":"球类"},{"grp":"鞋垫","name":"支撑鞋垫","mat":"EVA/PU 底+足弓托板","why":"扁平足/足内翻矫正步态，换掉原厂纸垫立竿见影","scene":"长期站立、徒步","price":"中","tips":"按足弓类型选支撑/缓冲。先试半天再全天","season":"四季","tag":"久站"},{"grp":"鞋垫","name":"羊毛保暖鞋垫","mat":"羊毛毡+铝箔反射层","why":"脚底末梢保暖，寒区神器","scene":"寒区、滑雪、冬季通勤","price":"低中","tips":"厚垫要配大半码鞋","season":"冬季","tag":"寒区"},{"grp":"腰包/臂包","name":"跑步腰包","mat":"弹力氨纶织带+防水袋","why":"手机补给贴身不弹不晃","scene":"跑步、轻量徒步","price":"低中","tips":"手机贴身侧放最稳。水壶款配重平衡","season":"四季","tag":"跑步"},{"grp":"腰包/臂包","name":"臂包","mat":"锦纶氨纶弹力套","why":"夜跑放手机钥匙，屏幕可视","scene":"跑步、健身","price":"低","tips":"左右臂分装更平衡。大屏手机选加长款","season":"四季","tag":"夜跑"}],"labels":[{"item":"安全类别","std":"GB 18401-2023（强制）","mean":"A 类婴幼儿(≤36月)/B 类直接接触皮肤/C 类非直接接触。甲醛 A≤20/B≤75/C≤300mg/kg。pH A 4.0~7.5/B 4.0~8.5/C 4.0~9.0。可分解致癌芳香胺染料≤20mg/kg。新版（2023）新增 APEO 等环境激素限制","use":"贴身穿（内衣/T恤/床品/袜）至少 B 类。婴幼儿 A 类","trap":"C 类当内衣穿，合规但不合理。吊牌无安全类别即不合规，直接排除"},{"item":"儿童安全","std":"GB 31701-2015","mean":"儿童纺织品的附加要求（绳带、附件抗拉等）","use":"给娃买衣服认它","trap":"成人标准冒充儿童标准"},{"item":"纤维含量允差","std":"GB/T 29862-2013","mean":"每种纤维允差 5 个百分点。含量≤10% 时允差 3","use":"「95%棉」实测 90.5%~100% 都算合规","trap":"①微量高端纤维（≤5%）卖点差异极小，为它溢价不值 ②「棉型」「丝感」是化学纤维话术"},{"item":"羽绒服装","std":"GB/T 14272-2021","mean":"绒子含量≥50% 才能叫「羽绒服」（建议≥80%，顶配 95%）。填充物仅限白鹅/灰鹅/白鸭/灰鸭 4 种。「含绒量」旧词已废","use":"先看绒子含量，再看蓬松度，最后看充绒量","trap":"「羽绒棉/羽丝绒/羽丝棉」是化纤假羽绒。旧国标库存货保暖虚标"},{"item":"充绒量参考","std":"中国羽绒工业协会数据","mean":"轻薄款 40~90g。短款~130g。中等厚度~180g。北方户外 180g+。极寒再 +20~30%","use":"先按场景定克重区间，再在同克重内比 FP","trap":"只看充绒量不看蓬松度，容易被「86g 卖 2000 元」案例收割"},{"item":"蓬松度","std":"GB/T 14272-2021 附表 + CFDIA 分级","mean":"中国标蓬松高度(cm)×39.7≈美标 FP。常规 600~700FP，极寒 800FP+。分级 A 12.0cm(476FP)→AAAAA 20.0cm(794FP)","use":"FP 与充绒量交叉定位保暖档（详见「蓬松度对照」表）","trap":"美标 FP 未注明筒径的虚高。绒鸭绒 700FP≈1000FP 常规"},{"item":"蚕丝被","std":"GB/T 24252-2019","mean":"填充物桑/柞蚕丝≥50% 才叫蚕丝被。100% 才是纯蚕丝被，50~100% 为混合蚕丝被。优等/一等品须长/中长丝绵。桑蚕丝被优等/一等品须检测口≥70cm。不得增重处理","use":"①看丝绵长度标注 ②拉开检测口看内芯 ③燃烧法：烧头发味+脆灰即真丝","trap":"满缝绗缝被是短丝防查看套路。「夹心被」表层真丝内里化纤"},{"item":"接触凉感","std":"GB/T 35263-2017","mean":"Q-max≥0.15 J/(cm²·s) 才算「接触瞬间凉感」。服装分级 FZ/T 73067-2020：合格≥0.18/一等≥0.20/优等≥0.25。床品 FZ/T 62042-2020：AAA≥0.30","use":"夏装/凉感被看 Q-max 报告（含洗涤后数据更佳）","trap":"Q-max 非越高越好（接触凉≠持续凉）。「一穿即凉/越穿越凉」违反物理"},{"item":"吸湿速干","std":"GB/T 21655.1-2023 / GB/T 21655.2-2019","mean":".1 吸湿速干性能 Ⅰ/Ⅱ/Ⅲ 级（Ⅲ 优）。.2 动态水分传递法分级","use":"速干衣认「标准号+等级」双标注","trap":"只写「速干科技名」无国标标注即营销词"},{"item":"吸湿发热","std":"FZ/T 73036-2010","mean":"最高升温值≥4.0℃ 且 30min 平均升温值≥3.0℃","use":"发热内衣看是否执行此标准","trap":"「自发热」实为吸湿发热（减冷非凭空产热）。干燥地区/皮肤干者效果打折。婴幼儿/糖尿病等末梢不敏感者不建议"},{"item":"远红外","std":"GB/T 30127-2013","mean":"远红外发射率≥0.88 且 温升≥1.4℃","use":"「远红外保暖」认双指标报告","trap":"无报告的「能量石/量子」类是纯话术"},{"item":"防紫外线","std":"GB/T 18830-2009","mean":"UPF>40 且 T(UVA)AV<5% 才能称「防紫外线产品」。40<UPF≤50 标 UPF40+。UPF>50 标 UPF50+。皮肤衣另看 FZ/T 74007-2019（加透湿/重量要求）","use":"吊牌须有标准号+UPF 值。深色密织防晒更强","trap":"无标注的「防晒衣」可能只是普通薄外套。频繁洗涤/拉伸/潮湿会衰减"},{"item":"保暖内衣","std":"FZ/T 73022-2019（针织）/ FZ/T 73016-2020（絮片）","mean":"保温率≥30%、透气率≥180mm/s 等","use":"作为发热标准的补充：保温率+透气双看","trap":"保温率高但透气差，闷汗后更冷"},{"item":"支数 S","std":"纺织常识","mean":"1g 纱线的米数换算（英支）：S 越大纱越细","use":"棉 40S 日常、60S 顺滑、80S+ 高档。毛料看 Super 支数","trap":"支数高则细滑但脆弱。床品「120 支」虚标重灾区"},{"item":"丹尼 D / T 数 / GSM","std":"纺织常识","mean":"D=9000m 纤维克重（越粗越壮：20D 轻薄~1000D 军规）。T 指经纬密度（190T~420T，同材质高 T 更密更轻）。GSM 即克重 g/m²","use":"冲锋衣面料看 D。羽绒面料看 T。T恤卫衣看 GSM（180~220 T恤 / 320~450 卫衣）","trap":"不同材质间 D 不可直接比。「高 T」用粗纱堆数也有假"},{"item":"姆米（真丝）","std":"丝绸行业","mean":"1 姆米(momme)≈4.31 g/m²","use":"真丝床品 16~22 姆米，19/22 耐用平衡。围巾 8~16","trap":"不标姆米的「100%桑蚕丝」床品，意在遮重量"},{"item":"起球等级","std":"GB/T 4802 系列","mean":"1~5 级（5 最好）。≥4 级优秀","use":"羊毛羊绒类看报告。贴身高频摩擦衣物重点看","trap":"羊绒起球正常（短纤浮毛），2~3 级过一季会改善。化纤「不起球」常以牺牲手感为代价"},{"item":"色牢度","std":"GB 18401-2023 附表","mean":"1~5 级（5 最好）。耐水/耐汗渍≥3 级强制，≥4 级佳","use":"深色新衣先单独洗。牛仔裤掉色看是否为原色丹宁工艺","trap":"色牢度差≠「原色高级」，贴身穿会沾染皮肤"},{"item":"洗护符号","std":"GB/T 8685","mean":"5 类：水洗/漂白/干燥/熨烫/专业维护。划叉是禁止。点数表温度档","use":"洗涤前 30 秒看标：水温/能否烘干/熨烫温度","trap":"带膜冲锋衣禁柔顺剂（堵膜）。羊毛「平铺晾」挂晾易变形。看错符号洗坏的售后不认"}],"traps":[{"trap":"假羽绒「羽绒棉/羽丝绒」","pitch":"「比羽绒便宜还保暖，科技新填充」","spot":"新国标（GB/T 14272-2021）只认白鹅/灰鹅/白鸭/灰鸭四种填充物，绒子含量≥50% 才叫羽绒服","advice":"填充物写「羽绒棉/羽丝绒/丝棉」的，直接放回货架"},{"trap":"概念添加「石墨烯/纳米金」","pitch":"「黑科技发热、持久抗菌」","spot":"真石墨烯每克约千元、难以量产。百元产品不可能含有效添加量","advice":"远红外只认 GB/T 30127（发射率≥0.88＋温升≥1.4℃），没有标准号即话术"},{"trap":"乱标「天丝/莫代尔」","pitch":"「天丝面料四件套」泛滥","spot":"TENCEL™/Modal 是兰精注册商标，无授权只能标「莱赛尔纤维/莫代尔纤维」","advice":"为「天丝」溢价买单前，认吊牌 TENCEL™ 字样与授权"},{"trap":"支数虚标","pitch":"「120 支/160 支高端床品」低价","spot":"高支必配高价格与高密手感。60 支以上虚标重灾区","advice":"60S+ 索要检测报告。手感粗糙的「高支」必假"},{"trap":"鸭绒充鹅绒","pitch":"「95 白鹅绒」价格却像鸭绒","spot":"鹅绒原料克价约为鸭绒 1.5~2 倍，大幅低价必有诈。气味上鹅绒更淡","advice":"看第三方检测报告（绒种+绒子含量+蓬松度三件套）"},{"trap":"短丝充长丝（蚕丝被）","pitch":"「100%桑蚕丝」满缝绗缝","spot":"GB/T 24252-2019：优等/一等品必须长丝绵/中长丝绵。检测口≥70cm","advice":"整张被缝死打不开的，防的就是你看丝绵长度，谨慎买"},{"trap":"「100%羊绒」超低价","pitch":"「工厂尾单、断码清仓」","spot":"羊绒原料克价即高，成品上衣 500 元以下基本非纯绒。短纤浮毛起球正常","advice":"认 GB/T 吊牌＋合理克价。图便宜买「绵羊毛」不如明确买混纺"},{"trap":"「大牌原单尾货」","pitch":"「专柜同厂剪标出货」","spot":"正规大牌尾货极少且剪标处理，电商海量「原单」多为高仿","advice":"按吊牌洗标工艺细节验真。超低价大牌仿品率极高"}],"quiz":[{"hook":"全球产量最大的纤维，有个致命弱点","body":"棉吸汗亲肤还「湿了更结实」（湿强反超干强），但回潮率 8.5% 意味着：吸的汗不往外走，湿了贴身发冷、干得慢。运动场选速干，日常居家棉才舒服。","tag":"棉","anchor":"f0","tab":"mat","rarity":"R"},{"hook":"湿冷的冬天，为什么穿它反而更暖？","body":"羊毛回潮率 15%~16%，吸收水汽时会释放热量（吸湿放热）。所以湿冷环境里羊毛絮片体感反而暖，这是棉和涤纶都做不到的物理外挂。","tag":"羊毛","anchor":"f3","tab":"mat","rarity":"R"},{"hook":"你以为的「天丝」，其实是木头做的","body":"「天丝」是兰精公司的注册商标，真身叫莱赛尔（Lyocell）：桉树木浆溶解纺丝，闭环工艺回收 99% 溶剂。它不是蚕丝也不是合成纤维，成分标应写「莱赛尔」。","tag":"莱赛尔","anchor":"f11","tab":"mat","rarity":"R"},{"hook":"莱卡不是一种面料","body":"吊牌写「莱卡」的是品牌名，材质学名叫氨纶（Spandex）。含量 5% 就能明显改变穿着感，但 3% 以下弹性感知弱。泳衣认耐氯型号，普通氨纶泡泳池容易松。","tag":"氨纶","anchor":"f19","tab":"mat","rarity":"R"},{"hook":"航天员的调温技术，现在穿在你身上","body":"Outlast 相变调温材料的微胶囊技术出身航天项目：温度升高吸热、下降放热，缓冲忽冷忽热。适合通勤进出室内外、滑雪进出缆车，持续大运动时优势不明显。","tag":"Outlast","anchor":"t20","tab":"top","rarity":"R"},{"hook":"德国人的保暖黑科技，成分标上写的却是腈纶","body":"「德绒」是 Dralon 系超细异形腈纶的统称，靠蓬松锁空气+吸湿微发热。它不是单一品牌货，纯腈纶静电大，认准德绒+棉/莫代尔混纺配方才好穿。","tag":"德绒","anchor":"t19","tab":"top","rarity":"R"},{"hook":"买衣服先看这行小字，A/B/C 差别大到离谱","body":"GB 18401-2023 把纺织品分三类：A 类婴幼儿、B 类直接接触皮肤、C 类非直接接触。C 类当内衣穿不违规但不合理，吊牌连安全类别都没标的直接放下。","tag":"安全类别","anchor":"l0","tab":"trap","rarity":"R"},{"hook":"80 支衬衫比 60 支高级？贵的不只是手感","body":"支数越高纱线越细、布面越顺滑，但也越娇贵：80S 以上建议手洗，60S 起才有明显丝滑感。日常耐造选 40~60S，高支是享受品不是耐用品。","tag":"支数","anchor":"sec-qc","tab":"quilt","rarity":"R"},{"hook":"每克上千元的黑科技，为什么 99 元的T恤也敢说有？","body":"真石墨烯贵到难以量产，市面「石墨烯发热内衣」多为石墨烯改性涤纶混纺，含量极低。吸湿发热的本质是纤维吸湿放热，别为「石墨烯」三个字多花钱。","tag":"石墨烯","anchor":"t21","tab":"top","rarity":"SR"},{"hook":"白鸭绒比灰鸭绒暖？有色偏见骗了多少年","body":"保暖看蓬松度和绒子含量，不看颜色。新国标 GB/T 14272-2021 根本不分白灰，同蓬松度下白鸭绒与灰鸭绒的差异远小于价格差。白绒贵只因产量和观感。","tag":"鸭绒","anchor":"g-down","tab":"top","rarity":"SR"},{"hook":"纺织界的「大麻」，其实早就洗白了","body":"汉麻的 THC 含量低于 0.3%，没有致幻性，是正经纺织原料：吸湿放湿快、自带抑菌性。亚麻、苎麻、汉麻各有性格，苎麻纯纺贴身刺痒，混纺才舒服。","tag":"麻","anchor":"f1","tab":"mat","rarity":"SR"},{"hook":"西装里料摸起来像丝绸？多半不是丝","body":"铜氨纤维能拉到 1.4dtex 的极细度，垂坠顺滑如真丝，人称「里料之王」。里料摸到铜氨是档次信号，「宾霸」是旭化成的品牌名。它怕水洗娇气，别当外层耐磨料。","tag":"铜氨纤维","anchor":"f12","tab":"mat","rarity":"SR"},{"hook":"100% 羊绒 99 元？羊绒的身价藏在细度里","body":"羊绒细度约 14~16μm，一只山羊一年产量只够一件毛衣，这是价格的基本盘。超低价「羊绒」要么混纺要么假货，成分标按 GB/T 29862 允差 5 个百分点内才合规。","tag":"羊绒","anchor":"f4","tab":"mat","rarity":"SR"},{"hook":"吊牌上没有这行字，「发热内衣」就是话术","body":"吸湿发热真标准是 FZ/T 73036-2010：最高升温≥4.0℃ 且 30 分钟平均≥3.0℃ 才算数。发热本质是吸湿放热，潮湿环境才明显，干燥地区效果打折。","tag":"发热内衣","anchor":"l9","tab":"trap","rarity":"SR"},{"hook":"羽绒服的真身价，藏在吊牌没写的数字里","body":"同样说「90 绒」，蓬松度可以差出一整个档次。中国标蓬松高度(cm)×39.7≈美标 FP，600~700 主流、800+ 极寒。只标绒子含量不标蓬松度的，多问一句。","tag":"蓬松度","anchor":"sec-qf","tab":"quilt","rarity":"SR"},{"hook":"冲锋衣也开始「戒氟」了","body":"传统含氟防水剂（PFC）难降解、永久残留污染环境。无氟 DWR 已成主流，Gore-Tex 从 2022 秋冬起用 PFC-free 的 ePE 新膜逐步替代经典 ePTFE。防泼水性能会略降，但环保合规一步到位。","tag":"ePE 新膜","anchor":"t5","tab":"top","rarity":"SR"},{"hook":"薄如纸却比厚棉暖？3M 靠细节度赢的","body":"Thinsulate 的超细纤维直径只有普通涤纶填棉的几分之一，同重量下锁住的静止空气更多。G 型 200g/m² 档克罗值 3.3，保暖不输高端 P 棉，鞋帽手套位几乎无敌。","tag":"Thinsulate","anchor":"g-thins","tab":"top","rarity":"SR"},{"hook":"用玉米喂出来的弹性，氨纶的饭碗保得住吗","body":"Sorona（PTT）纤维 37% 原料来自玉米糖，弹性持久且耐氯耐高温，正好补上氨纶「怕氯怕热」的两个痛点。弹力裤成分标见 PTT/Sorona 就是无氨纶方案。","tag":"索罗娜","anchor":"f22","tab":"mat","rarity":"SR"},{"hook":"你买的「竹纤维」，成分标上其实不让这么写","body":"规范写法是「粘胶纤维（竹浆）」：竹子确实在，但经历了粘胶法纺丝。凉感看 GB/T 35263 报告，「天然抗菌」宣称要看检测报告，别为话术加钱。","tag":"竹浆纤维","anchor":"f14","tab":"mat","rarity":"SR"},{"hook":"防晒衣的 UPF50+，到底防住了什么？","body":"UPF 是紫外线防护系数：50+ 表示只有 1/50 的紫外线能透过。国标 GB/T 18830-2009 要求 UPF>40 且 UVA 透过率<5% 才能标「防紫外线产品」。洗多了会衰减，密织才是根本。","tag":"防紫外线","anchor":"l11","tab":"trap","rarity":"SR"},{"hook":"全球最贵的羽绒，蓬松度却只有 700","body":"绒鸭绒实测 700~800FP，数字不算顶配，但绒丝自带天然小钩、互相粘结成团，保暖性能远超同数值普通羽绒，还天然抗钻绒。代价是一两件天价单品。","tag":"绒鸭绒","anchor":"g-down","tab":"top","rarity":"SSR"},{"hook":"能浮在水上的纤维，为什么很少出现在T恤里？","body":"丙纶密度 0.91 是唯一浮水的纺织纤维，零吸湿、导汗速干第一。短板是染色难、不耐晒，纯纺少见。但丙纶+涤纶混纺的单向导湿T恤是山系户外的冷门神料：内层疏水把汗导到外层蒸发，出汗不湿身。认准户外专业品牌。","tag":"丙纶","anchor":"f21","tab":"mat","rarity":"SSR"},{"hook":"大豆能穿，牛奶也能穿？还真有","body":"大豆蛋白纤维手感软糯如羊绒（人称人造羊绒），牛奶蛋白纤维含酪蛋白。听着像黑科技，实际通病是起球和强度有限，大豆被多为大豆+涤纶混充，认比例别认名词。","tag":"大豆蛋白纤维","anchor":"f15","tab":"mat","rarity":"SSR"},{"hook":"「一穿即凉、越穿越凉」，违反物理的营销话术","body":"Q-max 只测接触瞬间的凉感，凉≠持续凉。凉感助剂涂层洗几次就衰减，床品认 FZ/T 62042-2020 的「洗后也达标」数据，服装认 FZ/T 73067-2020 分级。","tag":"凉感","anchor":"l7","tab":"trap","rarity":"SSR"},{"hook":"羊绒衫起球，不代表你买了假货","body":"羊绒短纤浮毛起球是正常现象，2~3 级穿过一季会改善。反而化纤「永不起球」常以牺牲手感为代价。羊毛羊绒看 GB/T 4802 起球等级报告，≥4 级算优秀。","tag":"起球","anchor":"l16","tab":"trap","rarity":"SSR"},{"hook":"你每次洗抓绒，都在往海里送微塑料？","body":"聚酯抓绒每次机洗会脱落微纤维入水。Polartec Power Air 把保暖纤维关进立体网格笼里，微纤维排放比传统抓绒降 80%+（官方数据），顺便解决了 Direct 版易勾丝的痛点。","tag":"Power Air","anchor":"a1","tab":"top","rarity":"SSR"},{"hook":"安哥拉山羊的毛，为什么叫「马海毛」？","body":"Mohair 音译「马海毛」，跟马没关系，是安哥拉山羊毛：光泽华丽、蓬松弹性大、不易毡缩。幼年山羊的 Kid Mohair 最细软不扎，市面「马海毛感」毛衣多为 10%~30% 含量。","tag":"马海毛","anchor":"f7","tab":"mat","rarity":"SSR"}]};
+
+/* ---------- 小工具 ---------- */
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = s => {
+  let t = String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  /* 2026-11-03 TA 文案规范：①「」→加粗强调 ②商标右上角统一标注（确证注册态才标：®/™） */
+  t = t.replace(/「/g, "<b>").replace(/」/g, "</b>");
+  for (const [nm, sym] of BRANDS_TM)
+    t = t.replace(new RegExp(nm.replace(/[.*+?^${}()|[\]\\]/g, "\\\\$&") + "(?:®|™)?", "g"), nm + "<sup>" + sym + "</sup>");
+  return t;
+};
+/* ®=已注册商标；™=官方现行标识。公司名（3M/INVISTA/东丽/旭化成）与 Polartec 子系列（Power Grid/Wind Pro/Windbloc/Delta 等）不标；GTX 等缩写不标 */
+const BRANDS_TM = [
+  ["Gore-Tex","®"],["Polartec","®"],["PrimaLoft","®"],["Primaloft","®"],["Thinsulate","™"],
+  ["Pertex","®"],["Schoeller","®"],["NanoSphere","®"],["Coolmax","®"],["COOLMAX","®"],
+  ["Patagonia","®"],["The North Face","®"],
+  ["Sorona","®"],["TENCEL","™"],["Modal","®"],["HEATTECH","®"],["Thermolite","®"],
+  ["THERMOLITE","®"],["Cordura","®"],["CORDURA","®"],["eVent","®"],["Infinium","™"],
+  ["Vibram","®"],["Megagrip","®"],["Dermizax","®"],["Sympatex","®"],["G-Loft","®"],
+  ["LYCRA","®"],["KUIU","®"],["天丝","™"],["莱卡","®"],["宾霸","®"]
+];
+const segs = v => Array.from({length:5}, (_,i) => `<i class="${i < v ? "on" : ""}"></i>`).join("");
+const rate = (label, v) => `<div class="rate"><span>${esc(label)}</span><div class="segs">${segs(v)}</div></div>`;
+const kv = (label, text, warn) => text && text !== "—" ?
+  `<div class="kv${warn ? " warn" : ""}"><b>${esc(label)}</b><span>${esc(text)}</span></div>` : "";
+const GROUP_CLS = {"天然·植物":"g-plant","天然·动物":"g-animal","天然·其他":"g-other","再生·纤维素":"g-regen","再生·蛋白":"g-regen","合成":"g-tech"};
+const RCOLORS = ["#8A5A3B","#7C93A6","#C9A87C","#6E8B5E","#B08968"];
+
+const state = {tab:"mat", group:"全部", q:"", open:{}, quiz:{drawn:null, flipped:false}};
+function quizGot(){ try { const a = JSON.parse(localStorage.getItem("fabric_quiz") || "[]"); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+function saveGot(a){ try { localStorage.setItem("fabric_quiz", JSON.stringify(a)); } catch(e){} }
+function quizBanner(){
+  const got = quizGot();
+  const n = DATA.quiz.length;
+  const all = got.length >= n;
+  let inner;
+  if (state.quiz.drawn === null){
+    inner = `<div class="qhead"><b>知识卡池</b><span class="qcnt">已收集 ${got.length} / ${n}${all ? " · 已集齐" : ""}</span></div>
+      <button data-act="draw" class="qbtn">${all ? "重抽一张回味" : "抽一张"}</button>`;
+  } else {
+    const c = DATA.quiz[state.quiz.drawn];
+    inner = state.quiz.flipped ?
+      `<div class="qhead"><b class="qbadge q${c.rarity}">${c.rarity}</b><span class="qcnt">已收集 ${got.length} / ${n}${all ? " · 已集齐" : ""}</span></div>
+       <div class="qhook">${esc(c.hook)}</div>
+       <div class="qbody">${esc(c.body)}</div>
+       <div class="qrow"><button data-act="qgoto" data-t="${c.tab}" data-a="${c.anchor || ""}" class="qbtn2">去原库看「${esc(c.tag)}」</button><button data-act="draw" class="qbtn">再抽一张</button></div>` :
+      `<div class="qhead"><b class="qbadge q${c.rarity}">${c.rarity}</b><span class="qcnt">已收集 ${got.length} / ${n}</span></div>
+       <div class="qhook">${esc(c.hook)}</div>
+       <div class="qrow"><button data-act="flip" class="qbtn">翻面看真相</button></div>`;
+  }
+  return `<div class="qwrap" id="quizbox">${inner}</div>`;
+}
+const TABS = [["mat","材质表"],["top","上装"],["bot","下装"],["shoe","鞋袜"],["quilt","被子"],["acc","配饰"],["trap","避坑指南"]];
+
+function card(id, headHtml, ratesHtml, bodyHtml, badgesHtml, extraClass){
+  const open = state.open[id];
+  return `<section class="card${open ? " open" : ""}${extraClass ? " " + extraClass : ""}">
+    <button class="chead" data-act="expand" data-id="${id}" aria-expanded="${!!open}">
+      <div class="ttl">${headHtml}</div>
+      ${badgesHtml ? `<div class="badges">${badgesHtml}</div>` : ""}
+      <span class="arrow">▸</span>
+    </button>
+    ${ratesHtml ? `<div class="rates">${ratesHtml}</div>` : ""}
+    <div class="body" ${open ? "" : "hidden"}>${bodyHtml}</div>
+  </section>`;
+}
+function grpBadge(t){
+  return t.group ? `<b class="gb ${GROUP_CLS[t.group] || "g-tech"}">${esc(t.group)}</b>` : "";
+}
+function priceBadge(p){
+  return p && p !== "—" ? `<b class="pb">${esc(p)}</b>` : "";
+}
+function sec(id, title, sub){
+  return `<div class="sec" id="${id}">${esc(title)} <small>${esc(sub || "")}</small><div class="webbing"></div></div>`;
+}
+function anchorChips(items){
+  return `<div class="chips">` +
+    items.map(it => `<button data-act="anchor" data-to="${it[1]}">${esc(it[0])}</button>`).join("") + `</div>`;
+}
+
+/* ---------- Tab1 材质表 ---------- */
+function blendBar(b){
+  let m = (b.ratio.match(/\d+(?:\/\d+)+/) || [])[0];
+  let parts = m ? m.split("/").map(Number) : [];
+  if (!(parts.length >= 2 && parts.every(n => n > 0) && parts.reduce((a,x) => a+x, 0) === 100)) {
+    const sep = b.ratio.includes("/") ? "/" : "＋";
+    const toks = b.ratio.split(sep).map(s => {
+      const r = s.match(/(\d+(?:\.\d+)?)\s*~\s*(\d+(?:\.\d+)?)/);
+      if (r) return (Number(r[1]) + Number(r[2])) / 2;
+      const d = s.match(/(\d+(?:\.\d+)?)/);
+      return d ? Number(d[1]) : 0;
+    });
+    if (toks.length >= 2 && toks.every(n => n > 0)) {
+      const sum = toks.reduce((a,x) => a+x, 0);
+      parts = toks.map(n => Math.round(n / sum * 100));
+      parts[0] += 100 - parts.reduce((a,x) => a+x, 0);
+    } else parts = [];
+  }
+  if (parts.length < 2) return "";
+  const comps = b.name.split("＋").map(s => s.split("（")[0]);
+  const seg = parts.map((p,i) =>
+    `<i style="width:${p}%;background:${RCOLORS[i % RCOLORS.length]}"></i>`).join("");
+  const leg = parts.map((p,i) =>
+    `<em><i style="background:${RCOLORS[i % RCOLORS.length]}"></i>${esc(comps[Math.min(i, comps.length-1)])} ${p}%</em>`).join("");
+  return `<div class="rbar">${seg}</div><div class="rleg">${leg}</div>`;
+}
+function blendCard(b, i){
+  return card("b" + i,
+    `<div class="nm">${esc(b.name)}</div><span class="al">${esc(b.ratio)}</span>`, "",
+    blendBar(b) + kv("属性贡献", b.give) + kv("混纺逻辑", b.logic)
+    + kv("典型单品", b.apps) + kv("选购要点", b.tips, true),
+    "");
+}
+function renderMat(){
+  const q = state.q.trim().toLowerCase();
+  const chips = ["全部","天然·植物","天然·动物","再生","合成","混纺"]
+    .map(c => `<button data-act="gchip" data-g="${c}" class="${state.group===c?"on":""}">${c}</button>`).join("");
+  let html = quizBanner() + `<div class="tools"><div class="search"><input id="q" type="search" placeholder="搜索：名称 / 别名 / 应用（如 锦纶、睡袋）" value="${esc(state.q)}" autocomplete="off"></div></div>
+    <div class="chips">${chips}</div>`;
+  const showBlends = state.group === "混纺" || state.group === "全部";
+  const showFibers = state.group !== "混纺";
+  if (showFibers){
+    let list = DATA.fibers.filter(f =>
+      state.group === "全部" ? true :
+      state.group === "再生" ? f.group.startsWith("再生") :
+      f.group === state.group);
+    if (q) list = list.filter(f =>
+      [f.name,f.alias,f.apps,f.pros,f.cons].join(" ").toLowerCase().includes(q));
+    const cards = list.map(f => {
+      const id = "f" + DATA.fibers.indexOf(f);
+      return card(id,
+        `<div class="nm">${esc(f.name)}</div><span class="al">${esc(f.alias)}</span>`,
+        [rate("吸湿透气",f.a), rate("保暖",f.w), rate("速干",f.d),
+         rate("耐磨",f.m), rate("弹性",f.s), rate("抗皱",f.k), rate("防静电",f.e)].join(""),
+        kv("回潮率", f.regain + "%")
+        + kv("优点", f.pros) + kv("缺点", f.cons, true)
+        + kv("典型应用", f.apps) + kv("洗护", f.wash)
+        + kv("避坑", f.tips, true)
+        + (f.e <= 2 ? kv("静电提醒", "该纤维易积累静电，干燥季节贴身慎选或选混纺", true) : ""),
+        grpBadge(f) + priceBadge(f.price));
+    }).join("");
+    html += `<div class="sec">基本纤维与材质 <small>天然、再生与化学合成纤维</small></div>` + (cards || `<div class="note">没有匹配「${esc(state.q)}」的纤维，换个词试试</div>`);
+  }
+  if (showBlends){
+    const EXAMPLES = ["棉＋氨纶","棉＋涤（CVC）","羊毛＋涤","麻＋棉","Sorona＋涤"];
+    let bl = DATA.blends.filter(b => EXAMPLES.includes(b.name));
+    if (q) bl = bl.filter(b => [b.name,b.ratio,b.apps,b.logic].join(" ").toLowerCase().includes(q));
+    html += `<div class="sec">混纺 <small>取长补短</small></div>`
+      + `<div class="note"><div class="nr"><b>什么是混纺</b>：两种以上纤维按比例混成纱线，性能互补、成本与体感取长补短：棉怕皱加涤纶、羊毛不耐磨加锦纶、德绒易静电加棉莫代尔。</div><div class="nr"><b>优势</b>：单一纤维的短板由搭档补齐，价格与性能可按配比调档。</div><div class="nr"><b>场景</b>：贴身衣物、运动户外、正装床品的主流。</div><div class="nr"><b>看成分标</b>：按含量降序排列，排第一的才是面料主体，微量成分（≤5%）多为卖点。服装各板块已按单品列出具体配比，这里只举几个例子。</div></div>`
+      + bl.map((b,i) => blendCard(b, DATA.blends.indexOf(b))).join("");
+  }
+  return html;
+}
+
+/* ---------- Tab2 上装（三层） ---------- */
+function techCard(t){
+  const id = "t" + DATA.tech.indexOf(t);
+  return card(id,
+    `<div class="nm">${esc(t.brand)}</div><span class="al">${esc(t.cat)}</span>`, "",
+    kv("核心指标", t.spec) + kv("优点", t.pros)
+    + kv("局限", t.cons, true) + kv("典型应用", t.apps),
+    priceBadge(t.price));
+}
+/* 贴身层统一单品卡：名称 + 成分·功能 + 价位/季节 */
+function seasonBadge(s){
+  return s ? `<b class="sb2">${esc(s)}</b>` : "";
+}
+function tagBadge(t){
+  return t ? `<b class="lb">${esc(t)}</b>` : "";
+}
+function topItemCard(t, i){
+  return card("ti" + i,
+    `<div class="nm">${esc(t.name)}</div><span class="al">${esc(t.mix)} · ${esc(t.fn)}</span>`, "",
+    kv("详情", t.desc),
+    seasonBadge(t.season) + tagBadge(t.tag) + priceBadge(t.price));
+}
+/* 品牌/技术组卡：收敛多张同类卡，折叠态默认显示代表款评分，展开内部逐款对比 */
+function groupCard(g){
+  return card(g.id,
+    `<div class="nm">${esc(g.brand)}</div><span class="al">${esc(g.cat)} · ${g.items.length} 款 · ${esc(g.pos)}</span>`,
+    g.rates || "",
+    g.inner,
+    priceBadge(g.price),
+    "selv");
+}
+function flInner(x){
+  return `<div class="gi"><div class="gih"><b>${esc(x.series)}</b></div><span class="gis">${esc(x.grams)}</span>
+    <div class="gir">${[rate("保暖",x.w), rate("透气",x.b), rate("弹性",x.s), rate("防风",x.wind)].join("")}</div>
+    <div class="git">${esc(x.tips)}</div></div>`;
+}
+function insInner(x){
+  return `<div class="gi"><div class="gih"><b>${esc(x.brand)}</b></div><span class="gis">${esc(x.fiber)} · ${esc(x.grams)}</span>
+    <div class="gir">${[rate("保暖(同重)",x.warm), rate("湿态保暖",x.wet), rate("压缩回弹",x.compress),
+     rate("耐洗耐用",x.washdur), rate("手感蓬松",x.feel)].join("")}</div>
+    <div class="git">${esc(x.tips)}</div></div>`;
+}
+function techInner(t){
+  return `<div class="gi"><div class="gih"><b>${esc(t.brand)}</b><span>${esc(t.cat)}</span></div>
+    <div class="gtk">${kv("核心指标", t.spec) + kv("优点", t.pros) + kv("局限", t.cons, true) + kv("应用", t.apps)}</div></div>`;
+}
+function renderTop(){
+  const insCard = x => card("i" + DATA.insulation.indexOf(x),
+    `<div class="nm">${esc(x.brand)}</div><span class="al">${esc(x.cat)}</span>`,
+    [rate("保暖(同重)",x.warm), rate("湿态保暖",x.wet), rate("压缩回弹",x.compress),
+     rate("耐洗耐用",x.washdur), rate("手感蓬松",x.feel)].join(""),
+    kv("纤维特征", x.fiber) + kv("克重档", x.grams + " g/m²")
+    + kv("典型应用", x.apps) + kv("选购要点", x.tips, true),
+    priceBadge(x.price));
+  const activeCard = x => card("a" + DATA.active.indexOf(x),
+    `<div class="nm">${esc(x.brand)}</div><span class="al">${esc(x.cat)}</span>`,
+    [rate("保暖",x.w), rate("透气",x.b), rate("弹性",x.s), rate("防风",x.wind)].join(""),
+    kv("克重档", x.grams) + kv("典型应用", x.apps) + kv("洗护注意", x.care) + kv("选购要点", x.tips, true),
+    priceBadge(x.price));
+  const flAll = DATA.fleece.filter(x => x.series !== "抓绒通用提醒");
+  const flPol = flAll.filter(x => x.brand.includes("Polartec"));
+  const flHome = flAll.filter(x => !x.brand.includes("Polartec"));
+  const flRep = s => { const x = flAll.find(f => f.series === s);
+    return x ? [rate("保暖",x.w), rate("透气",x.b), rate("弹性",x.s), rate("防风",x.wind)].join("") : ""; };
+  const insRep = b => { const x = DATA.insulation.find(f => f.brand.startsWith(b));
+    return x ? [rate("保暖(同重)",x.warm), rate("湿态保暖",x.wet), rate("压缩回弹",x.compress),
+      rate("耐洗耐用",x.washdur), rate("手感蓬松",x.feel)].join("") : ""; };
+  const insPL = DATA.insulation.filter(x => x.brand.startsWith("PrimaLoft"));
+  const insDown = DATA.insulation.filter(x => /羽绒|绒鸭绒/.test(x.brand));
+  const insThins = DATA.insulation.filter(x => x.brand.startsWith("3M Thinsulate"));
+  const insSingle = DATA.insulation.filter(x => !x.brand.startsWith("PrimaLoft") && !/羽绒|绒鸭绒/.test(x.brand)
+    && !x.brand.startsWith("3M Thinsulate"));
+  const byLayer = l => DATA.tech.filter(t => t.layer === l);
+  const tx = byLayer("防护");
+  const txGore = tx.filter(t => t.brand.startsWith("Gore-Tex"));
+  const txPertex = tx.filter(t => t.brand.startsWith("Pertex"));
+  const txSingle = tx.filter(t => !t.brand.startsWith("Gore-Tex") && !t.brand.startsWith("Pertex"));
+  return `<div class="note"><b>三层系统</b>：贴身管排汗舒适，保暖管锁温，防护管挡风挡雨，逐层穿脱才是正解。</div>`
+    + anchorChips([["贴身层","sec-base"],["保暖层","sec-warm"],["动态保暖","sec-active"],["防护层","sec-shell"]])
+    + sec("sec-base", "贴身层", "舒适 / 发热 / 速干 · 直接接触皮肤的第一层")
+    + DATA.topitems.map((t,i) => topItemCard(t, i)).join("")
+    + sec("sec-warm", "保暖层", "抓绒 + 科技棉/羽绒填充（服装视角）")
+    + `<div class="note"><div class="nr"><b>换算</b>：新国标蓬松度(cm) × 39.7 ≈ 美标 FP。</div><div class="nr"><b>档位</b>：常规 600~700FP，极寒 800FP+。</div><div class="nr"><b>怕湿</b>：湿羽绒保暖骤降（&lt;30%），长期潮湿选科技棉。</div></div>`
+    + groupCard({id:"g-pol", brand:"POLARTEC 抓绒体系", cat:"摇粒绒 / 功能抓绒", pos:"抓绒标准制定者（1981 原型）", price:"中高", items:flPol, rates:flRep("Polartec Classic 200"), inner:flPol.map(flInner).join("")})
+    + groupCard({id:"g-home", brand:"国产 / 家居绒", cat:"摇粒绒 · 珊瑚绒 · 貂绒", pos:"性价比与家居场景", price:"低", items:flHome, rates:flRep("国产通用摇粒绒"), inner:flHome.map(flInner).join("")})
+    + groupCard({id:"g-pl", brand:"PrimaLoft（P 棉）", cat:"科技棉 · 超细微纤维", pos:"「羽绒替代品」标杆", price:"高", items:insPL, rates:insRep("PrimaLoft Gold（P棉·金标"), inner:insPL.map(insInner).join("")})
+    + groupCard({id:"g-down", brand:"羽绒填充", cat:"鹅绒 / 鸭绒 / 绒鸭绒", pos:"轻暖天花板，怕湿", price:"高", items:insDown, rates:insRep("羽绒·鸭绒"), inner:insDown.map(insInner).join("")})
+    + groupCard({id:"g-thins", brand:"3M 新雪丽（T 棉）", cat:"G 型 / KL 型 / C 型", pos:"薄而暖主线，鞋手套位无敌", price:"中", items:insThins, rates:insRep("3M Thinsulate G 型"), inner:insThins.map(insInner).join("")})
+    + insSingle.map(insCard).join("")
+    + byLayer("保暖").map(t => techCard(t)).join("")
+    + sec("sec-active", "动态保暖", "边走边穿的主动保暖")
+    + `<div class="note"><div class="nr"><b>主动保暖（Active Insulation）</b>：静止锁温、活动排汗散热，全程不用穿脱的中间层。</div><div class="nr"><b>怎么用</b>：行进/跑山/越野的「全天穿」方案，中间层不再停停穿穿。</div></div>`
+    + DATA.active.map(activeCard).join("")
+    + sec("sec-shell", "防护层", "防风防水 / 防晒 / 耐磨 · 壳类科技面料")
+    + groupCard({id:"g-gtx", brand:"Gore-Tex 家族", cat:"防水透湿膜", pos:"硬壳金字招牌（多档定位）", price:"中~高", items:txGore, inner:txGore.map(techInner).join("")})
+    + groupCard({id:"g-pertex", brand:"Pertex", cat:"超轻面料", pos:"UL 超轻壳 / 羽绒面料主力", price:"中", items:txPertex, inner:txPertex.map(techInner).join("")})
+    + txSingle.map(t => techCard(t)).join("");
+}
+
+/* ---------- Tab3 下装 ---------- */
+function pantCard(p){
+  return card("p" + DATA.pants.indexOf(p),
+    `<div class="nm">${esc(p.name)}</div><span class="al">${esc(p.mat)}</span>`, "",
+    kv("要点", p.why) + kv("适合场景", p.scene) + kv("避坑", p.tips, true),
+    seasonBadge(p.season) + tagBadge(p.tag) + priceBadge(p.price));
+}
+function renderBot(){
+  const groups = [["内裤","sec-uw"],["保暖裤","sec-tw"],["外裤","sec-ow"]];
+  return anchorChips(groups) + groups.map(([g, id]) => {
+    const rows = DATA.pants.filter(p => p.grp === g);
+    return sec(id, g, `${rows.length} 款`) + rows.map(p => pantCard(p)).join("");
+  }).join("");
+}
+
+/* ---------- Tab4 鞋袜（双视角） ---------- */
+function renderShoe(){
+  const sg = DATA.shoeguide.map(s => card("sg" + DATA.shoeguide.indexOf(s),
+    `<div class="nm">${esc(s.scene)}</div><span class="al">怎么挑</span>`, "",
+    kv("关键配置", s.combo) + kv("要点", s.why) + kv("建议", s.tips, true), "")).join("");
+  const sc = DATA.shoecat.map(c => card("sc" + DATA.shoecat.indexOf(c),
+    `<div class="nm">${esc(c.kind)}</div><span class="al">${esc(c.note)}</span>`, "",
+    `<table class="minitab">
+      <tr><th>鞋面</th><td>${esc(c.upper)}</td></tr>
+      <tr><th>防水</th><td>${esc(c.wp)}</td></tr>
+      <tr><th>中底</th><td>${esc(c.mid)}</td></tr>
+      <tr><th>大底</th><td>${esc(c.out)}</td></tr>
+    </table>` + kv("备注", c.note), "")).join("");
+  const sm = DATA.shoes.map(s => card("sh" + DATA.shoes.indexOf(s),
+    `<div class="nm">${esc(s.mat)}</div><span class="al">${esc(s.spec)}</span>`, "",
+    kv("优点", s.pros) + kv("局限", s.cons, true) + kv("代表", s.reps) + kv("选购要点", s.tips, true),
+    `<b class="lb">${esc(s.part)}</b>`)).join("");
+  const sock = DATA.socks.map(s => card("so" + DATA.socks.indexOf(s),
+    `<div class="nm">${esc(s.kind)}</div><span class="al">${esc(s.struct)}</span>`, "",
+    kv("关键参数", s.spec) + kv("场景", s.scene) + kv("避坑", s.tips, true),
+    seasonBadge(s.season) + tagBadge(s.tag) + priceBadge(s.price))).join("");
+  return anchorChips([["场景怎么挑","sec-sg"],["品类对照","sec-sc"],["鞋材参数","sec-sm"],["袜子","sec-sock"]])
+    + sec("sec-sg", "场景怎么挑", "先定场景，再谈配置")
+    + sg
+    + sec("sec-sc", "品类对照", "五类鞋 × 鞋面/防水/中底/大底 推荐组合")
+    + sc
+    + sec("sec-sm", "鞋材参数", "看懂参数再砍价")
+    + sm
+    + sec("sec-sock", "袜子", "鞋好还要袜对")
+    + sock;
+}
+
+/* ---------- Tab5 被子 ---------- */
+function renderQuilt(){
+  const qc = DATA.qcovers.map(c => card("qc" + DATA.qcovers.indexOf(c),
+    `<div class="nm">${esc(c.name)}</div><span class="al">${esc(c.spec)}</span>`, "",
+    kv("优点", c.pros) + kv("要点", c.tips, true),
+    seasonBadge(c.season) + tagBadge(c.tag) + priceBadge(c.price))).join("");
+  const qf = DATA.quilts.map(q => card("qf" + DATA.quilts.indexOf(q),
+    `<div class="nm">${esc(q.kind)}</div><span class="al">${esc(q.spec)}</span>`,
+    [rate("保暖",q.warm), rate("透气排湿",q.air), rate("贴身轻盈",q.hug)].join(""),
+    kv("洗护", q.care) + kv("适合", q.fit) + kv("避坑", q.tips, true),
+    priceBadge(q.price))).join("");
+  return anchorChips([["被套","sec-qc"],["填充物","sec-qf"]])
+    + sec("sec-qc", "被套", "直接贴脸的一层，别凑合")
+    + qc
+    + sec("sec-qf", "填充物", "被芯视角：保暖 / 透气排湿 / 贴身轻盈")
+    + qf;
+}
+
+/* ---------- Tab6 配饰 ---------- */
+function accCard(a){
+  return card("a" + DATA.acc.indexOf(a),
+    `<div class="nm">${esc(a.name)}</div><span class="al">${esc(a.mat)}</span>`, "",
+    kv("要点", a.why) + kv("适合场景", a.scene) + kv("避坑", a.tips, true),
+    seasonBadge(a.season) + tagBadge(a.tag) + priceBadge(a.price));
+}
+function renderAcc(){
+  const groups = [];
+  DATA.acc.forEach(a => { if (!groups.includes(a.grp)) groups.push(a.grp); });
+  return anchorChips(groups.map((g,i) => [g, "sec-acc-" + i]))
+    + groups.map((g,i) => {
+      const rows = DATA.acc.filter(a => a.grp === g);
+      return sec("sec-acc-" + i, g, `${rows.length} 款`) + rows.map(accCard).join("");
+    }).join("");
+}
+
+/* ---------- Tab7 避坑指南 ---------- */
+function renderTrap(){
+  const lbl = DATA.labels.map(l => card("l" + DATA.labels.indexOf(l),
+    `<div class="nm">${esc(l.item)}</div><span class="al">${esc(l.std)}</span>`, "",
+    kv("阈值·含义", l.mean) + kv("怎么用", l.use) + kv("避坑", l.trap, true), "")).join("");
+  const tr = DATA.traps.map(t => card("tr" + DATA.traps.indexOf(t),
+    `<div class="nm">${esc(t.trap)}</div><span class="al">${esc(t.pitch)}</span>`, "",
+    kv("识别法", t.spot) + kv("一句话建议", t.advice, true), "")).join("");
+  return anchorChips([["常见陷阱","sec-trap"],["国标速查","sec-lbl"]])
+    + sec("sec-trap", "常见陷阱", "营销话术 · 货不对板 · 以次充好")
+    + tr
+    + sec("sec-lbl", "国标速查", "吊牌怎么看：安全等级 / 成分 / 功能宣称")
+    + lbl;
+}
+
+/* ---------- 路由与渲染 ---------- */
+const RENDER = {mat:renderMat, top:renderTop, bot:renderBot, shoe:renderShoe,
+                quilt:renderQuilt, acc:renderAcc, trap:renderTrap};
+function render(){
+  $("#nav").innerHTML = TABS.map(([k, label]) =>
+    `<button data-act="tab" data-t="${k}" class="${state.tab===k?"on":""}" aria-label="${esc(label)}">${esc(label)}</button>`).join("");
+  $("#app").innerHTML = RENDER[state.tab]();
+  $("#foot").innerHTML = esc(DATA.meta.footer) + "<br>" + esc(DATA.meta.count_note);
+}
+document.addEventListener("click", e => {
+  const btn = e.target.closest("[data-act]");
+  if (!btn) return;
+  const act = btn.dataset.act;
+  if (act === "tab"){
+    state.tab = btn.dataset.t;
+    window.scrollTo(0, 0);
+    render();
+  } else if (act === "expand"){
+    const id = btn.dataset.id;
+    state.open[id] = !state.open[id];
+    const cardEl = btn.closest(".card");
+    cardEl.querySelector(".body").hidden = !state.open[id];
+    cardEl.classList.toggle("open", !!state.open[id]);
+    btn.setAttribute("aria-expanded", String(!!state.open[id]));
+  } else if (act === "gchip"){
+    state.group = btn.dataset.g;
+    render();
+  } else if (act === "draw"){
+    const got = quizGot();
+    const pool = DATA.quiz.map((c,i)=>i).filter(i => !got.includes(i));
+    const idx = pool.length ? pool[Math.floor(Math.random()*pool.length)] : Math.floor(Math.random()*DATA.quiz.length);
+    state.quiz = {drawn: idx, flipped: false};
+    if (!got.includes(idx)){ got.push(idx); saveGot(got); }
+    render();
+    const box = document.getElementById("quizbox");
+    if (box) box.scrollIntoView({block:"nearest", behavior:"smooth"});
+  } else if (act === "flip"){
+    state.quiz.flipped = true;
+    render();
+    const box = document.getElementById("quizbox");
+    if (box) box.scrollIntoView({block:"nearest", behavior:"smooth"});
+  } else if (act === "qgoto"){
+    state.tab = btn.dataset.t;
+    state.quiz = {drawn:null, flipped:false};
+    render();
+    const a = btn.dataset.a;
+    let el = a ? document.getElementById(a) : null;
+    if (!el && a) {
+      const h = document.querySelector('.card [data-id="' + a + '"]');
+      el = h ? h.closest(".card") : null;
+    }
+    if (el){
+      if (el.classList.contains("card") && !el.classList.contains("open")){
+        state.open[a] = true;
+        const body = el.querySelector(".body");
+        if (body) body.hidden = false;
+        el.classList.add("open");
+      }
+      const y = el.getBoundingClientRect().top + window.scrollY - 58;
+      if ("scrollBehavior" in document.documentElement.style) window.scrollTo({top: y, behavior:"smooth"});
+      else window.scrollTo(0, y);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  } else if (act === "anchor"){
+    const el = document.getElementById(btn.dataset.to);
+    if (el){
+      const y = el.getBoundingClientRect().top + window.scrollY - 58;
+      if ("scrollBehavior" in document.documentElement.style) window.scrollTo({top: y, behavior: "smooth"});
+      else window.scrollTo(0, y);
+    }
+  }
+});
+document.addEventListener("input", e => {
+  if (e.target && e.target.id === "q"){
+    state.q = e.target.value;
+    const app = $("#app");
+    app.innerHTML = renderMat();
+    const input = $("#q");
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+  }
+});
+/* 滚动跟随高亮：锚点 chips 高亮当前所在区块（scrollspy，rAF 节流） */
+let spyTick = false;
+function spy(){
+  spyTick = false;
+  const chips = document.querySelectorAll('[data-act="anchor"]');
+  if (!chips.length) return;
+  const ids = [...new Set(Array.from(chips).map(c => c.dataset.to))];
+  let cur = null;
+  for (const id of ids){
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= 70) cur = id;
+  }
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = ids[ids.length - 1];
+  chips.forEach(c => c.classList.toggle("on", c.dataset.to === cur));
+  const wrap = chips[0] && chips[0].parentElement;
+  const curEl = cur && wrap ? Array.from(chips).find(c => c.dataset.to === cur) : null;
+  if (curEl && wrap){
+    const wr = wrap.getBoundingClientRect(), er = curEl.getBoundingClientRect();
+    if (er.left < wr.left + 8) wrap.scrollTo({left: wrap.scrollLeft + er.left - wr.left - 8, behavior: "smooth"});
+    else if (er.right > wr.right - 8) wrap.scrollTo({left: wrap.scrollLeft + er.right - wr.right + 8, behavior: "smooth"});
+  }
+}
+window.addEventListener("scroll", () => { if (!spyTick){ spyTick = true; requestAnimationFrame(spy); } }, {passive: true});
+render();
+spy();
+</script>
+</body>
+</html>
