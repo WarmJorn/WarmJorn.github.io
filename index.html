@@ -16,14 +16,19 @@ body{
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;
   font-size:14.5px;line-height:1.6;padding:34px 18px 60px;
   background:
-    radial-gradient(760px 560px at 18% 30%, rgba(148,175,150,.50), transparent 62%),
-    radial-gradient(720px 520px at 84% 26%, rgba(138,163,190,.42), transparent 62%),
-    radial-gradient(700px 560px at 80% 78%, rgba(196,160,118,.38), transparent 64%),
-    radial-gradient(640px 520px at 12% 84%, rgba(158,142,180,.34), transparent 66%),
-    radial-gradient(500px 380px at 50% 55%, rgba(180,166,196,.20), transparent 70%),
-    #E9E2D8;
+    radial-gradient(820px 600px at 16% 22%, rgba(126,163,158,.42), transparent 62%),
+    radial-gradient(760px 560px at 86% 18%, rgba(128,148,186,.36), transparent 64%),
+    radial-gradient(720px 580px at 82% 82%, rgba(196,168,116,.32), transparent 64%),
+    radial-gradient(660px 540px at 10% 86%, rgba(150,134,178,.30), transparent 66%),
+    linear-gradient(168deg, #E4E9EC 0%, #E0E4E6 40%, #E6E3DC 100%);
   background-attachment:fixed;
+  min-height:100vh;
 }
+/* 凝光视效：光晕跟随指针自然流动（ColorOS 17 凝光跟随，桌面增强） */
+.glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,.05) 45%,transparent 70%);
+  pointer-events:none;z-index:0;will-change:transform}
+.wrap{position:relative;z-index:1}
 .wrap{max-width:720px;margin:0 auto}
 /* ===== Hero ===== */
 .hero{display:flex;align-items:flex-end;justify-content:space-between;padding:8px 6px 20px;border-bottom:1px solid rgba(120,106,90,.16);margin-bottom:6px}
@@ -41,17 +46,17 @@ a.panel{
   padding:16px 17px 15px;color:inherit;text-decoration:none;
   box-shadow:0 1px 2px rgba(90,78,64,.05),0 8px 24px rgba(90,78,64,.07),inset 0 1px 0 rgba(255,255,255,.65);
   transition:transform .42s var(--spring),box-shadow .42s var(--ease-out),background .3s;
-  opacity:0;transform:translateY(10px);
-  animation:rise .6s var(--ease-out) forwards;
+  animation:rise .6s var(--ease-out) backwards;
   animation-delay:calc(var(--i)*55ms);
 }
-@keyframes rise{to{opacity:1;transform:translateY(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 a.panel::before{content:'';position:absolute;inset:0;border-radius:16px;padding:1px;
   background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,.12) 55%,rgba(255,255,255,.45));
   -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-a.panel:hover{transform:translateY(-2.5px);box-shadow:0 2px 4px rgba(90,78,64,.06),0 14px 34px rgba(90,78,64,.12);background:rgba(255,253,250,.72)}
-a.panel:active{transform:translateY(-.5px) scale(.995);transition-duration:.15s}
+a.panel:hover{transform:translateY(-2.5px);box-shadow:0 2px 4px rgba(90,78,64,.06),0 14px 34px rgba(90,78,64,.12);background:rgba(255,253,250,.62)}
+/* 柔性反馈（ColorOS 17 柔性反馈：受力挤压+灵动回弹） */
+a.panel:active{transform:translateY(.5px) scale(1.012,.965);transition:transform .12s cubic-bezier(.4,0,.6,1),box-shadow .12s}
 @media (prefers-reduced-motion:reduce){a.panel{animation:none;opacity:1;transform:none;transition:none}}
 .p-head{display:flex;align-items:center;gap:11px}
 .p-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
@@ -174,5 +179,28 @@ footer{color:var(--sub);font-size:11px;text-align:center;margin-top:36px;line-he
 
   <footer>离线单文件面板的在线版 · 内容更新由小俊助理维护</footer>
 </div>
+<div class="glow" id="glow" hidden></div>
+<script>
+(function(){
+  try{
+    // 凝光跟随（ColorOS 17 凝光视效）：仅指针设备启用，rAF + lerp 平滑流动
+    if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if(window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    var g=document.getElementById('glow'); if(!g) return;
+    g.hidden=false;
+    var tx=innerWidth/2, ty=innerHeight/3, x=tx, y=ty, raf=0;
+    function tick(){
+      x+=(tx-x)*0.11; y+=(ty-y)*0.11;
+      g.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)';
+      if(Math.abs(tx-x)>0.5||Math.abs(ty-y)>0.5){raf=requestAnimationFrame(tick);}else{raf=0;}
+    }
+    addEventListener('pointermove',function(e){
+      tx=e.clientX; ty=e.clientY;
+      if(!raf){raf=requestAnimationFrame(tick);}
+    },{passive:true});
+    tick();
+  }catch(e){/* 环境不支持则静态背景，不影响使用 */}
+})();
+</script>
 </body>
 </html>
